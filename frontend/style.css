@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Lumus Design System - CSS Variables
+   Derived directly from Design/Lumus-Constraints.txt
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Color Palette (Lumus-Constraints.txt)
+     ------------------------------------------------------------------------ */
+  --primary: #0F766E;          /* Teal Green (Primary brand color) */
+  --primary-hover: #0d5f59;    /* Teal Green (Hover state) */
+  --primary-light: #E6F4EA;    /* Teal Green (Soft background tint) */
+
+  --secondary: #F59E0B;        /* Warm Yellow */
+  --secondary-hover: #d97706;  /* Warm Yellow (Hover state) */
+  --secondary-light: #FEF3C7;  /* Warm Yellow (Soft background tint) */
+
+  --accent: #10B981;           /* Light Green */
+  --accent-hover: #059669;     /* Light Green (Hover state) */
+  --accent-light: #D1FAE5;     /* Light Green (Soft background tint) */
+
+  --background: #F9FAFB;       /* Light Gray (Page background) */
+  --surface: #FFFFFF;          /* White (Card & component surface) */
+
+  --text-primary: #1F2937;     /* Dark (Main headings and body text) */
+  --text-secondary: #6B7280;   /* Gray (Subtitles, muted details) */
+
+  /* ------------------------------------------------------------------------
+     2. UI & Component Palette Mappings
+     ------------------------------------------------------------------------ */
+  --border: #E5E7EB;           /* Subtle border */
+  --border-light: #F3F4F6;     /* Lighter border */
+  --hero-bg: #FAF6EB;          /* Warm hero section background */
+  --pill-bg: #FEF3C7;          /* Tag/badge background */
+  --pill-text: #B45309;        /* Tag/badge text */
+
+  /* Icon Background Colors */
+  --icon-bg-teal: #E6F4EA;
+  --icon-bg-yellow: #FEF3C7;
+  --icon-bg-blue: #E0F2FE;
+  --icon-bg-orange: #FFEDD5;
+
+  /* ------------------------------------------------------------------------
+     3. Typography (Lumus-Constraints.txt)
+     Headings: Poppins (Bold)
+     Body Text: Inter (Regular)
+     ------------------------------------------------------------------------ */
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     4. Sizing, Radii & Shadows
+     ------------------------------------------------------------------------ */
+  --radius-sm: 8px;            /* Buttons & Inputs */
+  --radius-md: 14px;           /* Cards & Popovers */
+  --radius-lg: 18px;           /* Large Cards */
+  --radius-pill: 9999px;       /* Badges & Rounded buttons */
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --transition-fast: 0.2s ease;
+}
