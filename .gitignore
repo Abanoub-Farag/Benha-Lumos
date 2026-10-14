@@ -1,0 +1,150 @@
+# =============================================================================
+# 1. OPERATING SYSTEMS (Linux, macOS, Windows)
+# =============================================================================
+
+# --- Linux ---
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+nohup.out
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# --- Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# =============================================================================
+# 2. IDEs & TEXT EDITORS
+# =============================================================================
+
+# --- JetBrains (PhpStorm, IntelliJ, WebStorm) ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- VS Code / Code - OSS ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# --- Vim / Neovim ---
+*.swp
+*.swo
+*.swn
+*.un~
+*~
+.netrwhist
+Session.vim
+Sessionx.vim
+
+# --- Sublime Text / Other ---
+*.sublime-workspace
+*.sublime-project
+.tags
+tags
+
+# =============================================================================
+# 3. PHP & COMPOSER
+# =============================================================================
+
+# Composer dependencies (commit composer.lock for applications, ignore vendor)
+/vendor/
+composer.phar
+
+# PHP Runtime & Caches
+*.cache
+opcache/
+*.log
+error_log
+php_errors.log
+xdebug.log
+
+# Static Analysis, Linters & Testing (PHPUnit, Pest, PHPStan, Psalm, Pint)
+.phpunit.result.cache
+.phpunit.cache/
+/coverage/
+coverage.xml
+.php-cs-fixer.cache
+.phpstan.cache/
+.psalm/
+infection.log
+
+# Framework-Specific Common Directories (Laravel / Symfony safe defaults)
+/storage/*.key
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/var/cache/
+/var/log/
+/var/sessions/
+
+# =============================================================================
+# 4. ENVIRONMENT, SECRETS & BUILD ARTIFACTS
+# =============================================================================
+
+# Environment variables (Keep .env.example committed!)
+.env
+.env.*
+!.env.example
+!.env.dist
+!.env.testing
+
+# Certificates & Keys
+*.pem
+*.key
+*.crt
+*.p12
+
+# Frontend / Asset Bundling (if your PHP backend compiles assets via Vite/Node)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+/public/build/
+/public/hot
+
+# Docker / Local Dev Overrides
+docker-compose.override.yml
+.docker/
+.agents
