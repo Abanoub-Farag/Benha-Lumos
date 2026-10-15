@@ -1,0 +1,401 @@
+/* =========================
+   LUMOS DESIGN SYSTEM
+========================= */
+
+:root {
+    --primary: #0F766E;
+    --primary-hover: #0d5f59;
+    --primary-light: #E6F4EA;
+
+    --secondary: #F59E0B;
+    --accent: #10B981;
+
+    --background: #F9FAFB;
+    --surface: #FFFFFF;
+
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+
+    --border: #E5E7EB;
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --radius-sm: 8px;
+    --transition-fast: 0.2s ease;
+}
+
+
+/* =========================
+   GENERAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+ /* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 220px;
+    min-width: 220px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 14px;
+
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 0 4px;
+    margin-bottom: 32px;
+}
+
+.logo-img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo_text h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.logo_text p {
+    font-size: 9px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SIDEBAR NAVIGATION
+========================= */
+
+.sidebar_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.nav-link,
+.nav_link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 11px 12px;
+
+    border-radius: var(--radius-sm);
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: background-color var(--transition-fast),
+                color var(--transition-fast);
+}
+
+
+/* Navigation Icons */
+
+.nav-icon,
+.nav_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    min-width: 18px;
+
+    font-size: 15px;
+}
+
+
+/* Hover Effect */
+
+.nav-link:hover,
+.nav_link:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+
+/* Active Link */
+
+.nav-link.active,
+.nav_link.active {
+    background-color: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
+}
+
+/* =========================
+   SIDEBAR FOOTER
+========================= */
+
+.sidebar-footer {
+    margin-top: auto;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--surface);
+    overflow: hidden;
+}
+
+.footer-illustration {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--surface);
+    padding: 0 4px;
+    background-color: var(--surface);
+}
+
+.footer-illustration img {
+    display: block;
+    width: 130%;
+    transform: scale(1.3);
+    height: auto;
+    object-fit: contain;
+    background-color: var(--surface);
+}
+
+
+/* =========================
+   MAIN CONTENT & HEADER
+========================= */
+
+.main_content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* يوزع المسافة بين الروابط وبين الـ Actions */
+    padding: 20px 40px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+}
+
+/* =========================
+   TOP NAVIGATION
+========================= */
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.top-nav a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    text-decoration: none;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* =========================
+   HEADER ACTIONS & PROFILE
+========================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* الأيقونات الدائرية (بحث وإشعارات) */
+.header-icon {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.header-icon:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-color: transparent;
+}
+
+/* بطاقة البروفيل */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.user-profile:hover {
+    border-color: var(--primary);
+}
+
+/* الأفاتار (دائرة الحرف) */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary);
+    color: var(--surface);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* تفاصيل المستخدم (الاسم والدور) */
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-details h4 {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0;
+}
+
+.user-details span {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+/* سهم القائمة المنسدلة */
+.dropdown-icon {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-left: 2px;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 7px;
+    }
+
+    .logo {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 30px;
+    }
+
+    .logo-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .logo_text {
+        display: none;
+    }
+
+    .nav_link {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .nav_link > span:last-child {
+        display: none;
+    }
+
+    .nav_icon {
+        font-size: 16px;
+    }
+
+}
