@@ -1,0 +1,375 @@
+/* ==========================================================================
+   Lumos Create Help Request Stylesheet
+   Integrated with Bootstrap 5
+   Uses design system variables from style.css
+   ========================================================================== */
+
+body {
+  background-color: var(--surface);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   1. Persistent Left Sidebar
+   ========================================================================== */
+.sidebar {
+  width: 250px;
+  background-color: var(--hero-bg);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+}
+
+/* Sidebar Brand */
+.sidebar-brand {
+  gap: 12px;
+  padding: 8px 12px 24px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nav-list {
+  gap: 6px;
+}
+
+.nav-link {
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: rgba(15, 118, 110, 0.08);
+  color: var(--primary);
+}
+
+/* Active Nav Item */
+.nav-link.active {
+  background-color: var(--primary) !important;
+  color: var(--surface) !important;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.logout-link {
+  color: var(--text-secondary);
+}
+
+.logout-link:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   2. Main Content Area & Header
+   ========================================================================== */
+.main-content {
+  background-color: var(--surface);
+}
+
+.page-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  padding: 24px 36px 20px;
+}
+
+.header-top {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.header-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.header-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Top Search Button */
+.search-btn {
+  color: var(--text-secondary);
+  padding: 8px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.search-btn:hover {
+  color: var(--text-primary);
+  background-color: #F3F4F6;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Navigation Filter Pills */
+.nav-pills {
+  gap: 10px;
+}
+
+.pill-tab {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  color: var(--text-primary);
+  background-color: var(--surface);
+  transition: all var(--transition-fast);
+}
+
+.pill-tab:hover {
+  border-color: #9CA3AF;
+  background-color: #F9FAFB;
+  color: var(--text-primary);
+}
+
+.pill-tab.active {
+  background-color: #1F2937;
+  border-color: #1F2937;
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Create Section Container
+   ========================================================================== */
+.create-section {
+  background-color: var(--surface);
+  padding: 32px 0 48px;
+}
+
+.create-inner {
+  padding-left: 36px;
+  padding-right: 36px;
+  max-width: 1200px;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   4. Stepper Progress Bar
+   ========================================================================== */
+.stepper {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.step {
+  gap: 10px;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+  background-color: var(--surface);
+}
+
+.step.step-active .step-circle {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+.step-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.step.step-active .step-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.step-line {
+  height: 1px;
+  background-color: var(--border);
+  margin: 0 16px;
+}
+
+/* ==========================================================================
+   5. Help Request Form Elements & Radio Pills
+   ========================================================================== */
+.request-form {
+  max-width: 760px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.pill-group {
+  gap: 12px;
+}
+
+.radio-pill {
+  gap: 8px;
+  background-color: #F4F2E9;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.radio-pill:hover {
+  background-color: #ECE9DE;
+}
+
+/* Custom Radio Indicator */
+.radio-indicator {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #9CA3AF;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.radio-pill input[type="radio"]:checked + .radio-indicator {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.pill-text {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* Textarea Field (Extends Bootstrap .form-control) */
+.form-textarea {
+  min-height: 120px;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  resize: vertical;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.form-textarea::placeholder {
+  color: #9CA3AF;
+}
+
+/* Form Action Buttons */
+.btn-next {
+  background-color: var(--primary);
+  color: var(--surface);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-next:hover {
+  background-color: var(--primary-hover);
+  color: var(--surface);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   6. Responsive Layout Breakpoints
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+  }
+
+  .header-inner {
+    padding: 20px 16px 16px;
+  }
+
+  .create-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .stepper {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .step-line {
+    margin: 0 8px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header-title {
+    font-size: 22px;
+  }
+
+  .pill-tab {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+}

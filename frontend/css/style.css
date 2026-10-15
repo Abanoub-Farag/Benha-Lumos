@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lumus Design System - CSS Variables
+   Lumos Design System - CSS Variables
    Derived directly from Design/Lumus-Constraints.txt
    ========================================================================== */
 
@@ -61,4 +61,27 @@
   --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.08);
 
   --transition-fast: 0.2s ease;
+
+  /* ------------------------------------------------------------------------
+     5. Bootstrap 5 Theme Variable Mappings
+     ------------------------------------------------------------------------ */
+  --bs-primary: #0F766E;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-secondary: #F59E0B;
+  --bs-secondary-rgb: 245, 158, 11;
+  --bs-success: #10B981;
+  --bs-success-rgb: 16, 185, 129;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--text-primary);
+  --bs-body-bg: var(--surface);
+  --bs-border-color: var(--border);
+  --bs-link-color: var(--primary);
+  --bs-link-hover-color: var(--primary-hover);
+}
+
+/* Base Headings font integration with Bootstrap */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
 }
