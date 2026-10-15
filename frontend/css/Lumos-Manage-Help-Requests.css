@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Lumos Manage Help Requests Stylesheet
+   Integrated with Bootstrap 5
+   Uses design system variables from style.css
+   ========================================================================== */
+
+body {
+  background-color: var(--surface);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   1. Persistent Left Sidebar
+   ========================================================================== */
+.sidebar {
+  width: 250px;
+  background-color: var(--hero-bg);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+}
+
+/* Sidebar Brand */
+.sidebar-brand {
+  gap: 12px;
+  padding: 8px 12px 24px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nav-list {
+  gap: 6px;
+}
+
+.nav-link {
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: rgba(15, 118, 110, 0.08);
+  color: var(--primary);
+}
+
+/* Active Nav Item */
+.nav-link.active {
+  background-color: var(--primary) !important;
+  color: var(--surface) !important;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.logout-link {
+  color: var(--text-secondary);
+}
+
+.logout-link:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   2. Main Content Area & Header
+   ========================================================================== */
+.main-content {
+  background-color: var(--surface);
+}
+
+.page-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  padding: 24px 36px 20px;
+}
+
+.header-top {
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.header-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.header-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Top Search Button */
+.search-btn {
+  color: var(--text-secondary);
+  padding: 8px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.search-btn:hover {
+  color: var(--text-primary);
+  background-color: #F3F4F6;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Navigation Filter Pills */
+.nav-pills {
+  gap: 10px;
+}
+
+.pill-tab {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  color: var(--text-primary);
+  background-color: var(--surface);
+  transition: all var(--transition-fast);
+}
+
+.pill-tab:hover {
+  border-color: #9CA3AF;
+  background-color: #F9FAFB;
+  color: var(--text-primary);
+}
+
+.pill-tab.active {
+  background-color: #1F2937;
+  border-color: #1F2937;
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Manage Section (Warm Background)
+   ========================================================================== */
+.manage-section {
+  background-color: var(--hero-bg);
+  padding: 32px 0 48px;
+}
+
+.manage-inner {
+  padding-left: 36px;
+  padding-right: 36px;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   4. Request Cards (Extends Bootstrap .card)
+   ========================================================================== */
+.request-card {
+  background-color: var(--surface);
+  border-color: var(--border) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.request-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Card Header */
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.card-meta {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-approved {
+  background-color: var(--accent-light);
+  color: var(--accent-hover);
+}
+
+.badge-pending {
+  background-color: var(--secondary-light);
+  color: var(--pill-text);
+}
+
+/* Action Buttons */
+.btn-action {
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  background-color: #F3F4F6;
+  border-color: #9CA3AF;
+  color: var(--text-primary);
+}
+
+.btn-filled {
+  background-color: #1F2937;
+  border: 1.5px solid #1F2937;
+  color: var(--surface);
+}
+
+.btn-filled:hover {
+  background-color: #111827;
+  border-color: #111827;
+  color: var(--surface);
+}
+
+/* ==========================================================================
+   5. Prototype Footer
+   ========================================================================== */
+.prototype-text {
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 650px;
+}
+
+/* ==========================================================================
+   6. Responsive Layout Breakpoints
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+  }
+
+  .header-inner {
+    padding: 20px 16px 16px;
+  }
+
+  .manage-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header-title {
+    font-size: 22px;
+  }
+
+  .pill-tab {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .request-card {
+    padding: 18px !important;
+  }
+}
