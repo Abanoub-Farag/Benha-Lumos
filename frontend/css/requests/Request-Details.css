@@ -1,254 +1,484 @@
 /* ==========================================================================
    Lumos Request Details Stylesheet
-   Integrated with Bootstrap 5
-   Uses design system variables from style.css
-   Reuses badge tokens and layout patterns from requests module
+   Following the exact design of the donations module
    ========================================================================== */
 
-/* ==========================================================================
-   1. Section Container & Layout
-   ========================================================================== */
-.details-section {
-  background-color: var(--background);
-  padding: 32px 0 48px;
+/* Sidebar Logo & Brand Specificity (guarantees identical look with Bootstrap) */
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 4px;
+    margin-bottom: 32px;
+    text-decoration: none;
+    color: inherit;
 }
 
-.details-inner {
-  padding-left: 20px;
-  padding-right: 20px;
-  max-width: 680px;
-  margin: 0 auto;
+.sidebar .logo:hover {
+    text-decoration: none;
+    color: inherit;
 }
 
-/* ==========================================================================
-   2. Request Details Card
-   ========================================================================== */
-.details-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  transition: box-shadow var(--transition-fast);
+.sidebar .logo-img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
 }
 
-.details-card:hover {
-  box-shadow: var(--shadow-card-hover);
+.sidebar .logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-/* Media / Image Area */
-.details-card-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: var(--border-light);
+.sidebar .logo_text h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
 }
 
-.details-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.sidebar .logo_text p {
+    font-size: 9px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
 }
 
-.details-username {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 5px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--surface);
-  background-color: rgba(31, 41, 55, 0.75);
-  backdrop-filter: blur(4px);
-  letter-spacing: 0.2px;
+@media (max-width: 480px) {
+    .sidebar .logo {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 30px;
+    }
+
+    .sidebar .logo-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sidebar .logo_text {
+        display: none;
+    }
+
+    .sidebar .nav-link {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .sidebar .nav-link > span:last-child {
+        display: none;
+    }
+
+    .sidebar .nav-icon {
+        font-size: 18px;
+    }
+
+    .sidebar .sidebar-footer {
+        display: none;
+    }
 }
 
-/* Card Body Content */
-.details-card-body {
-  padding: 24px 28px 28px;
+/* Sidebar Nav Link Specificity (guarantees identical look with Bootstrap) */
+.sidebar {
+    line-height: normal;
 }
 
-/* Status & Category Badges */
-.details-card-tags {
-  margin-bottom: 18px;
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
+}
+
+.sidebar .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    min-width: 18px;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.page-content.request-details-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+    box-sizing: border-box;
+}
+
+/* Header Top Nav */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.top-nav a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.my-donations-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.my-donations-link:hover {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.donation-search {
+    position: relative;
+    width: 280px;
+}
+
+.donation-search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px 0 38px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.donation-search input:focus {
+    border-color: var(--primary);
+    background-color: var(--surface);
+}
+
+.donation-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+/* Request Details Card Container (Matching campaign-details) */
+.details-card-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.details-image {
+    width: 100%;
+    height: 340px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background-color: #F3F4F6;
+    position: relative;
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.details-username-tag {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #FFFFFF;
+    background-color: rgba(31, 41, 55, 0.78);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.details-header-tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
 }
 
 .status-badge {
-  padding: 5px 14px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.badge-approved {
-  background-color: var(--accent-light);
-  color: var(--accent-hover);
+.status-badge.approved {
+    background-color: #D1FAE5;
+    color: #059669;
 }
 
-.category-badge {
-  padding: 5px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--border-light);
-  border: 1px solid var(--border);
+.details-category {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 5px 12px;
+    border-radius: 4px;
 }
 
-/* Title & Location */
-.request-details-title {
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-align: center;
-  margin-bottom: 8px;
-  line-height: 1.3;
+.details-title {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+    line-height: 1.3;
 }
 
-.request-details-location {
-  font-size: 14px;
-  color: var(--text-secondary);
-  text-align: center;
-  margin-bottom: 20px;
-  gap: 6px;
+.details-location {
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 20px;
 }
 
-.location-icon {
-  width: 16px;
-  height: 16px;
-  color: var(--text-secondary);
-  flex-shrink: 0;
-}
-
-/* Subtle Divider */
-.details-divider {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 20px 0 24px;
-  opacity: 1;
-}
-
-/* ==========================================================================
-   3. Needed Items & Description Sections
-   ========================================================================== */
-.details-section-heading {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 14px;
-}
-
-.needed-items-list {
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.needed-item {
-  padding: 10px 16px;
-  background-color: #F9FAFB;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  color: var(--text-primary);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.needed-item:hover {
-  background-color: #F3F4F6;
-  border-color: var(--border);
-}
-
-.item-name {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.item-qty {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-}
-
-.check-icon {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
+.details-location i {
+    color: var(--primary);
 }
 
 .details-description {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
 }
 
-/* ==========================================================================
-   4. Support Request Button
-   ========================================================================== */
-.btn-support-request {
-  background-color: #1F2937;
-  color: #FFFFFF;
-  border: none;
-  padding: 14px 24px;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 4px 14px rgba(31, 41, 55, 0.18);
-  transition: all var(--transition-fast);
+/* Needed Items Section */
+.needed-items-box {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 28px;
 }
 
-.btn-support-request:hover {
-  background-color: #111827;
-  color: #FFFFFF;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(31, 41, 55, 0.28);
+.needed-items-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 16px;
 }
 
-.btn-support-request:active {
-  transform: translateY(0);
+.needed-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-/* ==========================================================================
-   5. Footer & Brand Motto
-   ========================================================================== */
-.details-footer {
-  margin-top: 28px;
+.needed-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.item-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.item-name i {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.item-qty-badge {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Details Meta (Matching campaign-details.css) */
+.details-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.details-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.details-meta-item span {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.details-meta-item strong {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* Support Action Button */
+.details-support-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 30px;
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    transition: all var(--transition-fast);
+}
+
+.details-support-btn:hover {
+    background-color: var(--primary-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.35);
 }
 
 .brand-motto {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
+    text-align: center;
+    margin-top: 32px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
-.sun-icon {
-  width: 17px;
-  height: 17px;
-  color: var(--secondary);
-  flex-shrink: 0;
+.brand-motto i {
+    color: var(--secondary);
 }
 
-/* ==========================================================================
-   6. Responsive Adaptations
-   ========================================================================== */
-@media (max-width: 576px) {
-  .details-card-body {
-    padding: 18px 16px 22px;
-  }
+@media (max-width: 768px) {
+    .top-nav {
+        display: none;
+    }
 
-  .request-details-title {
-    font-size: 20px;
-  }
+    .details-image {
+        height: 220px;
+    }
 
-  .needed-item {
-    padding: 9px 12px;
-    font-size: 14px;
-  }
+    .details-meta {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
 }

@@ -1,251 +1,496 @@
 /* ==========================================================================
    Lumos Browse Requests Stylesheet
-   Integrated with Bootstrap 5
-   Uses design system variables from style.css
-   Reuses status-badge patterns from Manage-Help-Requests.css
+   Following the exact design of the donations module
    ========================================================================== */
 
-/* ==========================================================================
-   1. Browse Section Container
-   ========================================================================== */
-.browse-section {
-  background-color: var(--background);
-  padding: 32px 0 48px;
+/* Sidebar Logo & Brand Specificity (guarantees identical look with Bootstrap) */
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 4px;
+    margin-bottom: 32px;
+    text-decoration: none;
+    color: inherit;
 }
 
-.browse-inner {
-  padding-left: 36px;
-  padding-right: 36px;
-  max-width: 1100px;
+.sidebar .logo:hover {
+    text-decoration: none;
+    color: inherit;
 }
 
-.browse-heading {
-  margin-bottom: 20px;
+.sidebar .logo-img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
 }
 
-.request-count {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--border-light);
-  border: 1px solid var(--border);
+.sidebar .logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-/* ==========================================================================
-   2. Search Input
-   ========================================================================== */
-.browse-search {
-  margin-bottom: 16px;
+.sidebar .logo_text h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
 }
 
-.browse-search-input {
-  padding: 14px 20px;
-  font-size: 14px;
-  color: var(--text-primary);
-  background-color: var(--border-light);
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+.sidebar .logo_text p {
+    font-size: 9px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
 }
 
-.browse-search-input::placeholder {
-  color: #9CA3AF;
+@media (max-width: 480px) {
+    .sidebar .logo {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 30px;
+    }
+
+    .sidebar .logo-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sidebar .logo_text {
+        display: none;
+    }
+
+    .sidebar .nav-link {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .sidebar .nav-link > span:last-child {
+        display: none;
+    }
+
+    .sidebar .nav-icon {
+        font-size: 18px;
+    }
+
+    .sidebar .sidebar-footer {
+        display: none;
+    }
 }
 
-.browse-search-input:focus {
-  background-color: var(--surface);
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+/* Sidebar Nav Link Specificity (guarantees identical look with Bootstrap) */
+.sidebar {
+    line-height: normal;
 }
 
-/* ==========================================================================
-   3. Category Filter Chips
-   ========================================================================== */
-.filter-chips {
-  gap: 10px;
-  margin-bottom: 28px;
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
+}
+
+.sidebar .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    min-width: 18px;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+    box-sizing: border-box;
+}
+
+/* Header Top Nav */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.top-nav a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.my-donations-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.my-donations-link:hover {
+    background-color: var(--primary);
+    color: var(--surface);
+}
+
+.donation-search {
+    position: relative;
+    width: 280px;
+}
+
+.donation-search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px 0 38px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.donation-search input:focus {
+    border-color: var(--primary);
+    background-color: var(--surface);
+}
+
+.donation-search i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Section Heading */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+    margin: 0 0 4px;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.create-request-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 30px;
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.create-request-btn:hover {
+    background-color: var(--primary-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Filter Chips Bar */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
 }
 
 .filter-chip {
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  background-color: var(--surface);
-  border: 1.5px solid var(--border);
-  transition: all var(--transition-fast);
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all var(--transition-fast);
 }
 
 .filter-chip:hover {
-  border-color: #9CA3AF;
-  background-color: #F9FAFB;
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: var(--primary-light);
 }
 
 .filter-chip.active {
-  background-color: #1F2937;
-  border-color: #1F2937;
-  color: var(--surface);
-  font-weight: 600;
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
 }
 
-/* ==========================================================================
-   4. Browse Request Cards
-   ========================================================================== */
-.browse-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+/* Requests Grid (Matching Campaigns Grid) */
+.requests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
 }
 
-.browse-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
+/* Request Card (Matching Campaign Card from donations) */
+.request-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
-.browse-card-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: var(--border-light);
+.request-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: #CBD5E1;
 }
 
-.browse-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #F3F4F6;
 }
 
-.browse-username {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--surface);
-  background-color: rgba(31, 41, 55, 0.72);
-  backdrop-filter: blur(4px);
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
 }
 
-.browse-card-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
+.request-card:hover .card-media img {
+    transform: scale(1.03);
 }
 
-.browse-card-tags {
-  margin-bottom: 14px;
+.card-user-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #FFFFFF;
+    background-color: rgba(31, 41, 55, 0.78);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
 }
 
-/* Status badges — same tokens as Manage-Help-Requests.css */
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
 .status-badge {
-  padding: 4px 14px;
-  font-size: 12px;
-  font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
-.badge-approved {
-  background-color: var(--accent-light);
-  color: var(--accent-hover);
+.status-badge.approved {
+    background-color: #D1FAE5;
+    color: #059669;
 }
 
-.badge-pending {
-  background-color: var(--secondary-light);
-  color: var(--pill-text);
+.status-badge.pending {
+    background-color: #FEF3C7;
+    color: #B45309;
 }
 
-.category-badge {
-  padding: 4px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--border-light);
-  border: 1px solid var(--border);
+.category-tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 4px;
 }
 
-.browse-card-title {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 8px;
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 8px;
+    line-height: 1.35;
 }
 
-.browse-card-location {
-  gap: 6px;
-  font-size: 13px;
-  color: var(--text-secondary);
+.card-location {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
 }
 
-.location-icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-
-.browse-card-desc {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-bottom: 18px !important;
-  flex-grow: 1;
-}
-
-/* View Details — same outline treatment as Manage .btn-outline */
-.btn-view-details {
-  margin-top: auto;
-  padding: 12px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-  background-color: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  transition: all var(--transition-fast);
-}
-
-.btn-view-details:hover {
-  background-color: #F3F4F6;
-  border-color: #9CA3AF;
-  color: var(--text-primary);
-}
-
-.btn-arrow {
-  width: 16px;
-  height: 16px;
-}
-
-/* ==========================================================================
-   5. Responsive Layout Breakpoints
-   ========================================================================== */
-@media (max-width: 991.98px) {
-  .browse-inner {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .browse-card-body {
-    padding: 16px;
-  }
-
-  .browse-card-title {
-    font-size: 16px;
-  }
-
-  .filter-chip {
-    padding: 6px 14px;
+.card-location i {
+    color: var(--primary);
     font-size: 12px;
-  }
+}
+
+.card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+/* Card Button (Matching donations module buttons) */
+.card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    margin-top: auto;
+}
+
+.card-btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #FFFFFF;
+}
+
+.card-btn i {
+    font-size: 12px;
+    transition: transform var(--transition-fast);
+}
+
+.card-btn:hover i {
+    transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .requests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        display: none;
+    }
+
+    .donation-search {
+        width: 100%;
+    }
+
+    .requests-grid {
+        grid-template-columns: 1fr;
+    }
 }
