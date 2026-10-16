@@ -78,6 +78,52 @@
     line-height: 1.6;
 }
 
+/* Create Campaign Button */
+
+.create-campaign-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.create-campaign-btn:hover,
+.create-campaign-btn:focus-visible {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.create-campaign-btn i {
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .create-campaign-btn {
+        width: 100%;
+    }
+}
+
 /* Campaign Grid */
 
 .featured-campaigns {
