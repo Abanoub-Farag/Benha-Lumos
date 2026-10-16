@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - My Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="../css/donations/global.css">
+    <link rel="stylesheet" href="../css/Lumos-Profile.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <a href="Lumos-Dashboard.html" class="logo">
+            <div class="logo-img">
+                <img src="../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+            </div>
+            <div class="logo_text">
+                <h2>Lumos</h2>
+                <p>Together for brighter futures</p>
+            </div>
+        </a>
+
+        <nav class="sidebar_nav" aria-label="Main navigation">
+            <a href="Lumos-Dashboard.html" class="nav-link">
+                <span class="nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                <span>Dashboard</span>
+            </a>
+            <a href="requests/Browse-Requests.html" class="nav-link">
+                <span class="nav-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span>
+                <span>My Requests</span>
+            </a>
+            <a href="donations/donations.html" class="nav-link">
+                <span class="nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
+                <span>Donations</span>
+            </a>
+            <a href="#" class="nav-link">
+                <span class="nav-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+                <span>Volunteer Opportunities</span>
+            </a>
+            <a href="donations/campaigns.html" class="nav-link">
+                <span class="nav-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
+                <span>Campaigns</span>
+            </a>
+            <a href="Lumos-Profile.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                <span>My Profile</span>
+            </a>
+            <a href="#" class="nav-link">
+                <span class="nav-icon"><i class="fa-regular fa-bell" aria-hidden="true"></i></span>
+                <span>Notifications</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-illustration">
+                <img src="../images/Tumblr Transparents.jpg" alt="Change the world">
+            </div>
+        </div>
+    </aside>
+
+    <div class="main_content">
+        <main class="page-content profile-page">
+
+            <!-- HERO -->
+            <section class="profile-hero">
+                <div class="profile-avatar">SM</div>
+
+                <div class="profile-info">
+                    <h1 class="profile-name">Safa Mahmoud</h1>
+                    <span class="profile-badge"><i class="fa-solid fa-star"></i> Regular Donor</span>
+                    <p class="profile-bio">Computer Science student | Believe in the power of small actions to create a better tomorrow.</p>
+                    <ul class="profile-meta-list">
+                        <li><i class="fa-solid fa-location-dot"></i> Benha, Egypt</li>
+                        <li><i class="fa-regular fa-calendar"></i> Joined Mar 2025</li>
+                    </ul>
+                </div>
+
+                <a href="#" class="profile-edit-btn"><i class="fa-solid fa-pen"></i> Edit Profile</a>
+            </section>
+
+            <!-- TABS (CSS only, no JavaScript) -->
+            <input type="radio" name="ptab" id="r-about" class="tab-radio" checked>
+            <input type="radio" name="ptab" id="r-stats" class="tab-radio">
+            <input type="radio" name="ptab" id="r-activity" class="tab-radio">
+            <input type="radio" name="ptab" id="r-settings" class="tab-radio">
+
+            <div class="profile-tabs">
+                <label for="r-about" class="tab-link t-about">About</label>
+                <label for="r-stats" class="tab-link t-stats">Stats</label>
+                <label for="r-activity" class="tab-link t-activity">Activity</label>
+                <label for="r-settings" class="tab-link t-settings">Settings</label>
+            </div>
+
+            <!-- ABOUT -->
+            <section class="tab-panel" id="about">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-xl-7">
+                        <article class="profile-card">
+                            <h2 class="card-heading"><i class="fa-regular fa-user"></i> Personal Information</h2>
+                            <dl class="info-list">
+                                <div class="info-row"><dt>Full Name</dt><dd>Safa Mahmoud</dd></div>
+                                <div class="info-row"><dt>Email</dt><dd>safa@example.com</dd></div>
+                                <div class="info-row"><dt>Phone</dt><dd>+20 10 1234 5678</dd></div>
+                                <div class="info-row"><dt>Location</dt><dd>Benha, Egypt</dd></div>
+                                <div class="info-row"><dt>Date of Birth</dt><dd>March 1, 2007</dd></div>
+                                <div class="info-row"><dt>Gender</dt><dd>Female</dd></div>
+                            </dl>
+                            <a href="#" class="btn-outline-lumos"><i class="fa-solid fa-pen"></i> Edit Information</a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-xl-5">
+                        <article class="profile-card">
+                            <h2 class="card-heading"><i class="fa-solid fa-chart-simple"></i> My Impact</h2>
+                            <div class="impact-grid">
+                                <div class="impact-box teal"><i class="fa-solid fa-heart"></i><strong>12</strong><span>Campaigns Supported</span></div>
+                                <div class="impact-box blue"><i class="fa-solid fa-users"></i><strong>8</strong><span>Communities Helped</span></div>
+                                <div class="impact-box green"><i class="fa-solid fa-leaf"></i><strong>5</strong><span>Volunteering Activities</span></div>
+                                <div class="impact-box yellow"><i class="fa-solid fa-star"></i><strong>320+</strong><span>Total Donations (EGP)</span></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <article class="profile-card mb-4">
+                    <h2 class="card-heading"><i class="fa-solid fa-lightbulb"></i> Interests &amp; Skills</h2>
+                    <ul class="tags">
+                        <li class="tag">Technology</li>
+                        <li class="tag">AI &amp; Data Science</li>
+                        <li class="tag">Education</li>
+                        <li class="tag">Environment</li>
+                        <li class="tag">Community Support</li>
+                        <li class="tag">Design</li>
+                        <li class="tag">Photography</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- STATS -->
+            <section class="tab-panel" id="stats">
+                <article class="profile-card mb-4">
+                    <h2 class="card-heading"><i class="fa-solid fa-chart-simple"></i> My Stats</h2>
+                    <div class="impact-grid stats-grid">
+                        <div class="impact-box teal"><i class="fa-solid fa-hand-holding-heart"></i><strong>12</strong><span>Total Donations</span></div>
+                        <div class="impact-box blue"><i class="fa-solid fa-inbox"></i><strong>3</strong><span>Requests Supported</span></div>
+                        <div class="impact-box green"><i class="fa-solid fa-clock"></i><strong>24h</strong><span>Volunteer Hours</span></div>
+                        <div class="impact-box yellow"><i class="fa-solid fa-bullhorn"></i><strong>4</strong><span>Active Campaigns</span></div>
+                    </div>
+                </article>
+
+                <article class="profile-card">
+                    <h2 class="card-heading"><i class="fa-solid fa-bullseye"></i> Monthly Goal</h2>
+                    <div class="goal-head"><span>Donation goal: 500 EGP</span><strong>64%</strong></div>
+                    <div class="progress goal-progress">
+                        <div class="progress-bar" style="width: 64%"></div>
+                    </div>
+                    <p class="goal-note">180 EGP left to reach this month's goal.</p>
+                </article>
+            </section>
+
+            <!-- ACTIVITY -->
+            <section class="tab-panel" id="activity">
+                <article class="profile-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="card-heading mb-0"><i class="fa-regular fa-calendar-check"></i> Recent Activity</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon teal"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <div class="activity-text"><strong>Donated to Winter Clothes for Families</strong><span>You made a difference in 150+ families' lives.</span></div>
+                        <small>2 days ago</small>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon yellow"><i class="fa-solid fa-users"></i></div>
+                        <div class="activity-text"><strong>Joined the School Kits for Children campaign</strong><span>Helped provide supplies for underprivileged students.</span></div>
+                        <small>1 week ago</small>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon blue"><i class="fa-solid fa-user-pen"></i></div>
+                        <div class="activity-text"><strong>Updated your profile information</strong><span>Your profile details have been updated successfully.</span></div>
+                        <small>2 weeks ago</small>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon teal"><i class="fa-regular fa-comment"></i></div>
+                        <div class="activity-text"><strong>Commented on a campaign</strong><span>You left a message on the Medical Supplies for Clinics campaign.</span></div>
+                        <small>3 weeks ago</small>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="tab-panel" id="settings">
+                <article class="profile-card">
+                    <h2 class="card-heading"><i class="fa-solid fa-gear"></i> Settings</h2>
+
+                    <div class="setting-row">
+                        <div><strong>Email Notifications</strong><span>Receive updates about campaigns and requests.</span></div>
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div>
+                    </div>
+                    <div class="setting-row">
+                        <div><strong>Campaign Reminders</strong><span>Get reminded before a campaign ends.</span></div>
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked></div>
+                    </div>
+                    <div class="setting-row">
+                        <div><strong>Show Profile Publicly</strong><span>Let other users see your profile and impact.</span></div>
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox"></div>
+                    </div>
+
+                    <button type="button" class="btn-primary-lumos mt-4"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                </article>
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+</body>
+</html>
