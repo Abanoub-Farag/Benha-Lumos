@@ -1,0 +1,695 @@
+/* =========================================
+   1. DONATION PAGE LAYOUT
+========================================= */
+
+.donation-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   2. SECTION HEADINGS
+========================================= */
+
+.campaign-selection,
+.amount-selection {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.campaign-selection h3,
+.amount-selection h3,
+.payment-selection h3 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   3. CAMPAIGN LIST
+========================================= */
+
+.campaign-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =========================================
+   4. CAMPAIGN CARD
+========================================= */
+
+.campaign-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 125px;
+    padding: 14px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.campaign-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+}
+
+.campaign-card:has(input[type="radio"]:checked) {
+    border-color: var(--primary);
+    background-color: #fbfefd;
+}
+
+
+/* Campaign Radio */
+
+.campaign-card>input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+
+    border: 1.5px solid #b8c7c5;
+    border-radius: 50%;
+
+    background-color: var(--surface);
+
+    cursor: pointer;
+    position: relative;
+}
+
+.campaign-card>input[type="radio"]:checked {
+    border-color: var(--primary);
+}
+
+.campaign-card>input[type="radio"]:checked::after {
+    content: "";
+
+    position: absolute;
+    width: 8px;
+    height: 8px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    background-color: var(--primary);
+}
+
+
+/* =========================================
+   5. CAMPAIGN IMAGE
+========================================= */
+
+.campaign-image {
+    width: 145px;
+    min-width: 145px;
+    height: 95px;
+
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+
+    background-color: var(--primary-light);
+}
+
+.campaign-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+.campaign-card:hover .campaign-image img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   6. CAMPAIGN INFORMATION
+========================================= */
+
+.campaign-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.campaign-info h4 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    margin-bottom: 3px;
+}
+
+.campaign-category {
+    display: block;
+
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+.campaign-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   7. CAMPAIGN PROGRESS
+========================================= */
+
+.campaign-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 5px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background-color: #e8eeec;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+
+    background-color: var(--primary);
+}
+
+.progress-percentage {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   8. DONATION AMOUNT SECTION
+========================================= */
+
+.amount-selection {
+    margin-top: 32px;
+}
+
+.amount-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+
+/* Amount Card */
+
+.amount-card {
+    position: relative;
+
+    min-height: 75px;
+    padding: 13px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background-color: var(--surface);
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.amount-card:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+
+/* Hide Native Radio */
+
+.amount-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Amount Values */
+
+.amount-value {
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.amount-currency {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* Selected Amount */
+
+.amount-card:has(input[type="radio"]:checked) {
+    background-color: var(--primary);
+    border-color: var(--primary);
+
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.12);
+}
+
+.amount-card:has(input[type="radio"]:checked) .amount-value,
+.amount-card:has(input[type="radio"]:checked) .amount-currency {
+    color: var(--surface);
+}
+
+
+/* Keyboard Accessibility */
+
+.amount-card:has(input[type="radio"]:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   9. CUSTOM DONATION AMOUNT
+========================================= */
+
+.custom-amount {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.custom-amount input {
+    display: block;
+    width: 100%;
+    height: 45px;
+
+    padding: 0 14px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.custom-amount input::placeholder {
+    color: #9ca3af;
+}
+
+.custom-amount input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+
+/* Remove Number Input Spinners */
+
+.custom-amount input::-webkit-inner-spin-button,
+.custom-amount input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.custom-amount input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
+/* Accessibility Label */
+
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================
+   10. PAYMENT METHOD
+========================================= */
+
+.payment-selection {
+    width: 100%;
+    margin: 28px 0;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.payment-option {
+    min-height: 58px;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background-color: var(--surface);
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background-color: #fbfefd;
+}
+
+.payment-option:has(input:checked) {
+    border-color: var(--primary);
+    background-color: #fbfefd;
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.07);
+}
+
+.payment-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    accent-color: var(--primary);
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.payment-option i {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.payment-option span {
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   11. CONTINUE TO PAYMENT BUTTON
+========================================= */
+
+.continue-btn {
+    width: 100%;
+    min-height: 47px;
+
+    padding: 12px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    background-color: var(--primary);
+    color: var(--surface);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.continue-btn:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+}
+
+.continue-btn:active {
+    transform: translateY(1px);
+}
+
+.continue-btn i {
+    font-size: 12px;
+    transition: transform var(--transition-fast);
+}
+
+.continue-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .donation-page {
+        max-width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .campaign-image {
+        width: 125px;
+        min-width: 125px;
+    }
+
+    .campaign-card {
+        gap: 12px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .page-heading {
+        margin-bottom: 24px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .campaign-card {
+        gap: 10px;
+        padding: 11px;
+    }
+
+    .campaign-image {
+        width: 105px;
+        min-width: 105px;
+        height: 90px;
+    }
+
+    .campaign-info h4 {
+        font-size: 13px;
+    }
+
+    .campaign-description {
+        font-size: 11px;
+    }
+
+    .amount-options {
+        gap: 10px;
+    }
+
+    .payment-options {
+        gap: 10px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .donation-page {
+        width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+    }
+
+    .campaign-selection h3,
+    .amount-selection h3,
+    .payment-selection h3 {
+        font-size: 15px;
+    }
+
+    .campaign-card {
+        display: grid;
+        grid-template-columns: 17px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .campaign-card>input[type="radio"] {
+        grid-column: 1;
+        grid-row: 1;
+        margin-top: 3px;
+    }
+
+    .campaign-image {
+        grid-column: 2;
+        grid-row: 1;
+
+        width: 100%;
+        min-width: 0;
+        height: 125px;
+    }
+
+    .campaign-info {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .campaign-info h4 {
+        font-size: 14px;
+    }
+
+    .campaign-category {
+        margin-bottom: 5px;
+    }
+
+    .campaign-description {
+        margin-bottom: 10px;
+    }
+
+    .amount-options {
+        gap: 8px;
+    }
+
+    .amount-card {
+        min-height: 65px;
+        padding: 10px 5px;
+    }
+
+    .amount-value {
+        font-size: 17px;
+    }
+
+    .amount-currency {
+        font-size: 11px;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .payment-option {
+        min-height: 52px;
+        padding: 12px;
+    }
+
+    .continue-btn {
+        min-height: 44px;
+        font-size: 12px;
+    }
+}

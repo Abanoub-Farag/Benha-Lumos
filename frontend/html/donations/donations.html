@@ -24,13 +24,15 @@
 <body>
 
     <div class="dashboard">
+
         <!-- SIDEBAR -->
         <aside class="sidebar">
-            <!-- logo -->
-            <a href="donations.html" class="logo">
+
+            <a href="#" class="logo">
                 <div class="logo-img">
-                    <img src="../../../Design/Lumus Logo.jpeg" alt="my logo">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
                 </div>
+
                 <div class="logo_text">
                     <h2>Lumos</h2>
                     <p>Together for brighter futures</p>
@@ -39,36 +41,62 @@
 
             <!-- SIDEBAR NAVIGATION -->
             <nav class="sidebar_nav">
-                <a href="#" class="nav_link">
-                    <span class="nav_icon"><i class="fa-solid fa-house"></i></span>
-                    <span>Home</span>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
                 </a>
-                <a href="campaigns.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-building-flag"></i></span>
-                    <span>Campaigns</span>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
+                    <span>My Requests</span>
                 </a>
-                <a href="donations.html" class="nav-link active">
-                    <span class="nav-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+
+                <a href="donations.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
                     <span>Donations</span>
                 </a>
-                <a href="my-donations.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-heart"></i></span>
-                    <span>My Donations</span>
-                </a>
+
                 <a href="#" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
-                    <span>Volunteers</span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>Volunteer Opportunities</span>
                 </a>
+
+                <a href="campaigns.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Campaigns</span>
+                </a>
+
                 <a href="#" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
-                    <span>Settings</span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
                 </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
             </nav>
+
             <!-- Sidebar Footer -->
             <div class="sidebar-footer">
-
                 <div class="footer-illustration">
-                    <img src="../../images/Tumblr Transparents.jpg" alt="change the world">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Change the world">
                 </div>
             </div>
 
@@ -80,39 +108,17 @@
             <!-- HEADER -->
             <header class="header">
 
-                <!-- Top Navigation -->
-                <nav class="top-nav">
-                    <a href="#">Home</a>
-                    <a href="#">About</a>
-                    <a href="campaigns.html">Campaigns</a>
-                    <a href="donations.html" class="active">Donations</a>
-                    <a href="#">Contact</a>
-                </nav>
-
-                <!-- Header Actions -->
                 <div class="header-actions">
 
-                    <button class="header-icon" type="button" aria-label="Search">
+                    <a href="my-donations.html" class="my-donations-link">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>My Donations</span>
+                    </a>
+
+                    <div class="donation-search">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                    </button>
-
-                    <button class="header-icon" type="button" aria-label="Notifications">
-                        <i class="fa-regular fa-bell"></i>
-                    </button>
-
-                    <div class="user-profile">
-                        <div class="user-avatar">
-                            <span id="userInitial">H</span>
-                        </div>
-
-                        <div class="user-details">
-                            <h4 id="userName">Habiba Hany</h4>
-                            <span id="userRole">Donor</span>
-                        </div>
-
-                        <span class="dropdown-icon">
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </span>
+                        <input type="search" id="donationSearch" placeholder="Search donation opportunities..."
+                            aria-label="Search donation opportunities">
                     </div>
 
                 </div>
@@ -121,9 +127,10 @@
 
             <!-- PAGE CONTENT -->
             <div class="page-content">
+
+                <!-- HERO SECTION -->
                 <section class="hero">
 
-                    <!-- Hero Text -->
                     <div class="hero-content">
 
                         <span class="hero-badge">
@@ -140,34 +147,34 @@
                             Give what you can. Help someone get what they need.
                         </p>
 
-                        <!-- Hero Buttons -->
                         <div class="hero-buttons">
+
                             <a href="money-donation.html" class="btn btn-primary">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
                                 Donate Money
                             </a>
 
                             <a href="clothes-donation.html" class="btn btn-outline">
+                                <i class="fa-solid fa-shirt"></i>
                                 Donate Clothes
                             </a>
+
                         </div>
 
                     </div>
 
-                    <!-- Hero Image -->
                     <div class="hero-image">
                         <img src="../../images/donation.jpeg" alt="Hands supporting a donation box">
                     </div>
 
-                    <!-- Decorative Elements -->
                     <div class="hero-decoration hero-decoration-one"></div>
                     <div class="hero-decoration hero-decoration-two"></div>
 
                 </section>
 
-                <!-- DONATION CATEGORIES  -->
+                <!-- DONATION CATEGORIES -->
                 <section class="categories">
 
-                    <!-- Category 1 -->
                     <article class="category-card">
 
                         <div class="category-icon icon-green">
@@ -182,8 +189,6 @@
 
                     </article>
 
-
-                    <!-- Category 2 -->
                     <article class="category-card">
 
                         <div class="category-icon icon-orange">
@@ -198,8 +203,6 @@
 
                     </article>
 
-
-                    <!-- Category 3 -->
                     <article class="category-card">
 
                         <div class="category-icon icon-blue">
@@ -214,12 +217,10 @@
 
                     </article>
 
-
-                    <!-- Category 4 -->
                     <article class="category-card">
 
                         <div class="category-icon icon-yellow">
-                            <i class="fa-solid fa-people-line"></i>
+                            <i class="fa-solid fa-people-group"></i>
                         </div>
 
                         <h2>Build Communities</h2>
@@ -235,7 +236,6 @@
                 <!-- FEATURED CAMPAIGNS -->
                 <section class="featured-campaigns">
 
-                    <!-- Section Heading -->
                     <div class="section-heading">
 
                         <div>
@@ -252,15 +252,12 @@
 
                     </div>
 
-
-                    <!-- Campaign Cards -->
                     <div class="campaign-grid">
 
-
-                        <!-- Campaign 1 -->
+                        <!-- CAMPAIGN 1: WINTER CLOTHES -->
                         <article class="campaign-card">
 
-                            <a href="campaign-details.html" class="campaign-image">
+                            <a href="campaign-details.html#campaign-1" class="campaign-image">
 
                                 <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
                                     alt="Volunteers helping children">
@@ -274,7 +271,7 @@
                             <div class="campaign-body">
 
                                 <h3>
-                                    <a href="campaign-details.html">
+                                    <a href="campaign-details.html#campaign-1">
                                         Winter Clothes for Families
                                     </a>
                                 </h3>
@@ -288,17 +285,14 @@
                                 </div>
 
                                 <div class="campaign-stats">
-
                                     <strong>$15,600 <span>raised</span></strong>
-
                                     <span>70%</span>
-
                                 </div>
 
                                 <div class="campaign-footer">
                                     <span>Goal: $20,000</span>
 
-                                    <a href="campaign-details.html">
+                                    <a href="campaign-details.html#campaign-1">
                                         Donate →
                                     </a>
                                 </div>
@@ -307,11 +301,10 @@
 
                         </article>
 
-
-                        <!-- Campaign 2 -->
+                        <!-- CAMPAIGN 2: MEDICAL SUPPLIES -->
                         <article class="campaign-card">
 
-                            <a href="campaign-details.html" class="campaign-image">
+                            <a href="campaign-details.html#campaign-2" class="campaign-image">
 
                                 <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
                                     alt="Healthcare professionals">
@@ -325,7 +318,7 @@
                             <div class="campaign-body">
 
                                 <h3>
-                                    <a href="campaign-details.html">
+                                    <a href="campaign-details.html#campaign-2">
                                         Medical Supplies for Clinics
                                     </a>
                                 </h3>
@@ -339,17 +332,14 @@
                                 </div>
 
                                 <div class="campaign-stats">
-
                                     <strong>$8,200 <span>raised</span></strong>
-
                                     <span>45%</span>
-
                                 </div>
 
                                 <div class="campaign-footer">
                                     <span>Goal: $18,000</span>
 
-                                    <a href="campaign-details.html">
+                                    <a href="campaign-details.html#campaign-2">
                                         Donate →
                                     </a>
                                 </div>
@@ -358,13 +348,12 @@
 
                         </article>
 
-
-                        <!-- Campaign 3 -->
+                        <!-- CAMPAIGN 3: SCHOOL SUPPLIES -->
                         <article class="campaign-card">
 
-                            <a href="campaign-details.html" class="campaign-image">
+                            <a href="campaign-details.html#campaign-3" class="campaign-image">
 
-                                <img src="../../images/3ecd004344216e4bcd85898fb90a1e68.jpg"
+                                <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
                                     alt="Children learning together">
 
                                 <span class="campaign-category">
@@ -376,8 +365,8 @@
                             <div class="campaign-body">
 
                                 <h3>
-                                    <a href="campaign-details.html">
-                                        School supplies for Children
+                                    <a href="campaign-details.html#campaign-3">
+                                        School Supplies for Children
                                     </a>
                                 </h3>
 
@@ -390,17 +379,14 @@
                                 </div>
 
                                 <div class="campaign-stats">
-
                                     <strong>$12,400 <span>raised</span></strong>
-
                                     <span>62%</span>
-
                                 </div>
 
                                 <div class="campaign-footer">
                                     <span>Goal: $20,000</span>
 
-                                    <a href="campaign-details.html">
+                                    <a href="campaign-details.html#campaign-3">
                                         Donate →
                                     </a>
                                 </div>
@@ -413,10 +399,12 @@
 
                 </section>
 
-
             </div>
 
         </div>
+
+    </div>
+
 </body>
 
 </html>

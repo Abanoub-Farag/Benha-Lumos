@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Your Donation - Lumos</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/review-donation.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="donations.html" class="logo">
+
+            <div class="logo-img">
+                <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+            </div>
+
+            <div class="logo_text">
+                <h2>Lumos</h2>
+                <p>Together for brighter futures</p>
+            </div>
+
+        </a>
+
+        <nav class="sidebar_nav">
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-inbox"></i>
+                </span>
+                <span>My Requests</span>
+            </a>
+
+            <a href="donations.html" class="nav-link active">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </span>
+                <span>Donations</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+                <span>Volunteer Opportunities</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </span>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </span>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="footer-illustration">
+                <img src="../../images/Tumblr Transparents.jpg" alt="Together we can make a difference">
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main_content">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="header-actions">
+                <button type="button" class="header-icon" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <section class="review-page">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <h1>Review Your Donation</h1>
+
+                <p>
+                    Review your selected campaign and payment method before proceeding.
+                </p>
+
+            </div>
+
+
+            <!-- Donation Layout -->
+            <div class="review-layout">
+
+                <!-- Left Column -->
+                <div class="review-main">
+
+
+                    <!-- Selected Campaign -->
+                    <article class="selected-campaign">
+
+                        <div class="campaign-image">
+                            <img id="campaignImage" src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                alt="Selected campaign">
+                        </div>
+
+                        <div class="campaign-info">
+
+                            <span class="campaign-label">Selected Campaign</span>
+
+                            <h2 id="campaignName">
+                                Winter Clothes for Families
+                            </h2>
+
+                            <span class="campaign-category" id="campaignCategory">
+                                Clothing
+                            </span>
+
+                            <p id="campaignDescription">
+                                Help families get the support they need.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Payment Form -->
+                    <form id="checkoutForm" class="payment-form">
+
+                        <h2 class="section-title">Payment Method</h2>
+
+
+                        <div class="payment-options">
+
+                            <!-- Credit / Debit Card -->
+                            <label class="payment-card">
+                                <span class="payment-details">
+                                    <input type="radio" name="payment_method" value="Cash">
+
+                                    <span class="payment-name">Cash</span>
+                                </span>
+
+                                <i class="fa-solid fa-money-bill-wave bank-icon"></i>
+                            </label>
+                            <label class="payment-card">
+
+                                <span class="payment-details">
+
+                                    <input type="radio" name="payment_method" value="Credit/Debit Card" checked
+                                        required>
+
+                                    <span class="payment-name">
+                                        Credit
+                                    </span>
+
+                                </span>
+
+                                <span class="payment-icons">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard"></i>
+                                </span>
+
+                            </label>
+
+
+                            <!-- Fawry -->
+                            <label class="payment-card">
+
+                                <span class="payment-details">
+
+                                    <input type="radio" name="payment_method" value="Fawry">
+
+                                    <span class="payment-name">
+                                        Fawry
+                                    </span>
+
+                                </span>
+
+                                <span class="payment-badge fawry-badge">
+                                    Fawry
+                                </span>
+
+                            </label>
+
+
+                            <!-- Vodafone Cash -->
+                            <label class="payment-card">
+
+                                <span class="payment-details">
+
+                                    <input type="radio" name="payment_method" value="Vodafone Cash">
+
+                                    <span class="payment-name">
+                                        Vodafone Cash
+                                    </span>
+
+                                </span>
+
+                                <span class="payment-badge vodafone-badge">
+                                    Vodafone Cash
+                                </span>
+
+                            </label>
+
+
+                            <!-- Bank Transfer -->
+                            <label class="payment-card">
+
+                                <span class="payment-details">
+
+                                    <input type="radio" name="payment_method" value="Bank Transfer">
+
+                                    <span class="payment-name">
+                                        Bank Transfer
+                                    </span>
+
+                                </span>
+
+                                <i class="fa-solid fa-building-columns bank-icon"></i>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- Terms -->
+                        <div class="terms-section">
+
+                            <label for="termsCheck">
+
+                                <input type="checkbox" id="termsCheck" required>
+
+                                <span>
+                                    I agree to the
+                                    <a href="#">Terms and Conditions</a>
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- Submit -->
+                        <button type="submit" class="donate-button">
+
+                            <span>Donate Now</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                        <p id="checkoutMessage" class="checkout-message" hidden>
+                            This is a front-end preview. No payment has been processed.
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Right Column: Summary -->
+                <aside class="donation-summary">
+
+                    <h2 class="section-title">Donation Summary</h2>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">Campaign</span>
+
+                        <p id="summaryCampaign">
+                            Winter Clothes for Families
+                        </p>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">Amount</span>
+
+                        <p class="summary-amount" id="summaryAmount">
+                            250 EGP
+                        </p>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span class="summary-label">Payment Method</span>
+
+                        <p id="summaryPaymentMethod">
+                            Credit/Debit Card
+                        </p>
+
+                    </div>
+
+
+                    <div class="secure-note">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <p>
+                            Your selected payment method will be displayed
+                            in your donation summary.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--JavaScript -->
+    <script>
+    // Campaign information
+    const campaigns = {
+        "winter-clothes": {
+            name: "Winter Clothes for Families",
+            category: "Clothing",
+            description: "Help families get warm clothes during the winter season.",
+            image: "../../images/photo-1488521787991-ed7bbaae773c.avif"
+        },
+
+        "medical-supplies": {
+            name: "Medical Supplies for Clinics",
+            category: "Healthcare",
+            description: "Help provide essential medical supplies to clinics.",
+            image: "../../images/63935c71333bf49b433a442364d2a635.jpg"
+        },
+
+        "school-kits": {
+            name: "School Supplies for Children",
+            category: "Education",
+            description: "Help children access the school supplies they need.",
+            image: "../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+        },
+
+        "food-packages": {
+            name: "Food Packages for Families",
+            category: "Food",
+            description: "Help families receive essential food supplies.",
+            image: "../../images/3e93feb0777eb984125202906e922840.jpg"
+        },
+
+        "clean-water": {
+            name: "Clean Water Initiative",
+            category: "Clean Water",
+            description: "Support access to clean and safe drinking water.",
+            image: "../../images/2254ecd8e6633e3272216c5436744f14.jpg"
+        },
+
+        "healthcare-children": {
+            name: "Healthcare for Children",
+            category: "Healthcare",
+            description: "Help children access essential healthcare services.",
+            image: "../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+        }
+    };
+
+    // Read URL parameters
+    const params = new URLSearchParams(window.location.search);
+
+    const campaignId = params.get("campaign");
+    const selectedCampaign = campaigns[campaignId];
+
+    // Campaign elements
+    const campaignImage = document.getElementById("campaignImage");
+    const campaignName = document.getElementById("campaignName");
+    const campaignCategory = document.getElementById("campaignCategory");
+    const campaignDescription = document.getElementById("campaignDescription");
+    const summaryCampaign = document.getElementById("summaryCampaign");
+    const summaryAmount = document.getElementById("summaryAmount");
+
+    // Display selected campaign
+    if (selectedCampaign) {
+        campaignName.textContent = selectedCampaign.name;
+        campaignCategory.textContent = selectedCampaign.category;
+        campaignDescription.textContent = selectedCampaign.description;
+
+        campaignImage.src = selectedCampaign.image;
+        campaignImage.alt = selectedCampaign.name;
+        campaignImage.style.display = "";
+
+        // Show an error if the image cannot load
+        campaignImage.onerror = function () {
+            this.style.display = "none";
+            console.error("Campaign image could not be loaded:", selectedCampaign.image);
+        };
+
+        summaryCampaign.textContent = selectedCampaign.name;
+    } else {
+        campaignName.textContent = "Campaign not selected";
+        campaignCategory.textContent = "";
+
+        campaignDescription.textContent =
+            "Please return to the donation page and select a campaign.";
+
+        summaryCampaign.textContent = "Campaign not selected";
+        campaignImage.style.display = "none";
+    }
+
+    // Read donation amount
+    const amountParam =
+        params.get("donationAmount") ||
+        params.get("amount") ||
+        params.get("customAmount");
+
+    const amount = Number(amountParam);
+
+    const validAmount =
+        amountParam !== null &&
+        amountParam.trim() !== "" &&
+        Number.isFinite(amount) &&
+        amount > 0;
+
+    if (validAmount) {
+        summaryAmount.textContent =
+            amount.toLocaleString("en-US") + " EGP";
+    } else {
+        summaryAmount.textContent = "Amount not selected";
+    }
+
+    // Payment method
+    const paymentRadios = document.querySelectorAll(
+        'input[name="payment_method"]'
+    );
+
+    const summaryPaymentMethod =
+        document.getElementById("summaryPaymentMethod");
+
+    const incomingPaymentMethod =
+        params.get("paymentMethod") ||
+        params.get("payment_method");
+
+    // Select payment method passed from the previous page
+    if (incomingPaymentMethod) {
+        const normalizedMethod = incomingPaymentMethod.trim().toLowerCase();
+
+        let matchedRadio = null;
+
+        paymentRadios.forEach(function (radio) {
+            if (radio.value.trim().toLowerCase() === normalizedMethod) {
+                matchedRadio = radio;
+            }
+        });
+
+        if (matchedRadio) {
+            matchedRadio.checked = true;
+        }
+    }
+
+    // Update payment summary
+    function updatePaymentSummary() {
+        const checkedRadio = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        summaryPaymentMethod.textContent = checkedRadio
+            ? checkedRadio.value
+            : "Not selected";
+    }
+
+    paymentRadios.forEach(function (radio) {
+        radio.addEventListener("change", updatePaymentSummary);
+    });
+
+    updatePaymentSummary();
+
+    // Donation form
+    const checkoutForm = document.getElementById("checkoutForm");
+    const termsCheck = document.getElementById("termsCheck");
+    const checkoutMessage = document.getElementById("checkoutMessage");
+    const donateButton = checkoutForm.querySelector(".donate-button");
+
+    checkoutForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Reset previous message
+        checkoutMessage.hidden = true;
+        checkoutMessage.textContent = "";
+        checkoutMessage.style.color = "";
+
+        // Validate campaign
+        if (!selectedCampaign) {
+            showMessage(
+                "Please return to the donation page and select a campaign.",
+                false
+            );
+            return;
+        }
+
+        // Validate amount
+        if (!validAmount) {
+            showMessage(
+                "Please return to the donation page and select a valid amount.",
+                false
+            );
+            return;
+        }
+
+        // Validate payment method
+        const selectedPayment = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        if (!selectedPayment) {
+            showMessage("Please select a payment method.", false);
+            return;
+        }
+
+        // Validate terms
+        if (!termsCheck.checked) {
+            showMessage(
+                "Please agree to the Terms and Conditions.",
+                false
+            );
+            return;
+        }
+
+        // Front-end demo only: no actual payment is processed
+        showMessage(
+            "Your donation request has been recorded successfully! " +
+            "Amount: " + amount.toLocaleString("en-US") + " EGP. " +
+            "Payment method: " + selectedPayment.value + ". " +
+            "No payment has been processed.",
+            true
+        );
+
+        // Prevent accidental repeated demo submissions
+        donateButton.disabled = true;
+        donateButton.querySelector("span").textContent = "Request Recorded";
+    });
+
+    function showMessage(message, success) {
+        checkoutMessage.textContent = message;
+        checkoutMessage.style.color = success ? "#198754" : "#d9534f";
+        checkoutMessage.hidden = false;
+    }
+</script>
+
+</body>
+
+</html>
