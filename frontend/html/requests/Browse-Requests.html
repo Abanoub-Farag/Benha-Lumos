@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Requests - Lumos</title>
+
+  <!-- Google Fonts: Poppins (Bold Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+  <!-- Core Design System Variables & Theme Integration -->
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <!-- Page Stylesheet -->
+  <link rel="stylesheet" href="../../css/requests/Browse-Requests.css">
+</head>
+<body>
+
+  <!-- Full Screen Dashboard App Layout -->
+  <div class="app-layout d-flex flex-column flex-lg-row w-100 min-vh-100">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar d-flex flex-column flex-shrink-0">
+
+      <!-- Brand Logo -->
+      <div class="sidebar-brand d-flex align-items-center">
+        <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo" class="brand-icon">
+        <span class="brand-name">Lumos</span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav flex-grow-1">
+        <ul class="nav-list list-unstyled d-flex flex-row flex-lg-column flex-wrap flex-lg-nowrap">
+          <li class="nav-item">
+            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="Browse-Requests.html" class="nav-link active d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+              </svg>
+              <span>My Requests</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="../donations/donations.html" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Donations</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Volunteer Opportunities</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="../donations/campaigns.html" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span>Campaigns</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>My Profile</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span>Notifications</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (Log Out) -->
+      <div class="sidebar-footer d-none d-lg-block">
+        <a href="#" class="nav-link logout-link d-flex align-items-center text-decoration-none">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Log Out</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content flex-grow-1 d-flex flex-column min-w-0">
+
+      <!-- Top Header & Navigation Section -->
+      <header class="page-header w-100">
+        <div class="header-inner">
+
+          <div class="header-top d-flex align-items-start justify-content-between">
+            <div class="header-title-wrap flex-grow-1">
+              <h1 class="header-title">Help Requests</h1>
+              <p class="header-subtitle mb-0">Help people in need by supporting verified community requests.</p>
+            </div>
+
+            <button type="button" class="search-btn btn p-0 rounded-circle d-flex align-items-center justify-content-center" aria-label="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Navigation Filter Pills -->
+          <nav class="nav-pills nav d-flex flex-wrap" aria-label="Request Navigation">
+            <a href="Create-Request.html" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Create Request</a>
+            <a href="Browse-Requests.html" class="pill-tab active rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Browse Requests</a>
+            <a href="Manage-Help-Requests.html" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Manage</a>
+            <a href="#" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Request Details</a>
+          </nav>
+
+        </div>
+      </header>
+
+      <!-- Browse Requests Content -->
+      <section class="browse-section w-100 flex-grow-1">
+        <div class="browse-inner container-fluid">
+
+          <!-- Section Heading: count + title -->
+          <div class="browse-heading d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="request-count rounded-pill">12 requests</span>
+            <h2 class="section-title mb-0">Find a request</h2>
+          </div>
+
+          <!-- Search -->
+          <div class="browse-search">
+            <label for="request-search" class="visually-hidden">Search requests</label>
+            <input
+              type="search"
+              id="request-search"
+              class="form-control browse-search-input"
+              placeholder="Search requests..."
+              autocomplete="off"
+            >
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="filter-chips d-flex flex-wrap" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-chip rounded-pill">Clothing</button>
+            <button type="button" class="filter-chip rounded-pill">Food</button>
+            <button type="button" class="filter-chip rounded-pill">Education</button>
+            <button type="button" class="filter-chip active rounded-pill">All</button>
+          </div>
+
+          <!-- Request Cards Feed -->
+          <div class="requests-feed row g-4">
+
+            <!-- Card 1: Education -->
+            <div class="col-12 col-lg-6">
+              <article class="browse-card">
+                <div class="browse-card-media position-relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80"
+                    alt="School supplies arranged on a desk"
+                    class="browse-card-img"
+                  >
+                  <span class="browse-username rounded-pill">@chezolivia</span>
+                </div>
+
+                <div class="browse-card-body">
+                  <div class="browse-card-tags d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <span class="status-badge badge-approved rounded-pill">Approved</span>
+                    <span class="category-badge rounded-pill">Education</span>
+                  </div>
+
+                  <h3 class="browse-card-title">School Supplies for Students</h3>
+
+                  <p class="browse-card-location d-flex align-items-center mb-2">
+                    <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Alexandria, Egypt</span>
+                  </p>
+
+                  <p class="browse-card-desc mb-0">School bags, notebooks, pencils</p>
+
+                  <a href="#" class="btn btn-view-details w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                    View Details
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Card 2: Food -->
+            <div class="col-12 col-lg-6">
+              <article class="browse-card">
+                <div class="browse-card-media position-relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80"
+                    alt="Food package with canned goods and grains"
+                    class="browse-card-img"
+                  >
+                  <span class="browse-username rounded-pill">@ajmc</span>
+                </div>
+
+                <div class="browse-card-body">
+                  <div class="browse-card-tags d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <span class="status-badge badge-pending rounded-pill">Pending</span>
+                    <span class="category-badge rounded-pill">Food &amp; Essentials</span>
+                  </div>
+
+                  <h3 class="browse-card-title">Food Package for a Family</h3>
+
+                  <p class="browse-card-location d-flex align-items-center mb-2">
+                    <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Cairo, Egypt</span>
+                  </p>
+
+                  <p class="browse-card-desc mb-0">Rice, oil, canned food, pasta</p>
+
+                  <a href="#" class="btn btn-view-details w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                    View Details
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Card 3: Clothing -->
+            <div class="col-12 col-lg-6">
+              <article class="browse-card">
+                <div class="browse-card-media position-relative">
+                  <img
+                    src="../../images/donation.jpeg"
+                    alt="Winter clothes donation"
+                    class="browse-card-img"
+                  >
+                  <span class="browse-username rounded-pill">@nour.aid</span>
+                </div>
+
+                <div class="browse-card-body">
+                  <div class="browse-card-tags d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <span class="status-badge badge-approved rounded-pill">Approved</span>
+                    <span class="category-badge rounded-pill">Clothing</span>
+                  </div>
+
+                  <h3 class="browse-card-title">Winter Clothes for Children</h3>
+
+                  <p class="browse-card-location d-flex align-items-center mb-2">
+                    <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Giza, Egypt</span>
+                  </p>
+
+                  <p class="browse-card-desc mb-0">Jackets, sweaters, warm shoes</p>
+
+                  <a href="#" class="btn btn-view-details w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                    View Details
+                  </a>
+                </div>
+              </article>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
