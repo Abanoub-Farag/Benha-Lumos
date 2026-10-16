@@ -86,7 +86,7 @@
 
 .radio-pill {
   gap: 8px;
-  background-color: #F4F2E9;
+  background-color: #FFF;
   border: 1px solid rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-sm);
   padding: 10px 18px;
@@ -96,7 +96,7 @@
 }
 
 .radio-pill:hover {
-  background-color: #ECE9DE;
+  background-color: #e0e0e0;
 }
 
 /* Custom Radio Indicator */
