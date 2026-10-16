@@ -94,8 +94,37 @@ body {
 
 .sidebar {
   width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
   border-right: 1px solid var(--border);
   padding: 24px 16px;
+  z-index: 100;
+}
+
+.sidebar-nav {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
 }
 
 .sidebar-brand {
@@ -249,10 +278,17 @@ body {
 
 @media (max-width: 991.98px) {
   .sidebar {
+    position: static;
     width: 100%;
+    height: auto;
+    overflow-y: visible;
     border-right: none;
     border-bottom: 1px solid var(--border);
     padding: 16px;
+  }
+
+  .sidebar-nav {
+    overflow-y: visible;
   }
 
   .header-inner {
