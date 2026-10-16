@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Make a Donation - Lumos</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!--CSS -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/money-donation.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="donations.html" class="logo">
+
+            <div class="logo-img">
+                <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+            </div>
+
+            <div class="logo_text">
+                <h2>Lumos</h2>
+                <p>Together for brighter futures</p>
+            </div>
+
+        </a>
+
+        <nav class="sidebar_nav">
+
+            <a href="../dashboard/dashboard.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="../my-requests/my-requests.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-inbox"></i>
+                </span>
+                <span>My Requests</span>
+            </a>
+
+            <a href="donations.html" class="nav-link active">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </span>
+                <span>Donations</span>
+            </a>
+
+            <a href="../volunteer-opportunities/volunteer-opportunities.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+                <span>Volunteer Opportunities</span>
+            </a>
+
+            <a href="campaigns.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </span>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="../my-profile/my-profile.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="../notifications/notifications.html" class="nav-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </span>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="footer-illustration">
+                <img src="../../images/Tumblr Transparents.jpg" alt="Together we can make a difference">
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main_content">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="header-actions">
+
+                <button type="button" class="header-icon" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Donation Page -->
+        <section class="donation-page">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <h1>Make a Donation</h1>
+
+                <p>
+                    Choose a campaign and the amount you want to contribute.
+                </p>
+
+            </div>
+
+
+            <!-- One Form for Campaign, Amount and Payment Method -->
+            <form id="donationForm" class="donation-form">
+
+                <!-- Campaign Selection -->
+                <section class="campaign-selection">
+
+                    <h3>Select a campaign</h3>
+
+                    <div class="campaign-list">
+
+                        <!-- Campaign 1 -->
+                        <label class="campaign-card" id="winter-clothes">
+
+                            <input type="radio" name="campaign" value="winter-clothes" checked required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                    alt="Winter Clothes for Families">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>Winter Clothes for Families</h4>
+
+                                <p class="campaign-category">
+                                    Clothing
+                                </p>
+
+                                <p class="campaign-description">
+                                    Help 200 families stay warm this winter.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 78%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        70%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Campaign 2 -->
+                        <label class="campaign-card" id="medical-supplies">
+
+                            <input type="radio" name="campaign" value="medical-supplies" required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
+                                    alt="Medical Supplies for Clinics">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>Medical Supplies for Clinics</h4>
+
+                                <p class="campaign-category">
+                                    Medical Aid
+                                </p>
+
+                                <p class="campaign-description">
+                                    Support rural clinics with essential supplies.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 41%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        45%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Campaign 3 -->
+                        <label class="campaign-card" id="school-kits">
+
+                            <input type="radio" name="campaign" value="school-kits" required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+                                    alt="School Supplies for Children">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>School Supplies for Children</h4>
+
+                                <p class="campaign-category">
+                                    Education
+                                </p>
+
+                                <p class="campaign-description">
+                                    Provide school supplies for underprivileged children.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 63%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        62%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Campaign 4 -->
+                        <label class="campaign-card" id="food-packages">
+
+                            <input type="radio" name="campaign" value="food-packages" required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/3e93feb0777eb984125202906e922840.jpg"
+                                    alt="Food Packages for Families">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>Food Packages for Families</h4>
+
+                                <p class="campaign-category">
+                                    Food
+                                </p>
+
+                                <p class="campaign-description">
+                                    Help families with essential food supplies.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        30%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Campaign 5 -->
+                        <label class="campaign-card" id="clean-water">
+
+                            <input type="radio" name="campaign" value="clean-water" required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/2254ecd8e6633e3272216c5436744f14.jpg"
+                                    alt="Clean Water Initiative">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>Clean Water Initiative</h4>
+
+                                <p class="campaign-category">
+                                    Community
+                                </p>
+
+                                <p class="campaign-description">
+                                    Provide clean water for communities.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 55%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        55%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Campaign 6 -->
+                        <label class="campaign-card" id="healthcare-children">
+
+                            <input type="radio" name="campaign" value="healthcare-children" required>
+
+                            <div class="campaign-image">
+                                <img src="../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+                                    alt="Healthcare for Children">
+                            </div>
+
+                            <div class="campaign-info">
+
+                                <h4>Healthcare for Children</h4>
+
+                                <p class="campaign-category">
+                                    Medical
+                                </p>
+
+                                <p class="campaign-description">
+                                    Support specialized treatment for children.
+                                </p>
+
+                                <div class="campaign-progress">
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%;">
+                                        </div>
+                                    </div>
+
+                                    <span class="progress-percentage">
+                                        60%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Donation Amount -->
+                <section class="amount-selection">
+
+                    <h3>Choose an amount</h3>
+
+                    <div class="amount-options">
+
+                        <label class="amount-card">
+
+                            <input type="radio" name="amount" value="100">
+
+                            <span class="amount-value">100</span>
+                            <span class="amount-currency">EGP</span>
+
+                        </label>
+
+
+                        <label class="amount-card">
+
+                            <input type="radio" name="amount" value="250" checked>
+
+                            <span class="amount-value">250</span>
+                            <span class="amount-currency">EGP</span>
+
+                        </label>
+
+
+                        <label class="amount-card">
+
+                            <input type="radio" name="amount" value="500">
+
+                            <span class="amount-value">500</span>
+                            <span class="amount-currency">EGP</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Custom Amount -->
+                    <div class="custom-amount">
+
+                        <label for="customAmount" class="visually-hidden">
+                            Enter a custom donation amount in EGP
+                        </label>
+
+                        <input type="number" id="customAmount" name="customAmount"
+                            placeholder="Enter a custom amount (EGP)" min="1" step="1">
+
+                    </div>
+
+
+                    <!-- Payment Method -->
+                    <div class="payment-selection">
+
+                        <h3>Choose a payment method</h3>
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+
+                                <input type="radio" name="paymentMethod" value="Credit/Debit Card" checked required>
+
+                                <i class="fa-regular fa-credit-card"></i>
+
+                                <span>Credit/Debit Card</span>
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input type="radio" name="paymentMethod" value="Cash" required>
+
+                                <i class="fa-solid fa-money-bill-wave"></i>
+
+                                <span>Cash</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Continue Button -->
+                    <button type="submit" class="continue-btn">
+
+                        <span>Continue to Payment</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </section>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        // Restore a campaign selected on the previous page
+        const campaignFromURL = params.get("campaign");
+
+        if (campaignFromURL) {
+            const campaignInput = document.querySelector(
+                'input[name="campaign"][value="' + campaignFromURL + '"]'
+            );
+
+            if (campaignInput) {
+                campaignInput.checked = true;
+            }
+        }
+
+        const amountRadios = document.querySelectorAll(
+            'input[name="amount"]'
+        );
+
+        const customAmount = document.getElementById("customAmount");
+
+        // Choosing a preset amount clears the custom amount
+        amountRadios.forEach(function (radio) {
+            radio.addEventListener("change", function () {
+                if (this.checked) {
+                    customAmount.value = "";
+                }
+            });
+        });
+
+        // Entering a custom amount deselects preset amounts
+        customAmount.addEventListener("input", function () {
+            if (this.value !== "") {
+                amountRadios.forEach(function (radio) {
+                    radio.checked = false;
+                });
+            }
+        });
+
+        // Validate and send the selected details to Review
+        document.getElementById("donationForm").addEventListener(
+            "submit",
+            function (event) {
+                event.preventDefault();
+
+                const campaign = document.querySelector(
+                    'input[name="campaign"]:checked'
+                );
+
+                const presetAmount = document.querySelector(
+                    'input[name="amount"]:checked'
+                );
+
+                const customValue = customAmount.value.trim();
+
+                let amount;
+
+                if (customValue !== "") {
+                    amount = Number(customValue);
+                } else if (presetAmount) {
+                    amount = Number(presetAmount.value);
+                }
+
+                const payment = document.querySelector(
+                    'input[name="paymentMethod"]:checked'
+                );
+
+                if (!campaign) {
+                    alert("Please select a campaign.");
+                    return;
+                }
+
+                if (!Number.isFinite(amount) || amount <= 0) {
+                    alert("Please select or enter a valid donation amount.");
+                    return;
+                }
+
+                if (!payment) {
+                    alert("Please select a payment method.");
+                    return;
+                }
+
+                const reviewParams = new URLSearchParams();
+
+                reviewParams.set("campaign", campaign.value);
+                reviewParams.set("donationAmount", String(amount));
+                reviewParams.set("paymentMethod", payment.value);
+
+                window.location.href =
+                    "review-donation.html?" + reviewParams.toString();
+            }
+        );
+    </script>
+
+</body>
+
+</html>

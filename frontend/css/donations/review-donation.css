@@ -1,0 +1,559 @@
+/* ========================================
+   Review Donation Page
+======================================== */
+
+.review-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px 40px 45px;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   Page Heading
+======================================== */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.page-heading p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Main Layout
+======================================== */
+
+.review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 28px;
+}
+
+.review-main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+/* ========================================
+   Selected Campaign
+======================================== */
+
+.selected-campaign {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    transition: var(--transition-fast);
+}
+
+.selected-campaign:hover {
+    border-color: var(--primary-light);
+}
+
+.campaign-image {
+    flex: 0 0 190px;
+    width: 190px;
+    min-height: 180px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+}
+
+.campaign-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    object-fit: cover;
+}
+
+.campaign-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+}
+
+.campaign-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.campaign-info h2 {
+    margin: 0 0 10px;
+    font-family: var(--font-heading);
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.campaign-category {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campaign-info p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Payment Form
+======================================== */
+
+.payment-form {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+}
+
+.section-title {
+    margin: 0 0 22px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   Payment Options
+======================================== */
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 65px;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: var(--transition-fast);
+}
+
+.payment-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.payment-card:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.payment-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.payment-details input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.payment-name {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.payment-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 28px;
+}
+
+.payment-icons .fa-cc-visa {
+    color: #17479e;
+}
+
+.payment-icons .fa-cc-mastercard {
+    color: #e33a32;
+}
+
+.payment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fawry-badge {
+    background: #fff0c2;
+    color: #8b5700;
+}
+
+.vodafone-badge {
+    background: #ffe8e8;
+    color: #d71920;
+}
+
+.bank-icon {
+    font-size: 23px;
+    color: var(--primary);
+}
+
+/* ========================================
+   Terms and Conditions
+======================================== */
+
+.terms-section {
+    margin: 24px 0;
+}
+
+.terms-section label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.terms-section input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.terms-section span {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.terms-section a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.terms-section a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   Donate Button
+======================================== */
+
+.donate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.donate-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.donate-button:active {
+    transform: translateY(0);
+}
+
+.donate-button i {
+    font-size: 14px;
+}
+
+/* ========================================
+   Checkout Message
+======================================== */
+
+.checkout-message {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.checkout-message[hidden] {
+    display: none;
+}
+
+/* ========================================
+   Donation Summary
+======================================== */
+
+.donation-summary {
+    position: sticky;
+    top: 25px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+}
+
+.donation-summary .section-title {
+    padding-bottom: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-label {
+    display: block;
+    margin-bottom: 9px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.summary-item p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.summary-item .summary-amount {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.secure-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 22px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+}
+
+.secure-note i {
+    margin-top: 3px;
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.secure-note p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+
+@media (max-width: 1100px) {
+    .review-page {
+        padding: 30px 25px 40px;
+    }
+
+    .review-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 20px;
+    }
+
+    .selected-campaign {
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .campaign-image {
+        flex-basis: 155px;
+        width: 155px;
+    }
+
+    .campaign-info h2 {
+        font-size: 19px;
+    }
+
+    .payment-form,
+    .donation-summary {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .donation-summary {
+        position: static;
+        order: -1;
+    }
+
+    .review-main {
+        order: 1;
+    }
+
+    .donation-summary .section-title {
+        margin-bottom: 5px;
+    }
+
+    .summary-item {
+        padding: 13px 0;
+    }
+}
+
+@media (max-width: 550px) {
+    .review-page {
+        padding: 24px 15px 30px;
+    }
+
+    .page-heading {
+        margin-bottom: 22px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .page-heading p {
+        font-size: 14px;
+    }
+
+    .selected-campaign {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .campaign-image {
+        flex: none;
+        width: 100%;
+        height: 190px;
+        min-height: 190px;
+    }
+
+    .campaign-image img {
+        height: 190px;
+        min-height: 190px;
+    }
+
+    .campaign-info h2 {
+        font-size: 19px;
+    }
+
+    .payment-form,
+    .donation-summary {
+        padding: 17px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .payment-card {
+        padding: 13px;
+    }
+
+    .payment-name {
+        font-size: 13px;
+    }
+
+    .payment-icons {
+        font-size: 23px;
+    }
+
+    .payment-badge {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .summary-item .summary-amount {
+        font-size: 23px;
+    }
+}

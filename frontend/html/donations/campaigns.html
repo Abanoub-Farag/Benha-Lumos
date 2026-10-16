@@ -13,8 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="../../css/donations/global.css">
     <link rel="stylesheet" href="../../css/donations/campaigns.css">
@@ -22,557 +21,556 @@
 
 <body>
 
-<div class="dashboard">
+    <div class="dashboard">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <a href="donations.html" class="logo">
-            <div class="logo-img">
-                <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+            <a href="donations.html" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                </div>
+
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
+
+            <nav class="sidebar_nav">
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
+                    <span>My Requests</span>
+                </a>
+
+                <a href="donations.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Donations</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>Volunteer Opportunities</span>
+                </a>
+
+                <a href="campaigns.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Campaigns</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Change the world">
+                </div>
             </div>
 
-            <div class="logo_text">
-                <h2>Lumos</h2>
-                <p>Together for brighter futures</p>
-            </div>
-        </a>
+        </aside>
 
-        <nav class="sidebar_nav">
+        <!-- MAIN CONTENT -->
+        <div class="main_content">
 
-            <a href="#" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-house"></i>
-                </span>
-                <span>Dashboard</span>
-            </a>
+            <main class="page-content">
 
-            <a href="#" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </span>
-                <span>My Requests</span>
-            </a>
+                <!-- SEARCH -->
+                <div class="campaign-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
 
-            <a href="donations.html" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-hand-holding-heart"></i>
-                </span>
-                <span>Donations</span>
-            </a>
+                    <input type="search" placeholder="Search campaigns..." aria-label="Search campaigns">
+                </div>
 
-            <a href="#" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-handshake-angle"></i>
-                </span>
-                <span>Volunteer Opportunities</span>
-            </a>
+                <!-- ALL CAMPAIGNS -->
+                <section class="featured-campaigns">
 
-            <a href="campaigns.html" class="nav-link active" aria-current="page">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-building-flag"></i>
-                </span>
-                <span>Campaigns</span>
-            </a>
-
-            <a href="#" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-user"></i>
-                </span>
-                <span>My Profile</span>
-            </a>
-
-            <a href="#" class="nav-link">
-                <span class="nav-icon">
-                    <i class="fa-solid fa-bell"></i>
-                </span>
-                <span>Notifications</span>
-            </a>
-
-        </nav>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <div class="main_content">
-
-        <main class="page-content">
-
-            <!-- SEARCH -->
-            <div class="campaign-search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input
-                    type="search"
-                    placeholder="Search campaigns..."
-                    aria-label="Search campaigns">
-            </div>
-
-            <!-- ALL CAMPAIGNS -->
-            <section class="featured-campaigns">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>All Campaigns</h2>
-                        <p>Discover campaigns that need your support.</p>
+                    <div class="section-heading">
+                        <div>
+                            <h2>All Campaigns</h2>
+                            <p>Discover campaigns that need your support.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="campaign-grid">
+                    <div class="campaign-grid">
 
-                    <!-- CAMPAIGN 1 -->
-                    <details class="campaign-card">
+                        <!-- CAMPAIGN 1 -->
+                        <details class="campaign-card">
 
-                        <summary class="campaign-summary">
+                            <summary class="campaign-summary">
 
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/photo-1488521787991-ed7bbaae773c.avif"
-                                    alt="Winter Clothes for Families">
+                                <div class="campaign-image">
+                                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                        alt="Winter Clothes for Families">
 
-                                <span class="campaign-category">Clothing</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>Winter Clothes for Families</h3>
-
-                                <p>Help 200 families stay warm this winter.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:70%"></div>
+                                    <span class="campaign-category">Clothing</span>
                                 </div>
 
-                                <div class="campaign-stats">
-                                    <strong>$15,600 <span>raised</span></strong>
-                                    <span>70%</span>
+                                <div class="campaign-body">
+
+                                    <h3>Winter Clothes for Families</h3>
+
+                                    <p>Help 200 families stay warm this winter.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:70%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$15,600 <span>raised</span></strong>
+                                        <span>70%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $20,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
                                 </div>
 
-                                <div class="campaign-footer">
-                                    <span>Goal: $20,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
+                            </summary>
+
+                            <div class="campaign-expanded">
+
+                                <h3>About this campaign</h3>
+
+                                <p>
+                                    Help families prepare for winter by providing warm clothes,
+                                    blankets, and essential winter items.
+                                </p>
+
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Beneficiaries</span>
+                                        <strong>200 families</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Location</span>
+                                        <strong>Cairo, Egypt</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$15,600</strong>
+                                    </div>
                                 </div>
 
-                            </div>
-
-                        </summary>
-
-                        <div class="campaign-expanded">
-
-                            <h3>About this campaign</h3>
-
-                            <p>
-                                Help families prepare for winter by providing warm clothes,
-                                blankets, and essential winter items.
-                            </p>
-
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Beneficiaries</span>
-                                    <strong>200 families</strong>
-                                </div>
-
-                                <div>
-                                    <span>Location</span>
-                                    <strong>Cairo, Egypt</strong>
-                                </div>
-
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$15,600</strong>
-                                </div>
-                            </div>
-
-                            <a href="campaign-details.html#campaign-1" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-
-                        </div>
-
-                    </details>
-
-                    <!-- CAMPAIGN 2 -->
-                    <details class="campaign-card">
-
-                        <summary class="campaign-summary">
-
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/63935c71333bf49b433a442364d2a635.jpg"
-                                    alt="Medical Supplies for Clinics">
-
-                                <span class="campaign-category">Medical</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>Medical Supplies for Clinics</h3>
-
-                                <p>Support rural clinics with essential medical supplies.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:45%"></div>
-                                </div>
-
-                                <div class="campaign-stats">
-                                    <strong>$8,200 <span>raised</span></strong>
-                                    <span>45%</span>
-                                </div>
-
-                                <div class="campaign-footer">
-                                    <span>Goal: $18,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
-                                </div>
+                                <a href="campaign-details.html#campaign-1" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
 
                             </div>
 
-                        </summary>
+                        </details>
 
-                        <div class="campaign-expanded">
+                        <!-- CAMPAIGN 2 -->
+                        <details class="campaign-card">
 
-                            <h3>About this campaign</h3>
+                            <summary class="campaign-summary">
 
-                            <p>
-                                Help rural clinics obtain essential medical supplies
-                                needed to provide better healthcare services.
-                            </p>
+                                <div class="campaign-image">
+                                    <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
+                                        alt="Medical Supplies for Clinics">
 
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Category</span>
-                                    <strong>Medical</strong>
+                                    <span class="campaign-category">Medical</span>
                                 </div>
 
-                                <div>
-                                    <span>Location</span>
-                                    <strong>Rural Egypt</strong>
+                                <div class="campaign-body">
+
+                                    <h3>Medical Supplies for Clinics</h3>
+
+                                    <p>Support rural clinics with essential medical supplies.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:45%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$8,200 <span>raised</span></strong>
+                                        <span>45%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $18,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$8,200</strong>
-                                </div>
-                            </div>
+                            </summary>
 
-                            <a href="campaign-details.html#campaign-2" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
+                            <div class="campaign-expanded">
 
-                        </div>
+                                <h3>About this campaign</h3>
 
-                    </details>
+                                <p>
+                                    Help rural clinics obtain essential medical supplies
+                                    needed to provide better healthcare services.
+                                </p>
 
-                    <!-- CAMPAIGN 3 -->
-                    <details class="campaign-card">
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Category</span>
+                                        <strong>Medical</strong>
+                                    </div>
 
-                        <summary class="campaign-summary">
+                                    <div>
+                                        <span>Location</span>
+                                        <strong>Rural Egypt</strong>
+                                    </div>
 
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
-                                    alt="School Supplies for Children">
-
-                                <span class="campaign-category">Education</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>School Supplies for Children</h3>
-
-                                <p>Provide school supplies for underprivileged children.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:62%"></div>
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$8,200</strong>
+                                    </div>
                                 </div>
 
-                                <div class="campaign-stats">
-                                    <strong>$12,400 <span>raised</span></strong>
-                                    <span>62%</span>
-                                </div>
-
-                                <div class="campaign-footer">
-                                    <span>Goal: $20,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
-                                </div>
-
-                            </div>
-
-                        </summary>
-
-                        <div class="campaign-expanded">
-
-                            <h3>About this campaign</h3>
-
-                            <p>
-                                Support children's education by helping provide the
-                                school supplies they need to learn and grow.
-                            </p>
-
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Category</span>
-                                    <strong>Education</strong>
-                                </div>
-
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$12,400</strong>
-                                </div>
-
-                                <div>
-                                    <span>Campaign goal</span>
-                                    <strong>$20,000</strong>
-                                </div>
-                            </div>
-
-                            <a href="campaign-details.html#campaign-3" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-
-                        </div>
-
-                    </details>
-
-                    <!-- CAMPAIGN 4 -->
-                    <details class="campaign-card">
-
-                        <summary class="campaign-summary">
-
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/3e93feb0777eb984125202906e922840.jpg"
-                                    alt="Food Packages for Families">
-
-                                <span class="campaign-category">Food</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>Food Packages for Families</h3>
-
-                                <p>Help families with essential food supplies.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:30%"></div>
-                                </div>
-
-                                <div class="campaign-stats">
-                                    <strong>$4,800 <span>raised</span></strong>
-                                    <span>30%</span>
-                                </div>
-
-                                <div class="campaign-footer">
-                                    <span>Goal: $16,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
-                                </div>
+                                <a href="campaign-details.html#campaign-2" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
 
                             </div>
 
-                        </summary>
+                        </details>
 
-                        <div class="campaign-expanded">
+                        <!-- CAMPAIGN 3 -->
+                        <details class="campaign-card">
 
-                            <h3>About this campaign</h3>
+                            <summary class="campaign-summary">
 
-                            <p>
-                                Help families access essential food supplies and
-                                meet their everyday nutritional needs.
-                            </p>
+                                <div class="campaign-image">
+                                    <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+                                        alt="School Supplies for Children">
 
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Category</span>
-                                    <strong>Food</strong>
+                                    <span class="campaign-category">Education</span>
                                 </div>
 
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$4,800</strong>
+                                <div class="campaign-body">
+
+                                    <h3>School Supplies for Children</h3>
+
+                                    <p>Provide school supplies for underprivileged children.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:62%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$12,400 <span>raised</span></strong>
+                                        <span>62%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $20,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <span>Campaign goal</span>
-                                    <strong>$16,000</strong>
-                                </div>
-                            </div>
+                            </summary>
 
-                            <a href="campaign-details.html#campaign-4" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
+                            <div class="campaign-expanded">
 
-                        </div>
+                                <h3>About this campaign</h3>
 
-                    </details>
+                                <p>
+                                    Support children's education by helping provide the
+                                    school supplies they need to learn and grow.
+                                </p>
 
-                    <!-- CAMPAIGN 5 -->
-                    <details class="campaign-card">
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Category</span>
+                                        <strong>Education</strong>
+                                    </div>
 
-                        <summary class="campaign-summary">
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$12,400</strong>
+                                    </div>
 
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/2254ecd8e6633e3272216c5436744f14.jpg"
-                                    alt="Clean Water Initiative">
-
-                                <span class="campaign-category">Community</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>Clean Water Initiative</h3>
-
-                                <p>Provide clean water for communities.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:55%"></div>
+                                    <div>
+                                        <span>Campaign goal</span>
+                                        <strong>$20,000</strong>
+                                    </div>
                                 </div>
 
-                                <div class="campaign-stats">
-                                    <strong>$5,400 <span>raised</span></strong>
-                                    <span>55%</span>
-                                </div>
-
-                                <div class="campaign-footer">
-                                    <span>Goal: $10,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
-                                </div>
-
-                            </div>
-
-                        </summary>
-
-                        <div class="campaign-expanded">
-
-                            <h3>About this campaign</h3>
-
-                            <p>
-                                Help communities gain better access to clean water
-                                and improve everyday living conditions.
-                            </p>
-
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Category</span>
-                                    <strong>Community</strong>
-                                </div>
-
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$5,400</strong>
-                                </div>
-
-                                <div>
-                                    <span>Campaign goal</span>
-                                    <strong>$10,000</strong>
-                                </div>
-                            </div>
-
-                            <a href="campaign-details.html#campaign-5" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-
-                        </div>
-
-                    </details>
-
-                    <!-- CAMPAIGN 6 -->
-                    <details class="campaign-card">
-
-                        <summary class="campaign-summary">
-
-                            <div class="campaign-image">
-                                <img
-                                    src="../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
-                                    alt="Healthcare for Children">
-
-                                <span class="campaign-category">Medical</span>
-                            </div>
-
-                            <div class="campaign-body">
-
-                                <h3>Healthcare for Children</h3>
-
-                                <p>Support specialized treatment for children.</p>
-
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width:60%"></div>
-                                </div>
-
-                                <div class="campaign-stats">
-                                    <strong>$10,000 <span>raised</span></strong>
-                                    <span>60%</span>
-                                </div>
-
-                                <div class="campaign-footer">
-                                    <span>Goal: $17,000</span>
-                                    <span class="expand-label">
-                                        View details <i class="fa-solid fa-chevron-down"></i>
-                                    </span>
-                                </div>
+                                <a href="campaign-details.html#campaign-3" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
 
                             </div>
 
-                        </summary>
+                        </details>
 
-                        <div class="campaign-expanded">
+                        <!-- CAMPAIGN 4 -->
+                        <details class="campaign-card">
 
-                            <h3>About this campaign</h3>
+                            <summary class="campaign-summary">
 
-                            <p>
-                                Support children's healthcare by helping provide
-                                access to specialized treatment and medical care.
-                            </p>
+                                <div class="campaign-image">
+                                    <img src="../../images/3e93feb0777eb984125202906e922840.jpg"
+                                        alt="Food Packages for Families">
 
-                            <div class="expanded-stats">
-                                <div>
-                                    <span>Category</span>
-                                    <strong>Medical</strong>
+                                    <span class="campaign-category">Food</span>
                                 </div>
 
-                                <div>
-                                    <span>Amount raised</span>
-                                    <strong>$10,000</strong>
+                                <div class="campaign-body">
+
+                                    <h3>Food Packages for Families</h3>
+
+                                    <p>Help families with essential food supplies.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:30%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$4,800 <span>raised</span></strong>
+                                        <span>30%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $16,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
                                 </div>
 
-                                <div>
-                                    <span>Campaign goal</span>
-                                    <strong>$17,000</strong>
+                            </summary>
+
+                            <div class="campaign-expanded">
+
+                                <h3>About this campaign</h3>
+
+                                <p>
+                                    Help families access essential food supplies and
+                                    meet their everyday nutritional needs.
+                                </p>
+
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Category</span>
+                                        <strong>Food</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$4,800</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Campaign goal</span>
+                                        <strong>$16,000</strong>
+                                    </div>
                                 </div>
+
+                                <a href="campaign-details.html#campaign-4" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
                             </div>
 
-                            <a href="campaign-details.html#campaign-6" class="details-button">
-                                View Full Details
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
+                        </details>
 
-                        </div>
+                        <!-- CAMPAIGN 5 -->
+                        <details class="campaign-card">
 
-                    </details>
+                            <summary class="campaign-summary">
 
-                </div>
+                                <div class="campaign-image">
+                                    <img src="../../images/2254ecd8e6633e3272216c5436744f14.jpg"
+                                        alt="Clean Water Initiative">
 
-            </section>
+                                    <span class="campaign-category">Community</span>
+                                </div>
 
-        </main>
+                                <div class="campaign-body">
+
+                                    <h3>Clean Water Initiative</h3>
+
+                                    <p>Provide clean water for communities.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:55%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$5,400 <span>raised</span></strong>
+                                        <span>55%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $10,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </summary>
+
+                            <div class="campaign-expanded">
+
+                                <h3>About this campaign</h3>
+
+                                <p>
+                                    Help communities gain better access to clean water
+                                    and improve everyday living conditions.
+                                </p>
+
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Category</span>
+                                        <strong>Community</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$5,400</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Campaign goal</span>
+                                        <strong>$10,000</strong>
+                                    </div>
+                                </div>
+
+                                <a href="campaign-details.html#campaign-5" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </details>
+
+                        <!-- CAMPAIGN 6 -->
+                        <details class="campaign-card">
+
+                            <summary class="campaign-summary">
+
+                                <div class="campaign-image">
+                                    <img src="../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+                                        alt="Healthcare for Children">
+
+                                    <span class="campaign-category">Medical</span>
+                                </div>
+
+                                <div class="campaign-body">
+
+                                    <h3>Healthcare for Children</h3>
+
+                                    <p>Support specialized treatment for children.</p>
+
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:60%"></div>
+                                    </div>
+
+                                    <div class="campaign-stats">
+                                        <strong>$10,000 <span>raised</span></strong>
+                                        <span>60%</span>
+                                    </div>
+
+                                    <div class="campaign-footer">
+                                        <span>Goal: $17,000</span>
+                                        <span class="expand-label">
+                                            View details <i class="fa-solid fa-chevron-down"></i>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </summary>
+
+                            <div class="campaign-expanded">
+
+                                <h3>About this campaign</h3>
+
+                                <p>
+                                    Support children's healthcare by helping provide
+                                    access to specialized treatment and medical care.
+                                </p>
+
+                                <div class="expanded-stats">
+                                    <div>
+                                        <span>Category</span>
+                                        <strong>Medical</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Amount raised</span>
+                                        <strong>$10,000</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Campaign goal</span>
+                                        <strong>$17,000</strong>
+                                    </div>
+                                </div>
+
+                                <a href="campaign-details.html#campaign-6" class="details-button">
+                                    View Full Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
 
     </div>
 
-</div>
-
 </body>
+
 </html>

@@ -1,349 +1,349 @@
 /* ========================= 
    LUMOS DESIGN SYSTEM 
-========================= */ 
+========================= */
 
-:root { 
-    --primary: #0F766E; 
-    --primary-hover: #0d5f59; 
-    --primary-light: #E6F4EA; 
+:root {
+    --primary: #0F766E;
+    --primary-hover: #0d5f59;
+    --primary-light: #E6F4EA;
 
-    --secondary: #F59E0B; 
-    --accent: #10B981; 
+    --secondary: #F59E0B;
+    --accent: #10B981;
 
-    --background: #F9FAFB; 
-    --surface: #FFFFFF; 
+    --background: #F9FAFB;
+    --surface: #FFFFFF;
 
-    --text-primary: #1F2937; 
-    --text-secondary: #6B7280; 
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
 
-    --border: #E5E7EB; 
+    --border: #E5E7EB;
 
-    --font-heading: 'Poppins', sans-serif; 
-    --font-body: 'Inter', sans-serif; 
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
 
-    --radius-sm: 8px; 
-    --transition-fast: 0.2s ease; 
-} 
+    --radius-sm: 8px;
+    --transition-fast: 0.2s ease;
+}
 
 /* ========================= 
    GENERAL STYLES 
-========================= */ 
+========================= */
 
-* { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-} 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-body { 
-    font-family: var(--font-body); 
-    background-color: var(--background); 
-    color: var(--text-primary); 
-    font-size: 14px; 
-} 
+body {
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-size: 14px;
+}
 
-a { 
-    text-decoration: none; 
-    color: inherit; 
-} 
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-button, 
-input, 
-textarea, 
-select { 
-    font: inherit; 
-} 
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
 
 /* ========================= 
    DASHBOARD 
-========================= */ 
+========================= */
 
-.dashboard { 
-    display: flex; 
-    min-height: 100vh; 
-} 
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
 
 /* ========================= 
    SIDEBAR 
-========================= */ 
+========================= */
 
-.sidebar { 
-    width: 220px; 
-    min-width: 220px; 
-    height: 100vh; 
-    display: flex; 
-    flex-direction: column; 
-    padding: 20px 14px; 
-    background-color: var(--surface); 
-    border-right: 1px solid var(--border); 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    z-index: 1000; 
-    overflow-y: auto; 
-} 
+.sidebar {
+    width: 220px;
+    min-width: 220px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    overflow-y: auto;
+}
 
 /* ========================= 
    LOGO 
-========================= */ 
+========================= */
 
-.logo { 
-    display: flex; 
-    align-items: center; 
-    gap: 9px; 
-    padding: 0 4px; 
-    margin-bottom: 32px; 
-} 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 4px;
+    margin-bottom: 32px;
+}
 
-.logo-img { 
-    width: 38px; 
-    height: 38px; 
-    flex-shrink: 0; 
-} 
+.logo-img {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
 
-.logo-img img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: contain; 
-} 
+.logo-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
-.logo_text h2 { 
-    font-family: var(--font-heading); 
-    font-size: 19px; 
-    font-weight: 700; 
-    line-height: 1.3; 
-} 
+.logo_text h2 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+}
 
-.logo_text p { 
-    font-size: 9px; 
-    color: var(--text-secondary); 
-    line-height: 1.5; 
-    white-space: nowrap; 
-} 
+.logo_text p {
+    font-size: 9px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    white-space: nowrap;
+}
 
 /* ========================= 
    SIDEBAR NAVIGATION 
-========================= */ 
+========================= */
 
-.sidebar_nav { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 7px; 
-    width: 100%; 
-} 
+.sidebar_nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
 
-.nav-link, 
-.nav_link { 
-    display: flex; 
-    align-items: center; 
-    gap: 11px; 
-    width: 100%; 
-    min-height: 42px; 
-    padding: 11px 12px; 
-    border-radius: var(--radius-sm); 
-    color: var(--text-secondary); 
-    font-family: var(--font-body); 
-    font-size: 13px; 
-    font-weight: 500; 
-    transition: background-color var(--transition-fast), color var(--transition-fast); 
-} 
+.nav-link,
+.nav_link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
 
-.nav-icon, 
-.nav_icon { 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    width: 18px; 
-    min-width: 18px; 
-    font-size: 15px; 
-} 
+.nav-icon,
+.nav_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    min-width: 18px;
+    font-size: 15px;
+}
 
-.nav-link:hover, 
-.nav_link:hover { 
-    background-color: var(--primary-light); 
-    color: var(--primary); 
-} 
+.nav-link:hover,
+.nav_link:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
 
-.nav-link.active, 
-.nav_link.active { 
-    background-color: var(--primary); 
-    color: var(--surface); 
-    font-weight: 600; 
-} 
+.nav-link.active,
+.nav_link.active {
+    background-color: var(--primary);
+    color: var(--surface);
+    font-weight: 600;
+}
 
 /* ========================= 
    SIDEBAR FOOTER 
-========================= */ 
+========================= */
 
-.sidebar-footer { 
-    margin-top: auto; 
-    width: 100%; 
-    padding: 0; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    background-color: var(--surface); 
-    overflow: hidden; 
-} 
+.sidebar-footer {
+    margin-top: auto;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--surface);
+    overflow: hidden;
+}
 
-.footer-illustration { 
-    width: 100%; 
-    height: 120px; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    padding: 0 4px; 
-    background-color: var(--surface); 
-} 
+.footer-illustration {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 4px;
+    background-color: var(--surface);
+}
 
-.footer-illustration img { 
-    display: block; 
-    width: 130%; 
-    height: auto; 
-    transform: scale(1.3); 
-    object-fit: contain; 
-    background-color: var(--surface); 
-} 
+.footer-illustration img {
+    display: block;
+    width: 130%;
+    height: auto;
+    transform: scale(1.3);
+    object-fit: contain;
+    background-color: var(--surface);
+}
 
 /* ========================= 
    MAIN CONTENT & HEADER 
-========================= */ 
+========================= */
 
-.main_content { 
-    margin-left: 220px; 
-    flex: 1; 
-    display: flex; 
-    flex-direction: column; 
-    background-color: var(--background); 
-    min-height: 100vh; 
-    min-width: 0; 
-    padding-top: 80px; 
-} 
+.main_content {
+    margin-left: 220px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    min-height: 100vh;
+    min-width: 0;
+    padding-top: 80px;
+}
 
-.header { 
-    display: flex; 
-    align-items: center; 
-    justify-content: flex-end; 
-    padding: 20px 40px; 
-    background-color: var(--surface); 
-    border-bottom: 1px solid var(--border); 
-    width: calc(100% - 220px); 
-    min-height: 80px; 
-    position: fixed; 
-    top: 0; 
-    left: 220px; 
-    z-index: 999; 
-} 
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 40px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    width: calc(100% - 220px);
+    min-height: 80px;
+    position: fixed;
+    top: 0;
+    left: 220px;
+    z-index: 999;
+}
 
 /* ========================= 
    TOP NAVIGATION 
-========================= */ 
+========================= */
 
-.top-nav { 
-    display: flex; 
-    align-items: center; 
-    gap: 32px; 
-} 
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
 
-.top-nav a { 
-    font-family: var(--font-body); 
-    font-size: 14px; 
-    font-weight: 500; 
-    color: var(--text-secondary); 
-    transition: color var(--transition-fast); 
-    text-decoration: none; 
-} 
+.top-nav a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    text-decoration: none;
+}
 
-.top-nav a:hover, 
-.top-nav a.active { 
-    color: var(--primary); 
-    font-weight: 600; 
-} 
+.top-nav a:hover,
+.top-nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
 
 /* ========================= 
    HEADER ACTIONS 
-========================= */ 
+========================= */
 
-.header-actions { 
-    display: flex; 
-    align-items: center; 
-    justify-content: flex-end; 
-    gap: 14px; 
-    width: 100%; 
-} 
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    width: 100%;
+}
 
-.header-icon { 
-    background: var(--surface); 
-    border: 1px solid var(--border); 
-    width: 38px; 
-    height: 38px; 
-    border-radius: 50%; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    color: var(--text-secondary); 
-    font-size: 14px; 
-    cursor: pointer; 
-    transition: all var(--transition-fast); 
-} 
+.header-icon {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
 
-.header-icon:hover { 
-    background-color: var(--primary-light); 
-    color: var(--primary); 
-    border-color: transparent; 
-} 
+.header-icon:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-color: transparent;
+}
 
 /* ========================= 
    RESPONSIVE 
-========================= */ 
+========================= */
 
-@media (max-width: 480px) { 
+@media (max-width: 480px) {
 
-    .sidebar { 
-        width: 65px; 
-        min-width: 65px; 
-        padding: 15px 7px; 
-    } 
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 7px;
+    }
 
-    .logo { 
-        justify-content: center; 
-        padding: 0; 
-        margin-bottom: 30px; 
-    } 
+    .logo {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 30px;
+    }
 
-    .logo-img { 
-        width: 35px; 
-        height: 35px; 
-    } 
+    .logo-img {
+        width: 35px;
+        height: 35px;
+    }
 
-    .logo_text { 
-        display: none; 
-    } 
+    .logo_text {
+        display: none;
+    }
 
-    .nav-link, 
-    .nav_link { 
-        justify-content: center; 
-        padding: 10px 5px; 
-    } 
+    .nav-link,
+    .nav_link {
+        justify-content: center;
+        padding: 10px 5px;
+    }
 
-    .nav-link > span:last-child, 
-    .nav_link > span:last-child { 
-        display: none; 
-    } 
+    .nav-link>span:last-child,
+    .nav_link>span:last-child {
+        display: none;
+    }
 
-    .nav-icon, 
-    .nav_icon { 
-        font-size: 16px; 
-    } 
+    .nav-icon,
+    .nav_icon {
+        font-size: 16px;
+    }
 
-    .header { 
-        left: 65px; 
-        width: calc(100% - 65px); 
-        padding: 15px; 
-    } 
+    .header {
+        left: 65px;
+        width: calc(100% - 65px);
+        padding: 15px;
+    }
 
-    .main_content { 
-        margin-left: 65px; 
-    } 
+    .main_content {
+        margin-left: 65px;
+    }
 
 }

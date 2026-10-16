@@ -42,7 +42,7 @@
     color: var(--text-muted);
 }
 
-.campaign-search > i {
+.campaign-search>i {
     position: absolute;
     top: 50%;
     left: 14px;
@@ -235,7 +235,7 @@
     font-weight: 400;
 }
 
-.campaign-stats > span {
+.campaign-stats>span {
     color: var(--text-secondary);
     font-weight: 600;
     white-space: nowrap;
@@ -254,7 +254,7 @@
     font-size: 12px;
 }
 
-.campaign-footer > span:first-child {
+.campaign-footer>span:first-child {
     color: var(--text-secondary);
 }
 
@@ -297,7 +297,7 @@
     font-weight: 700;
 }
 
-.campaign-expanded > p {
+.campaign-expanded>p {
     margin: 0 0 16px;
     color: var(--text-secondary);
     font-family: var(--font-body);
@@ -312,7 +312,7 @@
     margin-bottom: 17px;
 }
 
-.expanded-stats > div {
+.expanded-stats>div {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -416,6 +416,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .campaign-card,
     .campaign-image img,
     .expand-label i,

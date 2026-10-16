@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - My Donations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/my-donations.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <a href="donations.html" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                </div>
+
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
+
+            <nav class="sidebar_nav">
+
+                <a href="../dashboard/dashboard.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../my-requests/my-requests.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
+                    <span>My Requests</span>
+                </a>
+
+                <a href="donations.html" class="nav-link active">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Donations</span>
+                </a>
+
+                <a href="../volunteer-opportunities/volunteer-opportunities.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>Volunteer Opportunities</span>
+                </a>
+
+                <a href="campaigns.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Campaigns</span>
+                </a>
+
+                <a href="../profile/my-profile.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../notifications/notifications.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Together we can make a difference">
+                </div>
+            </div>
+
+        </aside>
+
+        <div class="main_content">
+
+            <header class="header">
+                <div class="header-actions">
+                    <button class="header-icon" type="button" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-content my-donations-page">
+
+                <section class="my-donations-header">
+                    <div>
+                        <h1>My Donations</h1>
+                        <p>Keep track of your contributions and manage your donation requests.</p>
+                    </div>
+
+                    <a href="donations.html" class="donation-btn primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Make a Donation
+                    </a>
+                </section>
+
+                <section class="donation-stats">
+
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Total Donations</h3>
+                            <p class="stat-value">3</p>
+                        </div>
+                    </article>
+
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+
+                        <div>
+                            <h3>Total Contributed</h3>
+                            <p class="stat-value">EGP 1,350</p>
+                        </div>
+                    </article>
+
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <div>
+                            <h3>Pending Items</h3>
+                            <p class="stat-value">1</p>
+                        </div>
+                    </article>
+
+                </section>
+
+                <section class="donations-content">
+
+                    <div class="donations-content-header">
+                        <div>
+                            <h2>Your Activity</h2>
+                            <p>View your financial contributions and in-kind donation requests.</p>
+                        </div>
+                    </div>
+
+                    <div class="donations-tabs">
+                        <a href="#donation-history" class="donations-tab active">
+                            Donation History
+                        </a>
+
+                        <a href="#donation-requests" class="donations-tab">
+                            Requests
+                        </a>
+                    </div>
+
+                    <section id="donation-history">
+
+                        <div class="donations-toolbar">
+                            <div>
+                                <h2>Donation History</h2>
+                                <p>Review the donations you have made.</p>
+                            </div>
+
+                            <label class="donations-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" placeholder="Search donations..." aria-label="Search donations">
+                            </label>
+                        </div>
+
+                        <div class="donation-list">
+
+                            <article class="donation-item">
+
+                                <div class="donation-item-image">
+                                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                        alt="Winter clothes campaign">
+                                </div>
+
+                                <div class="donation-item-info">
+                                    <h3>Winter Clothes for Families</h3>
+                                    <p>Donation ID: DON-2026-001</p>
+                                    <p><i class="fa-regular fa-calendar"></i> October 10, 2026</p>
+                                    <p>Payment method: Credit Card</p>
+                                    <div class="donation-item-amount">EGP 500</div>
+                                </div>
+
+                                <div class="donation-item-status">
+                                    <span class="donation-status completed">Completed</span>
+                                </div>
+
+                                <div class="donation-actions">
+                                    <a href="campaign-details.html#campaign-1" class="donation-btn">
+                                        <i class="fa-regular fa-eye"></i>
+                                        View Details
+                                    </a>
+
+
+                                </div>
+
+                            </article>
+
+                            <article class="donation-item">
+
+                                <div class="donation-item-image">
+                                    <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+                                        alt="School supplies campaign">
+                                </div>
+
+                                <div class="donation-item-info">
+                                    <h3>School Supplies for Children</h3>
+                                    <p>Donation ID: DON-2026-002</p>
+                                    <p><i class="fa-regular fa-calendar"></i> October 14, 2026</p>
+                                    <p>Payment method: Online Payment</p>
+                                    <div class="donation-item-amount">EGP 350</div>
+                                </div>
+
+                                <div class="donation-item-status">
+                                    <span class="donation-status pending">Pending</span>
+                                </div>
+
+                                <div class="donation-actions">
+                                    <a href="campaign-details.html#campaign-3" class="donation-btn">
+                                        <i class="fa-regular fa-eye"></i>
+                                        View Details
+                                    </a>
+                                </div>
+
+                            </article>
+
+                            <article class="donation-item">
+
+                                <div class="donation-item-image">
+                                    <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
+                                        alt="Medical supplies campaign">
+                                </div>
+
+                                <div class="donation-item-info">
+                                    <h3>Medical Supplies for Clinics</h3>
+                                    <p>Donation ID: DON-2026-003</p>
+                                    <p><i class="fa-regular fa-calendar"></i> October 15, 2026</p>
+                                    <p>Payment method: Credit Card</p>
+                                    <div class="donation-item-amount">EGP 500</div>
+                                </div>
+
+                                <div class="donation-item-status">
+                                    <span class="donation-status completed">Completed</span>
+                                </div>
+
+                                <div class="donation-actions">
+                                    <a href="campaign-details.html#campaign-2" class="donation-btn">
+                                        <i class="fa-regular fa-eye"></i>
+                                        View Details
+                                    </a>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <section id="donation-requests">
+
+                        <div class="donations-toolbar">
+                            <div>
+                                <h2>My Requests</h2>
+                                <p>Track the status of your in-kind donation requests.</p>
+                            </div>
+                        </div>
+
+                        <div class="donation-list">
+
+                            <article class="donation-request-item">
+
+                                <div class="donation-item-image">
+                                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                        alt="Clothes donation request">
+                                </div>
+
+                                <div class="donation-request-info">
+                                    <h3>Clothes Pickup Request</h3>
+                                    <p>Request ID: REQ-2026-001</p>
+                                    <p><i class="fa-regular fa-calendar"></i> Submitted October 12, 2026</p>
+                                    <p>Pickup type: Clothes donation</p>
+                                </div>
+
+                                <div class="donation-item-status">
+                                    <span class="donation-status in-progress">In Progress</span>
+                                </div>
+
+                                <div class="donation-actions">
+                                    <a href="campaign-details.html#campaign-1" class="donation-btn">
+                                        <i class="fa-regular fa-eye"></i>
+                                        View Details
+                                    </a>
+
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
