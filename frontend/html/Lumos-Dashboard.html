@@ -31,8 +31,41 @@
             class="dash-logo mb-3"
           />
           <span class="dash-brand-text">Lumos</span>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/Lumos-Dashboard.css">
+</head>
+<body>
+  <div class="d-flex ">
+
+    <aside class="dash-sidebar d-flex flex-column">
+      <a href="Lumos-Dashboard.html" class="dash-brand text-decoration-none">
+      <img src="../../Design/Lumus Logo.jpeg" alt="Lumos Logo" class="dash-logo mb-3">
+      <span class="dash-brand-text">Lumos</span>
+      </a>
+      
+
+      <nav class="d-flex flex-column gap-1">
+        <a href="Lumos-Dashboard.html" class="dash-link active"><i class="bi bi-house-heart"></i> Dashboard</a>
+        <a href="requests/Browse-Requests.html" class="dash-link"><i class="bi bi-clipboard-heart"></i> My Requests</a>
+        <a href="donations/donations.html" class="dash-link"><i class="bi bi-gift"></i> Donations</a>
+        <a href="#" class="dash-link"><i class="bi bi-people"></i> Volunteer Opportunities</a>
+        <a href="donations/campaigns.html" class="dash-link"><i class="bi bi-megaphone"></i> Campaigns</a>
+        <a href="Lumos-Profile.html" class="dash-link"><i class="bi bi-person"></i> My Profile</a>
+        <a href="#" class="dash-link"><i class="bi bi-bell"></i> Notifications</a>
+      </nav>
+
+      <a href="#" class="dash-link mt-auto"><i class="bi bi-box-arrow-left"></i> Log Out</a>
+    </aside>
+
+    <main class="dash-main flex-grow-1">
+
+      <header class="dash-header ">
+        <div>
+          <h1 class="dash-welcome">Welcome back, Ahmed! 👋</h1>
+          <p class="dash-sub">Together we create a bigger impact.</p>
         </div>
 
+<<<<<<< HEAD
         <nav class="d-flex flex-column gap-1">
           <a href="#" class="dash-link active"
             ><i class="bi bi-house-heart"></i> Dashboard</a
@@ -79,6 +112,24 @@
               <p class="stat-number">3</p>
               <a href="#" class="stat-link">View details →</a>
             </div>
+=======
+      <!-- Stat cards -->
+      <section class="row g-3 mb-4">
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="icon-box green"><i class="bi bi-house-heart-fill"></i></div>
+            <p class="stat-label">My Donations</p>
+            <p class="stat-number">3</p>
+            <a href="donations/my-donations.html" class="stat-link">View details →</a>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="icon-box yellow"><i class="bi bi-heart-fill"></i></div>
+            <p class="stat-label">My Requests</p>
+            <p class="stat-number">1</p>
+            <a href="requests/Manage-Help-Requests.html" class="stat-link">View details →</a>
+>>>>>>> 05af3c9ddb8b81eda08867c5b47f71cb802cdcc6
           </div>
           <div class="col-12 col-md-6 col-xl-3">
             <div class="stat-card">
@@ -90,6 +141,7 @@
               <a href="#" class="stat-link">View details →</a>
             </div>
           </div>
+<<<<<<< HEAD
           <div class="col-12 col-md-6 col-xl-3">
             <div class="stat-card">
               <div class="icon-box green">
@@ -104,11 +156,57 @@
             <div class="stat-card">
               <div class="icon-box blue">
                 <i class="bi bi-megaphone-fill"></i>
+=======
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="icon-box blue"><i class="bi bi-megaphone-fill"></i></div>
+            <p class="stat-label">Ongoing Campaigns</p>
+            <p class="stat-number">1</p>
+            <a href="donations/campaigns.html" class="stat-link">View details →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-4">
+
+        <!-- Recent Activities -->
+        <div class="col-12 col-xl-7">
+          <div class="panel-card">
+            <h2 class="panel-title">Recent Activities</h2>
+
+            <div class="panel-item d-flex align-items-center gap-3">
+              <div class="icon-box small green"><i class="bi bi-gift-fill"></i></div>
+              <div>
+                <p class="item-title"><a href="donations/campaign-details.html#campaign-1" class="text-decoration-none text-dark">You donated to Winter Clothes for Families</a></p>
+                <p class="item-time">2 hours ago</p>
+>>>>>>> 05af3c9ddb8b81eda08867c5b47f71cb802cdcc6
               </div>
               <p class="stat-label">Ongoing Campaigns</p>
               <p class="stat-number">1</p>
               <a href="#" class="stat-link">View details →</a>
             </div>
+<<<<<<< HEAD
+=======
+
+            <div class="panel-item d-flex align-items-center gap-3">
+              <div class="icon-box small blue"><i class="bi bi-person-check-fill"></i></div>
+              <div>
+                <p class="item-title">Your volunteer application was accepted</p>
+                <p class="item-time">1 day ago</p>
+              </div>
+            </div>
+
+            <div class="panel-item d-flex align-items-center gap-3">
+              <div class="icon-box small yellow"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <p class="item-title"><a href="requests/Request-Details.html" class="text-decoration-none text-dark">Request #1234 status updated to In Progress</a></p>
+                <p class="item-time">2 days ago</p>
+              </div>
+            </div>
+
+            <a href="donations/my-donations.html" class="stat-link">View all activities →</a>
+>>>>>>> 05af3c9ddb8b81eda08867c5b47f71cb802cdcc6
           </div>
         </section>
 

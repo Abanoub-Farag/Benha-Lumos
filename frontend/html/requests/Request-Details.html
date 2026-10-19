@@ -1,295 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request Details - Lumos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - Request Details</title>
 
-  <!-- Google Fonts: Poppins (Bold Headings) & Inter (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Core Design System Variables & Theme Integration -->
-  <link rel="stylesheet" href="../../css/style.css">
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
 
-  <!-- Page Stylesheet -->
-  <link rel="stylesheet" href="../../css/requests/Request-Details.css">
+    <!-- Lumos Global Design System (from Donations Module) -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+
+    <!-- Page Specific Stylesheet -->
+    <link rel="stylesheet" href="../../css/requests/Request-Details.css">
 </head>
 <body>
 
-  <!-- Full Screen Dashboard App Layout -->
-  <div class="app-layout d-flex flex-column flex-lg-row w-100 min-vh-100">
+    <div class="dashboard">
 
-    <!-- Left Navigation Sidebar -->
-    <aside class="sidebar d-flex flex-column flex-shrink-0">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-      <!-- Brand Logo -->
-      <div class="sidebar-brand d-flex align-items-center">
-        <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo" class="brand-icon">
-        <span class="brand-name">Lumos</span>
-      </div>
-
-      <!-- Navigation Menu -->
-      <nav class="sidebar-nav flex-grow-1">
-        <ul class="nav-list list-unstyled d-flex flex-row flex-lg-column flex-wrap flex-lg-nowrap">
-          <li class="nav-item">
-            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-              <span>Dashboard</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="Browse-Requests.html" class="nav-link active d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
-                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-              </svg>
-              <span>My Requests</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="../donations/donations.html" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-              <span>Donations</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-              <span>Volunteer Opportunities</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="../donations/campaigns.html" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-              </svg>
-              <span>Campaigns</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
-              <span>My Profile</span>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a href="#" class="nav-link d-flex align-items-center text-decoration-none">
-              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-              </svg>
-              <span>Notifications</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- Sidebar Footer (Log Out) -->
-      <div class="sidebar-footer d-none d-lg-block">
-        <a href="#" class="nav-link logout-link d-flex align-items-center text-decoration-none">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
-          </svg>
-          <span>Log Out</span>
-        </a>
-      </div>
-
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="main-content flex-grow-1 d-flex flex-column min-w-0">
-
-      <!-- Top Header & Navigation Section -->
-      <header class="page-header w-100">
-        <div class="header-inner">
-
-          <div class="header-top d-flex align-items-start justify-content-between">
-            <div class="header-title-wrap flex-grow-1">
-              <h1 class="header-title">Help Requests</h1>
-              <p class="header-subtitle mb-0">Help people in need by supporting verified community requests.</p>
-            </div>
-
-            <button type="button" class="search-btn btn p-0 rounded-circle d-flex align-items-center justify-content-center" aria-label="Search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
-                <circle cx="11" cy="11" r="8"/>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Navigation Filter Pills -->
-          <nav class="nav-pills nav d-flex flex-wrap" aria-label="Request Navigation">
-            <a href="Create-Request.html" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Create Request</a>
-            <a href="Browse-Requests.html" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Browse Requests</a>
-            <a href="Manage-Help-Requests.html" class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Manage</a>
-            <a href="Request-Details.html" class="pill-tab active rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center">Request Details</a>
-          </nav>
-
-        </div>
-      </header>
-
-      <!-- Request Details Content -->
-      <section class="details-section w-100 flex-grow-1">
-        <div class="details-inner container-fluid">
-
-          <!-- Main Details Card -->
-          <article class="details-card">
-
-            <!-- Card Media with Requester Username Badge -->
-            <div class="details-card-media position-relative">
-              <img
-                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80"
-                alt="School supplies with backpack, notebooks and stationery"
-                class="details-card-img"
-              >
-              <span class="details-username rounded-pill">kvue</span>
-            </div>
-
-            <!-- Card Content Body -->
-            <div class="details-card-body">
-
-              <!-- Status & Category Badges -->
-              <div class="details-card-tags d-flex align-items-center justify-content-between flex-wrap gap-2">
-                <span class="status-badge badge-approved rounded-pill">Approved</span>
-                <span class="category-badge rounded-pill">Education</span>
-              </div>
-
-              <!-- Request Title -->
-              <h2 class="request-details-title">School Supplies for Students</h2>
-
-              <!-- Request Location -->
-              <p class="request-details-location d-flex align-items-center justify-content-center">
-                <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Alexandria, Egypt</span>
-              </p>
-
-              <!-- Divider -->
-              <hr class="details-divider">
-
-              <!-- Needed Items Section -->
-              <div class="details-items-section">
-                <h3 class="details-section-heading">Needed items</h3>
-
-                <div class="needed-items-list d-flex flex-column">
-
-                  <!-- Item 1: school bags 15 -->
-                  <div class="needed-item d-flex align-items-center justify-content-between">
-                    <span class="item-name">school bags</span>
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="item-qty">15</span>
-                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Available">
-                        <circle cx="12" cy="12" r="10" fill="#E6F4EA" stroke="#10B981"/>
-                        <path d="M8 12.2l2.6 2.6 5.4-5.4" stroke="#0F766E" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- Item 2: notebooks 30 -->
-                  <div class="needed-item d-flex align-items-center justify-content-between">
-                    <span class="item-name">notebooks</span>
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="item-qty">30</span>
-                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Available">
-                        <circle cx="12" cy="12" r="10" fill="#E6F4EA" stroke="#10B981"/>
-                        <path d="M8 12.2l2.6 2.6 5.4-5.4" stroke="#0F766E" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- Item 3: pencil cases 15 -->
-                  <div class="needed-item d-flex align-items-center justify-content-between">
-                    <span class="item-name">pencil cases</span>
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="item-qty">15</span>
-                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Available">
-                        <circle cx="12" cy="12" r="10" fill="#E6F4EA" stroke="#10B981"/>
-                        <path d="M8 12.2l2.6 2.6 5.4-5.4" stroke="#0F766E" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- Item 4: sets of stationery 15 -->
-                  <div class="needed-item d-flex align-items-center justify-content-between">
-                    <span class="item-name">sets of stationery</span>
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="item-qty">15</span>
-                      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Available">
-                        <circle cx="12" cy="12" r="10" fill="#E6F4EA" stroke="#10B981"/>
-                        <path d="M8 12.2l2.6 2.6 5.4-5.4" stroke="#0F766E" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                  </div>
-
+            <a href="../Lumos-Dashboard.html" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
                 </div>
-              </div>
 
-              <!-- Description Section -->
-              <div class="details-desc-section">
-                <h3 class="details-section-heading">Description</h3>
-                <p class="details-description">
-                  We are looking for support to provide school supplies for students from low-income families.
-                </p>
-              </div>
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
 
-              <!-- Action Button -->
-              <div class="details-action-wrap">
-                <button type="button" class="btn btn-support-request w-100 d-inline-flex align-items-center justify-content-center">
-                  Support Request
-                </button>
-              </div>
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar_nav">
 
+                <a href="../Lumos-Dashboard.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="Browse-Requests.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
+                    <span>My Requests</span>
+                </a>
+
+                <a href="../donations/donations.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Donations</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>Volunteer Opportunities</span>
+                </a>
+
+                <a href="../donations/campaigns.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Campaigns</span>
+                </a>
+
+                <a href="../Lumos-Profile.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Change the world">
+                </div>
             </div>
 
-          </article>
+        </aside>
 
-          <!-- Footer Brand Motto -->
-          <footer class="details-footer text-center">
-            <p class="brand-motto d-inline-flex align-items-center justify-content-center gap-2 mb-0">
-              <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-              </svg>
-              <span>Lumos &middot; Bringing Light Into People's Lives</span>
-            </p>
-          </footer>
+        <!-- MAIN CONTENT -->
+        <div class="main_content">
+
+            <!-- HEADER / TOP BAR -->
+            <header class="header">
+                <div class="header-actions">
+                    <nav class="top-nav" aria-label="Requests Navigation">
+                        <a href="Browse-Requests.html">Browse Requests</a>
+                        <a href="Create-Request.html">Create Request</a>
+                        <a href="Manage-Help-Requests.html">Manage</a>
+                        <a href="Request-Details.html" class="active">Request Details</a>
+                    </nav>
+
+                    <div class="header-right">
+                        <div class="donation-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" placeholder="Search requests..." aria-label="Search requests">
+                        </div>
+
+                        <a href="Create-Request.html" class="my-donations-link">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>New Request</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="page-content request-details-page">
+
+                <a href="Browse-Requests.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Requests
+                </a>
+
+                <!-- DETAILS CARD CONTAINER -->
+                <article class="details-card-container">
+
+                    <!-- Image with user badge -->
+                    <div class="details-image">
+                        <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg" alt="School Supplies for Students">
+                        <span class="details-username-tag">@chezolivia</span>
+                    </div>
+
+                    <!-- Header tags -->
+                    <div class="details-header-tags">
+                        <span class="status-badge approved">
+                            <i class="fa-solid fa-circle-check"></i> Verified &amp; Approved
+                        </span>
+                        <span class="details-category">Education</span>
+                    </div>
+
+                    <h1 class="details-title">School Supplies for Students</h1>
+
+                    <p class="details-location">
+                        <i class="fa-solid fa-location-dot"></i> Alexandria, Egypt
+                    </p>
+
+                    <p class="details-description">
+                        We are looking for support to provide school supplies for students from low-income families in Alexandria. Providing these essential learning tools enables children to attend classes prepared, build academic confidence, and pursue their education without hardship.
+                    </p>
+
+                    <!-- Needed Items Checklist -->
+                    <div class="needed-items-box">
+                        <h3 class="needed-items-title">Requested Supplies Checklist</h3>
+                        <div class="needed-items-list">
+                            <div class="needed-item">
+                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> School Bags</span>
+                                <span class="item-qty-badge">15 needed</span>
+                            </div>
+                            <div class="needed-item">
+                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Notebooks</span>
+                                <span class="item-qty-badge">30 needed</span>
+                            </div>
+                            <div class="needed-item">
+                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Pencil Cases</span>
+                                <span class="item-qty-badge">15 needed</span>
+                            </div>
+                            <div class="needed-item">
+                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Sets of Stationery</span>
+                                <span class="item-qty-badge">15 needed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Meta Grid -->
+                    <div class="details-meta">
+                        <div class="details-meta-item">
+                            <span>Beneficiaries</span>
+                            <strong>30 Primary Students</strong>
+                        </div>
+
+                        <div class="details-meta-item">
+                            <span>Target Date</span>
+                            <strong>Next Semester Intake</strong>
+                        </div>
+
+                        <div class="details-meta-item">
+                            <span>Urgency Level</span>
+                            <strong class="text-warning"><i class="fa-solid fa-circle text-warning fs-6"></i> Medium Priority</strong>
+                        </div>
+                    </div>
+
+                    <!-- Support Button -->
+                    <a href="../donations/money-donation.html?campaign=school-kits" class="details-support-btn">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Support This Request</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+                <p class="brand-motto">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>Lumos &middot; Together for brighter futures</span>
+                </p>
+
+            </main>
 
         </div>
-      </section>
 
-    </main>
+    </div>
 
-  </div>
-
-  <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
