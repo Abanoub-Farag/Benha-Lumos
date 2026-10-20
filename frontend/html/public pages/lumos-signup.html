@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumos – Create your account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e9f2f0; --card:#ffffff; --ink:#123f3c; --muted:#5d7a77; --line:#cfe0dd;
+  --field:#f4f9f8; --brand:#0f766e; --brand-ink:#ffffff; --tab-bg:#e6f1ef;
+  --link:#0f766e; --err:#b3261e; --err-bg:#fdecea; --ok:#0f766e;
+  --panel:#e3f1ee; --panel-leaf:#c6e2dc; --script:#1d6b5f; --accent:#e5a50a;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.shell{width:100%;max-width:1000px;background:var(--card);border-radius:18px;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.14)}
+.form-side{padding:36px 48px 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;margin-bottom:28px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 20px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--tab-bg);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px}
+.role{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--muted);font:500 14px Inter,sans-serif;padding:9px 6px;border-radius:7px;cursor:pointer}
+.role[aria-checked="true"]{background:var(--brand);color:var(--brand-ink)}
+.role svg{width:16px;height:16px;flex:none}
+.field{margin-bottom:14px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.input-wrap{position:relative}
+input[type=text],input[type=email],input[type=password]{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font:400 15px Inter,sans-serif}
+input::placeholder{color:var(--muted);opacity:.8}
+input[aria-invalid="true"]{border-color:var(--err);background:var(--err-bg)}
+:is(input,button,a):focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);padding:8px;cursor:pointer;border-radius:6px;display:flex}
+.eye svg{width:20px;height:20px}
+.msg{color:var(--err);font-size:13px;margin:6px 0 0;min-height:0}
+.rules{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px;color:var(--muted)}
+.rules li{display:flex;align-items:center;gap:6px}
+.rules li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.rules li.ok{color:var(--ok)}
+.rules li.ok::before{background:var(--ok);border-color:var(--ok)}
+.terms{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0 4px}
+.terms input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+a{color:var(--link);text-underline-offset:3px}
+.submit{width:100%;margin-top:14px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:9px;padding:13px;font:600 16px Inter,sans-serif;cursor:pointer}
+.submit[disabled]{opacity:.7;cursor:progress}
+.alt{text-align:center;color:var(--muted);font-size:14px;margin:16px 0 0}
+.banner{background:var(--err-bg);color:var(--err);border-radius:9px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.done{text-align:center;padding:60px 0}
+.done h2{font-size:22px;margin:14px 0 6px}
+.done p{color:var(--muted);margin:0 auto 18px;max-width:34ch}
+.panel{background:var(--panel);position:relative;min-height:560px;overflow:hidden}
+.panel svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.script{position:absolute;top:56px;left:11%;font:600 40px/1.05 Caveat,cursive;color:var(--script);transform:rotate(-8deg);margin:0}
+.script span{display:block;margin-left:34px}
+.panel-note{position:absolute;left:8%;right:8%;bottom:34px;margin:0;color:var(--script);font:500 15px/1.5 Inter,sans-serif}
+.hidden{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .panel{display:none}
+  .form-side{padding:28px 22px 26px}
+}
+@media (max-width:420px){.rules{grid-template-columns:1fr}.role{font-size:13px;gap:5px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="form-side">
+    <div class="brand">
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 33C8 24 1 18.5 1 10.5 1 5 5 1 10 1c3.5 0 6.5 1.8 9 5 2.5-3.200 5.500-5 9-5 5 0 9 4 9 9.500C37 18.500 30 24 19 33Z" fill="#f2b705"/><path d="M19 33C8 24 1 18.500 1 10.500 1 8.600 1.500 6.900 2.400 5.400 7 9 13 13 19 20Z" fill="#16a085"/><path d="M19 33C30 24 37 18.500 37 10.500c0-2-.5-3.600-1.400-5.100C31 9 25 13 19 20Z" fill="#0f766e"/></svg>
+      Lumos
+    </div>
+
+    <div id="formView">
+      <h1>Create your account</h1>
+      <p class="sub">Join our community and be part of the change</p>
+
+      <form id="f" novalidate>
+        <div class="roles" role="radiogroup" aria-label="Account type" id="roles">
+          <button type="button" class="role" role="radio" aria-checked="true" data-role="beneficiary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c0-3.900 3.100-6 7-6s7 2.100 7 6"/></svg>Beneficiary</button>
+          <button type="button" class="role" role="radio" aria-checked="false" data-role="donor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4-1-4-2.500S9.500 3 11 4.500L12 8Zm0 0c2 0 4-1 4-2.500S14.500 3 13 4.500L12 8Z"/></svg>Donor</button>
+          <button type="button" class="role" role="radio" aria-checked="false" data-role="volunteer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10Z"/></svg>Volunteer</button>
+        </div>
+
+        <div id="banner" class="banner hidden" role="alert"></div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Enter your full name" aria-describedby="name-msg">
+          <p class="msg" id="name-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-msg">
+          <p class="msg" id="email-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="pw">Password</label>
+          <div class="input-wrap">
+            <input id="pw" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="pw-msg pw-rules">
+            <button type="button" class="eye" id="eye" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="eyeIcon"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <ul class="rules" id="pw-rules">
+            <li data-r="len">At least 8 characters</li>
+            <li data-r="up">One uppercase letter</li>
+            <li data-r="low">One lowercase letter</li>
+            <li data-r="num">One number</li>
+          </ul>
+          <p class="msg" id="pw-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="terms">
+          <input type="checkbox" id="terms" aria-describedby="terms-msg">
+          <span><label for="terms" style="display:inline;font-weight:400;margin:0">I agree to the</label> <a href="#terms-page">Terms</a> and <a href="#privacy-page">Privacy Policy</a></span>
+        </div>
+        <p class="msg" id="terms-msg" aria-live="polite"></p>
+
+        <button class="submit" id="submit" type="submit">Sign up</button>
+      </form>
+      <p class="alt">Already have an account? <a href="#login">Log in</a></p>
+    </div>
+
+    <div id="doneView" class="done hidden" role="status">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.500 3 3 5-6"/></svg>
+      <h2 id="doneTitle">Account created</h2>
+      <p id="doneText"></p>
+      <a href="#login">Go to log in</a>
+    </div>
+  </section>
+
+  <aside class="panel" aria-hidden="true">
+    <svg class="bg" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice">
+      <path d="M-20 420C40 300 130 250 230 250c-10 100-70 190-170 230Z" fill="var(--panel-leaf)" opacity=".7"/>
+      <path d="M260 560c10-110 80-190 200-215 10 110-60 195-200 215Z" fill="var(--panel-leaf)" opacity=".7"/>
+      <path d="M330 120c40-30 90-30 120 0" stroke="none"/>
+      <g fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M385 215c-18-30-58-12-50 22 6 26 36 44 50 58 14-14 44-32 50-58 8-34-32-52-50-22Z"/>
+        <path stroke="var(--script)" d="M60 330c25-22 55-18 62 8-12 20-40 30-62-8Zm0 0c10 6 22 12 32 18"/>
+      </g>
+    </svg>
+    <p class="script">More hands<span>More hope</span></p>
+    <p class="panel-note">Beneficiaries, donors and volunteers, working together.</p>
+  </aside>
+</main>
+
+<script>
+(function(){
+  var ALLOWED_ROLES=["beneficiary","donor","volunteer"];
+  var TAKEN_EMAILS=["taken@example.com"]; // demo only: real uniqueness is checked by the backend
+  var role="beneficiary";
+  var $=function(id){return document.getElementById(id)};
+  var f=$("f"),nameEl=$("name"),emailEl=$("email"),pwEl=$("pw"),termsEl=$("terms"),btn=$("submit"),banner=$("banner");
+
+  var roleBtns=document.querySelectorAll(".role");
+  roleBtns.forEach(function(b){
+    b.addEventListener("click",function(){
+      if(ALLOWED_ROLES.indexOf(b.dataset.role)===-1)return;
+      role=b.dataset.role;
+      roleBtns.forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});
+    });
+  });
+
+  $("eye").addEventListener("click",function(){
+    var show=pwEl.type==="password";
+    pwEl.type=show?"text":"password";
+    $("eye").setAttribute("aria-label",show?"Hide password":"Show password");
+    $("eyeIcon").innerHTML=show
+      ?'<path d="M3 3l18 18M10.600 6.100A9.800 9.800 0 0 1 12 6c6.500 0 10 6 10 6a17 17 0 0 1-3.200 3.800M6.400 6.900C3.700 8.700 2 12 2 12s3.500 6 10 6c1.600 0 3-.4 4.200-.9"/><path d="M9.900 9.900a3 3 0 0 0 4.200 4.200"/>'
+      :'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
+  });
+
+  function pwChecks(v){return{len:v.length>=8,up:/[A-Z]/.test(v),low:/[a-z]/.test(v),num:/\d/.test(v)}}
+  function paintRules(){
+    var c=pwChecks(pwEl.value);
+    document.querySelectorAll("#pw-rules li").forEach(function(li){li.classList.toggle("ok",c[li.dataset.r])});
+  }
+  pwEl.addEventListener("input",paintRules);
+
+  function setErr(el,msgId,text){
+    $(msgId).textContent=text||"";
+    if(el)el.setAttribute("aria-invalid",text?"true":"false");
+  }
+  var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var validators={
+    name:function(){var v=nameEl.value.trim();var m=!v?"Enter your full name.":v.length<2?"Name must be at least 2 characters.":"";setErr(nameEl,"name-msg",m);return!m},
+    email:function(){var v=emailEl.value.trim();var m=!v?"Enter your email address.":!EMAIL_RE.test(v)?"Enter a valid email, like you@example.com.":"";setErr(emailEl,"email-msg",m);return!m},
+    pw:function(){var v=pwEl.value;var c=pwChecks(v);var m=!v?"Create a password.":(!c.len||!c.up||!c.low||!c.num)?"Password doesn't meet all the requirements below.":"";setErr(pwEl,"pw-msg",m);return!m},
+    terms:function(){var m=termsEl.checked?"":"Accept the Terms and Privacy Policy to continue.";$("terms-msg").textContent=m;return!m}
+  };
+  nameEl.addEventListener("blur",validators.name);
+  emailEl.addEventListener("blur",validators.email);
+  pwEl.addEventListener("blur",function(){if(pwEl.value)validators.pw()});
+  termsEl.addEventListener("change",validators.terms);
+
+  // Stand-in for POST /auth/register. The real endpoint must repeat every check,
+  // hash the password (bcrypt/argon2), and enforce the role allow-list.
+  function fakeRegister(payload){
+    return new Promise(function(res){
+      setTimeout(function(){
+        if(ALLOWED_ROLES.indexOf(payload.role)===-1)return res({ok:false,errors:[{field:"form",message:"Choose a valid account type."}]});
+        if(TAKEN_EMAILS.indexOf(payload.email.toLowerCase())!==-1)return res({ok:false,errors:[{field:"email",message:"This email is already registered. Log in or use a different email."}]});
+        res({ok:true});
+      },700);
+    });
+  }
+
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    banner.classList.add("hidden");
+    var results=[validators.name(),validators.email(),validators.pw(),validators.terms()];
+    if(results.indexOf(false)!==-1){
+      var firstBad=[nameEl,emailEl,pwEl,termsEl][results.indexOf(false)];
+      firstBad.focus();
+      return;
+    }
+    btn.disabled=true;btn.textContent="Creating account…";
+    fakeRegister({name:nameEl.value.trim(),email:emailEl.value.trim(),password:pwEl.value,role:role}).then(function(r){
+      btn.disabled=false;btn.textContent="Sign up";
+      if(!r.ok){
+        r.errors.forEach(function(er){
+          if(er.field==="email"){setErr(emailEl,"email-msg",er.message);emailEl.focus()}
+          else{banner.textContent=er.message;banner.classList.remove("hidden")}
+        });
+        return;
+      }
+      pwEl.value="";
+      $("doneText").textContent="Welcome to Lumos, "+nameEl.value.trim().split(" ")[0]+". You're signed up as a "+role+".";
+      $("formView").classList.add("hidden");
+      $("doneView").classList.remove("hidden");
+    });
+  });
+})();
+</script>
+</body>
+</html>

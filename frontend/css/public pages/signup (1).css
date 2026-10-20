@@ -1,0 +1,57 @@
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#e9f2f0; --card:#ffffff; --ink:#123f3c; --muted:#5d7a77; --line:#cfe0dd;
+  --field:#f4f9f8; --brand:#0f766e; --brand-ink:#ffffff; --tab-bg:#e6f1ef;
+  --link:#0f766e; --err:#b3261e; --err-bg:#fdecea; --ok:#0f766e;
+  --panel:#e3f1ee; --panel-leaf:#c6e2dc; --script:#1d6b5f; --accent:#e5a50a;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.shell{width:100%;max-width:1000px;background:var(--card);border-radius:18px;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.14)}
+.form-side{padding:36px 48px 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;margin-bottom:28px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 20px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--tab-bg);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px}
+.role{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--muted);font:500 14px Inter,sans-serif;padding:9px 6px;border-radius:7px;cursor:pointer}
+.role[aria-checked="true"]{background:var(--brand);color:var(--brand-ink)}
+.role svg{width:16px;height:16px;flex:none}
+.field{margin-bottom:14px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.input-wrap{position:relative}
+input[type=text],input[type=email],input[type=password]{width:100%;box-sizing:border-box;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font:400 15px Inter,sans-serif}
+input::placeholder{color:var(--muted);opacity:.8}
+input[aria-invalid="true"]{border-color:var(--err);background:var(--err-bg)}
+:is(input,button,a):focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);padding:8px;cursor:pointer;border-radius:6px;display:flex}
+.eye svg{width:20px;height:20px}
+.msg{color:var(--err);font-size:13px;margin:6px 0 0;min-height:0}
+.rules{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px;color:var(--muted)}
+.rules li{display:flex;align-items:center;gap:6px}
+.rules li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.rules li.ok{color:var(--ok)}
+.rules li.ok::before{background:var(--ok);border-color:var(--ok)}
+.terms{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0 4px}
+.terms input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+a{color:var(--link);text-underline-offset:3px}
+.submit{width:100%;margin-top:14px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:9px;padding:13px;font:600 16px Inter,sans-serif;cursor:pointer}
+.submit[disabled]{opacity:.7;cursor:progress}
+.alt{text-align:center;color:var(--muted);font-size:14px;margin:16px 0 0}
+.banner{background:var(--err-bg);color:var(--err);border-radius:9px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.done{text-align:center;padding:60px 0}
+.done h2{font-size:22px;margin:14px 0 6px}
+.done p{color:var(--muted);margin:0 auto 18px;max-width:34ch}
+.panel{background:var(--panel);position:relative;min-height:560px;overflow:hidden}
+.panel svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.script{position:absolute;top:56px;left:11%;font:600 40px/1.05 Caveat,cursive;color:var(--script);transform:rotate(-8deg);margin:0}
+.script span{display:block;margin-left:34px}
+.panel-note{position:absolute;left:8%;right:8%;bottom:34px;margin:0;color:var(--script);font:500 15px/1.5 Inter,sans-serif}
+.hidden{display:none}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .panel{display:none}
+  .form-side{padding:28px 22px 26px}
+}
+@media (max-width:420px){.rules{grid-template-columns:1fr}.role{font-size:13px;gap:5px}}
