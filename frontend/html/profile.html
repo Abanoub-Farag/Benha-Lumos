@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
     <link rel="stylesheet" href="../css/donations/global.css">
-    <link rel="stylesheet" href="../css/Lumos-Profile.css">
+    <link rel="stylesheet" href="../css/Profile.css">
 </head>
 
 <body>
@@ -23,81 +23,68 @@
     <div class="dashboard">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <!-- SIDEBAR -->
+<aside class="sidebar">
 
-            <a href="donations.html" class="logo">
-                <div class="logo-img">
-                    <img src="../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
-                </div>
+    <a href="dashboard.html" class="logo">
+        <div class="logo-img">
+            <img src="../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+        </div>
 
-                <div class="logo_text">
-                    <h2>Lumos</h2>
-                    <p>Together for brighter futures</p>
-                </div>
-            </a>
+        <div class="logo_text">
+            <h2>Lumos</h2>
+            <p>Together for brighter futures</p>
+        </div>
+    </a>
 
-            <nav class="sidebar_nav">
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar_nav">
 
-                <!-- Dashboard -->
-                <a href="#" class="nav-link ">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-house"></i>
-                    </span>
-                    <span>Dashboard</span>
-                </a>
+        <a href="dashboard.html" class="nav-link" aria-label="Main navigation">
+            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span>Dashboard</span>
+        </a>
 
-                <a href="#" class="nav-link">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-inbox"></i>
-                    </span>
-                    <span>My Requests</span>
-                </a>
+        <a href="requests/Browse-Requests.html" class="nav-link">
+            <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
+            <span>My Requests</span>
+        </a>
 
-                <a href="donations.html" class="nav-link">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </span>
-                    <span>Donations</span>
-                </a>
+        <a href="donations/donations.html" class="nav-link">
+            <span class="nav-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+            <span>Donations</span>
+        </a>
 
-                <a href="#" class="nav-link">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-star"></i>
-                    </span>
-                    <span>Volunteer Opportunities</span>
-                </a>
+        <a href="volunteer/volunteer-opportunities.html" class="nav-link">
+            <span class="nav-icon"><i class="fa-solid fa-star"></i></span>
+            <span>Volunteer Opportunities</span>
+        </a>
 
-                <a href="campaigns.html" class="nav-link">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-bullhorn"></i>
-                    </span>
-                    <span>Campaigns</span>
-                </a>
+        <a href="donations/campaigns.html" class="nav-link">
+            <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+            <span>Campaigns</span>
+        </a>
 
-                <a href="#" class="nav-link active">
-                    <span class="nav-icon">
-                        <i class="fa-solid fa-house"></i>
-                    </span>
-                    <span>My Profile</span>
-                </a>
+        <a href="../html/profile.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
+            <span>My Profile</span>
+        </a>
 
-                <a href="#" class="nav-link">
-                    <span class="nav-icon">
-                        <i class="fa-regular fa-bell"></i>
-                    </span>
-                    <span>Notifications</span>
-                </a>
+        <a href="notifications.html" class="nav-link">
+            <span class="nav-icon"><i class="fa-regular fa-bell"></i></span>
+            <span>Notifications</span>
+        </a>
 
-            </nav>
+    </nav>
 
-            <!-- Sidebar Footer -->
-            <div class="sidebar-footer">
-                <div class="footer-illustration">
-                    <img src="../images/Tumblr Transparents.jpg" alt="Change the world">
-                </div>
-            </div>
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <div class="footer-illustration">
+            <img src="../images/Tumblr Transparents.jpg" alt="Change the world">
+        </div>
+    </div>
+</aside>
 
-        </aside>
 
         <div class="main_content">
             <main class="page-content profile-page">
@@ -110,7 +97,8 @@
                         <h1 class="profile-name">Safa Mahmoud</h1>
                         <span class="profile-badge"><i class="fa-solid fa-star"></i> Regular Donor</span>
                         <p class="profile-bio">Computer Science student | Believe in the power of small actions to
-                            create a better tomorrow.</p>
+                            create a
+                            better tomorrow.</p>
                         <ul class="profile-meta-list">
                             <li><i class="fa-solid fa-location-dot"></i> Benha, Egypt</li>
                             <li><i class="fa-regular fa-calendar"></i> Joined Mar 2025</li>
@@ -118,6 +106,7 @@
                     </div>
 
                     <a href="#" class="profile-edit-btn"><i class="fa-solid fa-pen"></i> Edit Profile</a>
+
                 </section>
 
                 <!-- TABS (CSS only, no JavaScript) -->
@@ -169,9 +158,45 @@
                                     Information</a>
                             </article>
                         </div>
-                  </div>
-              </section>
-               
+
+                        <div class="col-12 col-xl-5">
+                            <article class="profile-card">
+                                <h2 class="card-heading"><i class="fa-solid fa-chart-simple"></i> My Impact</h2>
+                                <div class="impact-grid">
+                                    <div class="impact-box teal"><i
+                                            class="fa-solid fa-heart"></i><strong>12</strong><span>Campaigns
+                                            Supported</span></div>
+                                    <div class="impact-box blue"><i
+                                            class="fa-solid fa-users"></i><strong>8</strong><span>Communities
+                                            Helped</span>
+                                    </div>
+                                    <div class="impact-box green"><i
+                                            class="fa-solid fa-leaf"></i><strong>5</strong><span>Volunteering
+                                            Activities</span></div>
+                                    <div class="impact-box yellow"><i
+                                            class="fa-solid fa-star"></i><strong>320+</strong><span>Total Donations
+                                            (EGP)</span></div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <article class="profile-card mb-4">
+                        <h2 class="card-heading"><i class="fa-solid fa-lightbulb"></i> Interests &amp; Skills</h2>
+                        <ul class="tags">
+                            <li class="tag">Technology</li>
+                            <li class="tag">AI &amp; Data Science</li>
+                            <li class="tag">Education</li>
+                            <li class="tag">Environment</li>
+                            <li class="tag">Community Support</li>
+                            <li class="tag">Design</li>
+                            <li class="tag">Photography</li>
+                        </ul>
+                    </article>
+
+
+                </section>
+
                 <!-- STATS -->
                 <section class="tab-panel" id="stats">
                     <article class="profile-card mb-4">
@@ -181,8 +206,8 @@
                                     class="fa-solid fa-hand-holding-heart"></i><strong>12</strong><span>Total
                                     Donations</span></div>
                             <div class="impact-box blue"><i
-                                    class="fa-solid fa-inbox"></i><strong>3</strong><span>Requests Supported</span>
-                            </div>
+                                    class="fa-solid fa-inbox"></i><strong>3</strong><span>Requests
+                                    Supported</span></div>
                             <div class="impact-box green"><i
                                     class="fa-solid fa-clock"></i><strong>24h</strong><span>Volunteer Hours</span></div>
                             <div class="impact-box yellow"><i
@@ -207,37 +232,35 @@
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <h2 class="card-heading mb-0"><i class="fa-regular fa-calendar-check"></i> Recent Activity
                             </h2>
-                            <a href="donations/my-donations.html" class="view-all">View All</a>
+                            <a href="#" class="view-all">View All</a>
                         </div>
 
                         <div class="activity-item">
                             <div class="activity-icon teal"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                            <div class="activity-text"><strong><a href="donations/campaign-details.html#campaign-1"
-                                        class="text-decoration-none text-dark">Donated to Winter Clothes for
-                                        Families</a></strong><span>You made a difference in 150+ families' lives.</span>
-                            </div>
+                            <div class="activity-text"><strong>Donated to Winter Clothes for Families</strong><span>You
+                                    made
+                                    a difference in 150+ families' lives.</span></div>
                             <small>2 days ago</small>
                         </div>
                         <div class="activity-item">
                             <div class="activity-icon yellow"><i class="fa-solid fa-users"></i></div>
-                            <div class="activity-text"><strong><a href="donations/campaign-details.html#campaign-3"
-                                        class="text-decoration-none text-dark">Joined the School Kits for Children
-                                        campaign</a></strong><span>Helped provide supplies for underprivileged
-                                    students.</span></div>
+                            <div class="activity-text"><strong>Joined the School Kits for Children
+                                    campaign</strong><span>Helped provide supplies for underprivileged students.</span>
+                            </div>
                             <small>1 week ago</small>
                         </div>
                         <div class="activity-item">
                             <div class="activity-icon blue"><i class="fa-solid fa-user-pen"></i></div>
                             <div class="activity-text"><strong>Updated your profile information</strong><span>Your
-                                    profile details have been updated successfully.</span></div>
+                                    profile
+                                    details have been updated successfully.</span></div>
                             <small>2 weeks ago</small>
                         </div>
                         <div class="activity-item">
                             <div class="activity-icon teal"><i class="fa-regular fa-comment"></i></div>
-                            <div class="activity-text"><strong><a href="donations/campaign-details.html#campaign-2"
-                                        class="text-decoration-none text-dark">Commented on a
-                                        campaign</a></strong><span>You left a message on the Medical Supplies for
-                                    Clinics campaign.</span></div>
+                            <div class="activity-text"><strong>Commented on a campaign</strong><span>You left a message
+                                    on
+                                    the Medical Supplies for Clinics campaign.</span></div>
                             <small>3 weeks ago</small>
                         </div>
                     </article>
@@ -267,13 +290,13 @@
                         </div>
 
                         <button type="button" class="btn-primary-lumos mt-4"><i class="fa-solid fa-floppy-disk"></i>
-                            Save Settings</button>
+                            Save
+                            Settings</button>
                     </article>
                 </section>
                 <div class="pf-logout">
-                    <a href="#" class="btn-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i> Log out
-                    </a>
+                    <a href="#" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Log
+                        Out</a>
                 </div>
             </main>
         </div>
