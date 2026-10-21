@@ -13,7 +13,7 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#e9f2f0; --card:#ffffff; --ink:#123f3c; --muted:#5d7a77; --line:#cfe0dd;
+  --bg:#e9f2f0; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
   --field:#f4f9f8; --brand:#0f766e; --brand-ink:#ffffff; --tab-bg:#e6f1ef;
   --link:#0f766e; --err:#b3261e; --err-bg:#fdecea; --ok:#0f766e;
   --panel:#e3f1ee; --panel-leaf:#c6e2dc; --script:#1d6b5f; --accent:#e5a50a;
@@ -21,10 +21,10 @@
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
 .shell{width:100%;max-width:1000px;background:var(--card);border-radius:18px;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.14)}
-.form-side{padding:36px 48px 32px}
+.form-side{padding:35px 30px 50px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;margin-bottom:28px}
-h1{font-size:24px;line-height:1.25;margin:0 0 4px;font-weight:600}
-.sub{color:var(--muted);margin:0 0 20px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 24px}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--tab-bg);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:18px}
 .role{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:var(--muted);font:500 14px Inter,sans-serif;padding:9px 6px;border-radius:7px;cursor:pointer}
 .role[aria-checked="true"]{background:var(--brand);color:var(--brand-ink)}
@@ -68,7 +68,7 @@ a{color:var(--link);text-underline-offset:3px}
 @media (max-width:420px){.rules{grid-template-columns:1fr}.role{font-size:13px;gap:5px}}
 
 .shell{grid-template-columns:1fr;max-width:680px}
-.form-side{padding:30px 40px 34px}
+.form-side{padding:35px 30px 50px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .topbar .brand{margin-bottom:0}
 textarea{resize:vertical;min-height:84px;font-family:Inter,system-ui,sans-serif}
