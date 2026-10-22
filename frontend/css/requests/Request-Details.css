@@ -453,6 +453,120 @@
     box-shadow: 0 6px 20px rgba(15, 118, 110, 0.35);
 }
 
+/* Administrative Review Box */
+.admin-review-box {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background-color: #F9FAFB;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+}
+
+.admin-review-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.admin-review-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.admin-review-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.admin-action-btn.btn-pending {
+    background-color: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+}
+
+.admin-action-btn.btn-pending:hover {
+    background-color: #FDE68A;
+    color: #92400E;
+}
+
+.admin-action-btn.btn-reject {
+    background-color: transparent;
+    color: #DC2626;
+    border: 1px solid #DC2626;
+}
+
+.admin-action-btn.btn-reject:hover {
+    background-color: #FEF2F2;
+    color: #B91C1C;
+    border-color: #B91C1C;
+}
+
+.admin-action-btn.btn-approve {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+}
+
+.admin-action-btn.btn-approve:hover {
+    background-color: var(--primary-hover);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+
+.back-links-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .brand-motto {
     text-align: center;
     margin-top: 32px;
