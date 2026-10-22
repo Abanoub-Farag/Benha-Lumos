@@ -133,9 +133,14 @@
             <!-- PAGE CONTENT -->
             <main class="page-content request-details-page">
 
-                <a href="Browse-Requests.html" class="back-link">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Requests
-                </a>
+                <div class="back-links-container">
+                    <a href="Manage-Help-Requests.html" class="back-link">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Manage Requests
+                    </a>
+                    <a href="Browse-Requests.html" class="text-secondary small text-decoration-none">
+                        Browse all requests <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
                 <!-- DETAILS CARD CONTAINER -->
                 <article class="details-card-container">
@@ -212,6 +217,33 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
 
+                    <!-- Administrative Action Section -->
+                    <div class="admin-review-box">
+                        <div class="admin-review-header">
+                            <div>
+                                <span class="admin-review-badge"><i class="fa-solid fa-shield-halved"></i> Administrative Review</span>
+                                <h4 class="admin-review-title">Manage Request Status</h4>
+                            </div>
+                            <span class="status-badge approved">
+                                <i class="fa-solid fa-circle-check"></i> Approved
+                            </span>
+                        </div>
+                        <p class="admin-review-desc">
+                            Review all submitted details above before deciding whether to approve or reject this community request.
+                        </p>
+                        <div class="admin-review-actions">
+                            <a href="Manage-Help-Requests.html" class="admin-action-btn btn-reject">
+                                <i class="fa-solid fa-xmark"></i> Reject Request
+                            </a>
+                            <a href="Manage-Help-Requests.html" class="admin-action-btn btn-pending">
+                                <i class="fa-regular fa-clock"></i> Keep Pending
+                            </a>
+                            <a href="Manage-Help-Requests.html" class="admin-action-btn btn-approve">
+                                <i class="fa-solid fa-circle-check"></i> Approve Request
+                            </a>
+                        </div>
+                    </div>
+
                 </article>
 
                 <p class="brand-motto">
@@ -225,5 +257,8 @@
 
     </div>
 
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
