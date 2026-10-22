@@ -13,19 +13,19 @@
 
 <header class="site-header" id="site-header">
   <div class="container nav">
-    <a class="logo" href="/">Lumos</a>
+    <a class="logo" href="lumos-home.html">Lumos</a>
     <button class="menu-toggle" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <!-- FR-HOME-01 -->
     <nav class="nav-links" id="main-nav" aria-label="Main">
-      <a href="/help-requests">Help Requests</a>
-      <a href="/donations">Donations</a>
-      <a href="/volunteer-opportunities">Volunteer Opportunities</a>
-      <a href="/campaigns">Campaigns</a>
+      <a href="../requests/Browse-Requests.html">Help Requests</a>
+      <a href="../donations/donations.html">Donations</a>
+      <a href="../volunter/Lumos-Volunteer-Opportunities.html">Volunteer Opportunities</a>
+      <a href="../donations/campaigns.html">Campaigns</a>
     </nav>
     <!-- FR-HOME-03 -->
     <div class="nav-actions">
-      <a class="btn btn-outline" href="/login">Login</a>
-      <a class="btn btn-accent" href="/register">Register</a>
+      <a class="btn btn-outline" href="lumos-login.html">Login</a>
+      <a class="btn btn-accent" href="lumos-signup.html">Register</a>
     </div>
   </div>
 </header>
@@ -37,8 +37,8 @@
       <h1>Bringing Light Into People's Lives</h1>
       <p>Lumos connects people who need help with people who can give, volunteer, or start a campaign. Every request is reviewed before it goes live.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/donations">Donate Now</a>
-        <a class="btn btn-outline" href="/help-requests">Learn More</a>
+        <a class="btn btn-primary" href="../donations/donations.html">Donate Now</a>
+        <a class="btn btn-outline" href="../requests/Browse-Requests.html">Learn More</a>
       </div>
     </div>
   </section>
@@ -46,10 +46,10 @@
   <section class="section">
     <div class="container">
       <div class="grid grid-4">
-        <a class="card feature-card" href="/help-requests"><h3>Help Requests</h3><p>Support those in need with essential resources.</p></a>
-        <a class="card feature-card" href="/donations"><h3>Donate</h3><p>Make a difference with your generosity.</p></a>
-        <a class="card feature-card" href="/volunteer-opportunities"><h3>Volunteer Opportunities</h3><p>Share your time and skills.</p></a>
-        <a class="card feature-card" href="/campaigns"><h3>Campaigns</h3><p>Find trusted initiatives for greater impact.</p></a>
+        <a class="card feature-card" href="../requests/Browse-Requests.html"><h3>Help Requests</h3><p>Support those in need with essential resources.</p></a>
+        <a class="card feature-card" href="../donations/donations.html"><h3>Donate</h3><p>Make a difference with your generosity.</p></a>
+        <a class="card feature-card" href="../volunter/Lumos-Volunteer-Opportunities.html"><h3>Volunteer Opportunities</h3><p>Share your time and skills.</p></a>
+        <a class="card feature-card" href="../donations/campaigns.html"><h3>Campaigns</h3><p>Find trusted initiatives for greater impact.</p></a>
       </div>
     </div>
   </section>
@@ -59,7 +59,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Featured Campaigns</h2>
-        <a href="/campaigns">View All →</a>
+        <a href="../donations/campaigns.html">View All →</a>
       </div>
       <div class="grid grid-3" id="featured-cards"></div>
     </div>
@@ -69,16 +69,16 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>&copy; <span id="year"></span> Lumos</span>
-    <span><a href="/login">Login</a> &middot; <a href="/register">Register</a></span>
+    <span><a href="lumos-login.html">Login</a> &middot; <a href="lumos-signup.html">Register</a></span>
   </div>
 </footer>
 
 <script>
 /* Replace with a fetch to your API (approved items only). */
 const featured = [
-  {type:"Clothes", title:"Winter Clothes for Families", summary:"Help 200 families stay warm this winter.", raised:15600, goal:20000, img:"", href:"/campaigns/1"},
-  {type:"Medical", title:"Medical Supplies for Clinics", summary:"Support rural clinics with essential supplies.", raised:9200, goal:20000, img:"", href:"/campaigns/2"},
-  {type:"Education", title:"School Kits for Children", summary:"Provide school supplies for underprivileged children.", raised:12400, goal:20000, img:"", href:"/campaigns/3"}
+  {type:"Clothes", title:"Winter Clothes for Families", summary:"Help 200 families stay warm this winter.", raised:15600, goal:20000, img:"", href:"../donations/campaign-details.html#campaign-1"},
+  {type:"Medical", title:"Medical Supplies for Clinics", summary:"Support rural clinics with essential supplies.", raised:9200, goal:20000, img:"", href:"../donations/campaign-details.html#campaign-2"},
+  {type:"Education", title:"School Kits for Children", summary:"Provide school supplies for underprivileged children.", raised:12400, goal:20000, img:"", href:"../donations/campaign-details.html#campaign-3"}
 ];
 
 function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
