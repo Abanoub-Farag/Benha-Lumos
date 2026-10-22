@@ -71,10 +71,10 @@ a{color:var(--link);text-underline-offset:3px}
 <body>
 <main class="shell">
   <section class="form-side">
-    <div class="brand">
+    <a class="brand" href="lumos-home.html" style="text-decoration:none;color:inherit">
       <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 33C8 24 1 18.5 1 10.5 1 5 5 1 10 1c3.5 0 6.5 1.8 9 5 2.5-3.200 5.500-5 9-5 5 0 9 4 9 9.500C37 18.500 30 24 19 33Z" fill="#f2b705"/><path d="M19 33C8 24 1 18.500 1 10.500 1 8.600 1.500 6.900 2.400 5.400 7 9 13 13 19 20Z" fill="#16a085"/><path d="M19 33C30 24 37 18.500 37 10.500c0-2-.5-3.600-1.400-5.100C31 9 25 13 19 20Z" fill="#0f766e"/></svg>
       Lumos
-    </div>
+    </a>
 
     <div id="formView">
       <h1>Welcome back</h1>
@@ -90,8 +90,11 @@ a{color:var(--link);text-underline-offset:3px}
         </div>
 
         <div class="field">
-          <label for="pw">Password</label>
-          <div class="input-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label for="pw" style="margin-bottom:0">Password</label>
+            <a href="lumos-reset-password.html" style="font-size:13px;">Forgot password?</a>
+          </div>
+          <div class="input-wrap" style="margin-top:6px;">
             <input id="pw" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="pw-msg">
             <button type="button" class="eye" id="eye" aria-label="Show password">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="eyeIcon"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -102,13 +105,14 @@ a{color:var(--link);text-underline-offset:3px}
 
         <button class="submit" id="submit" type="submit">Log in</button>
       </form>
-      <p class="alt">New to Lumos? <a href="#signup">Create an account</a></p>
+      <p class="alt">New to Lumos? <a href="lumos-signup.html">Create an account</a></p>
     </div>
 
     <div id="doneView" class="done hidden" role="status">
       <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
       <h2>You're logged in</h2>
-      <p>In your app, the user is sent to: <strong id="target"></strong></p>
+      <p>Welcome back! Continue to your dashboard to manage requests and donations.</p>
+      <p><a class="submit" href="../dashboard.html" style="display:inline-block;text-decoration:none;box-sizing:border-box;width:auto;padding:11px 24px;margin-bottom:12px;">Go to Dashboard</a></p>
       <a href="#logout" id="logout">Log out</a>
     </div>
   </section>
