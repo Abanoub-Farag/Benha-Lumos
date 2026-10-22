@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumos – Bringing Light Into People's Lives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lumos.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a class="logo" href="/">Lumos</a>
+    <button class="menu-toggle" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <!-- FR-HOME-01 -->
+    <nav class="nav-links" id="main-nav" aria-label="Main">
+      <a href="/help-requests">Help Requests</a>
+      <a href="/donations">Donations</a>
+      <a href="/volunteer-opportunities">Volunteer Opportunities</a>
+      <a href="/campaigns">Campaigns</a>
+    </nav>
+    <!-- FR-HOME-03 -->
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="/login">Login</a>
+      <a class="btn btn-accent" href="/register">Register</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Make a difference</span>
+      <h1>Bringing Light Into People's Lives</h1>
+      <p>Lumos connects people who need help with people who can give, volunteer, or start a campaign. Every request is reviewed before it goes live.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/donations">Donate Now</a>
+        <a class="btn btn-outline" href="/help-requests">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4">
+        <a class="card feature-card" href="/help-requests"><h3>Help Requests</h3><p>Support those in need with essential resources.</p></a>
+        <a class="card feature-card" href="/donations"><h3>Donate</h3><p>Make a difference with your generosity.</p></a>
+        <a class="card feature-card" href="/volunteer-opportunities"><h3>Volunteer Opportunities</h3><p>Share your time and skills.</p></a>
+        <a class="card feature-card" href="/campaigns"><h3>Campaigns</h3><p>Find trusted initiatives for greater impact.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FR-HOME-02: hidden when there is no approved content -->
+  <section class="section section-white" id="featured" hidden>
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Campaigns</h2>
+        <a href="/campaigns">View All →</a>
+      </div>
+      <div class="grid grid-3" id="featured-cards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; <span id="year"></span> Lumos</span>
+    <span><a href="/login">Login</a> &middot; <a href="/register">Register</a></span>
+  </div>
+</footer>
+
+<script>
+/* Replace with a fetch to your API (approved items only). */
+const featured = [
+  {type:"Clothes", title:"Winter Clothes for Families", summary:"Help 200 families stay warm this winter.", raised:15600, goal:20000, img:"", href:"/campaigns/1"},
+  {type:"Medical", title:"Medical Supplies for Clinics", summary:"Support rural clinics with essential supplies.", raised:9200, goal:20000, img:"", href:"/campaigns/2"},
+  {type:"Education", title:"School Kits for Children", summary:"Provide school supplies for underprivileged children.", raised:12400, goal:20000, img:"", href:"/campaigns/3"}
+];
+
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function renderFeatured(items){
+  const sec=document.getElementById("featured");
+  if(!items||!items.length){sec.hidden=true;return}
+  document.getElementById("featured-cards").innerHTML=items.map(i=>{
+    const pct=Math.min(100,Math.round(i.raised/i.goal*100));
+    return `<a class="card campaign" href="${esc(i.href)}">
+      ${i.img?`<img src="${esc(i.img)}" alt="${esc(i.title)}">`:""}
+      <div class="campaign-body">
+        <span class="badge">${esc(i.type)}</span>
+        <h3>${esc(i.title)}</h3>
+        <p class="muted">${esc(i.summary)}</p>
+        <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+        <div class="amounts"><span>EGP ${i.raised.toLocaleString()} raised</span><span>${pct}%</span></div>
+      </div></a>`;
+  }).join("");
+  sec.hidden=false;
+}
+renderFeatured(featured);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+const header=document.getElementById("site-header"),btn=document.getElementById("menu-btn");
+btn.addEventListener("click",()=>{btn.setAttribute("aria-expanded",header.classList.toggle("open"))});
+</script>
+</body>
+</html>
