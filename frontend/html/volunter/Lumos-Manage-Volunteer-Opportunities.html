@@ -38,7 +38,10 @@
       <!-- Left Navigation Sidebar -->
       <aside class="sidebar d-flex flex-column flex-shrink-0">
         <!-- Brand Logo -->
-        <a href="../public pages/lumos-home.html" class="sidebar-brand d-flex align-items-center text-decoration-none text-reset">
+        <a
+          href="../public pages/lumos-home.html"
+          class="sidebar-brand d-flex align-items-center text-decoration-none text-reset"
+        >
           <img
             alt="Lumos Logo"
             class="brand-icon"
@@ -63,46 +66,47 @@
                 <span> Dashboard </span>
               </a>
             </li>
-            <!-- Active Item on this page: Help Requests / Manage -->
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center text-decoration-none"
-                href="../requests/Browse-Requests.html"
+                href="../requests/Manage-Help-Requests.html"
               >
-                <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
-                <span> Help Requests </span>
+                <span class="nav-icon"
+                  ><i class="fa-solid fa-clipboard-list"></i
+                ></span>
+                <span> Manage Requests </span>
               </a>
             </li>
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center text-decoration-none"
-                href="../donations/donations.html"
+                href="../donations/manage-donations.html"
               >
                 <span class="nav-icon"
                   ><i class="fa-solid fa-hand-holding-heart"></i
                 ></span>
-                <span> Donations </span>
+                <span> Manage Donations </span>
               </a>
             </li>
             <li class="nav-item">
               <a
                 aria-current="page"
                 class="nav-link active d-flex align-items-center text-decoration-none"
-                href="Lumos-Volunteer-Opportunities.html"
+                href="Lumos-Manage-Volunteer-Opportunities.html"
               >
-                <span class="nav-icon"><i class="fa-solid fa-star"></i></span>
-                <span> Volunteer Opportunities </span>
+                <span class="nav-icon"
+                  ><i class="fa-solid fa-people-group"></i
+                ></span>
+                <span> Manage Volunteer Opportunities </span>
               </a>
             </li>
             <li class="nav-item">
               <a
                 class="nav-link d-flex align-items-center text-decoration-none"
-                href="../donations/campaigns.html"
+                href="#"
               >
-                <span class="nav-icon"
-                  ><i class="fa-solid fa-bullhorn"></i
-                ></span>
-                <span> Campaigns </span>
+                <span class="nav-icon"><i class="fa-solid fa-flag"></i></span>
+                <span> Manage Campaigns </span>
               </a>
             </li>
             <li class="nav-item">
@@ -150,30 +154,6 @@
               </div>
             </div>
             <!-- Volunteer Navigation Pills -->
-            <nav
-              aria-label="Volunteer Navigation"
-              class="nav-pills nav d-flex flex-wrap"
-            >
-              <a
-                class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center"
-                href="Lumos-Volunteer-Opportunities.html"
-              >
-                Opportunities
-              </a>
-              <a
-                class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center"
-                href="Lumos-My-Volunteer-Applications.html"
-              >
-                My Applications
-              </a>
-              <a
-                aria-current="page"
-                class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center active"
-                href="Lumos-Manage-Volunteer-Opportunities.html"
-              >
-                Manage
-              </a>
-            </nav>
           </div>
         </header>
         <!-- Opportunities Content -->
@@ -441,6 +421,124 @@
               <i class="fa-solid fa-circle-info"> </i>
               Closing an opportunity stops new applications while preserving
               existing applications.
+            </div>
+          </section>
+          <!-- Applicants -->
+          <section class="vol-panel" id="applicants">
+            <div class="panel-heading">
+              <div>
+                <h2>Applicants</h2>
+                <p>Review volunteer applications and approve or reject them.</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table volunteer-table align-middle">
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Opportunity</th>
+                    <th>Applied on</th>
+                    <th>Status</th>
+                    <th>Decision</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="opportunity-cell">
+                        <span class="row-icon"
+                          ><i class="fa-solid fa-user"> </i
+                        ></span>
+                        <div>
+                          <strong> Sara Ahmed </strong>
+                          <small> sara.ahmed@example.com </small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Community Tutoring Program</td>
+                    <td>Oct 10, 2026</td>
+                    <td>
+                      <span class="status-pill status-review"> Pending </span>
+                    </td>
+                    <td>
+                      <div class="applicant-actions">
+                        <button type="button" class="action-pill">
+                          Approve
+                        </button>
+                        <button type="button" class="action-pill">
+                          Reject
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="opportunity-cell">
+                        <span class="row-icon"
+                          ><i class="fa-solid fa-user"> </i
+                        ></span>
+                        <div>
+                          <strong> Omar Hassan </strong>
+                          <small> omar.hassan@example.com </small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Green Neighborhood Day</td>
+                    <td>Oct 8, 2026</td>
+                    <td>
+                      <span class="status-pill status-accepted">
+                        Accepted
+                      </span>
+                    </td>
+                    <td>
+                      <div class="applicant-actions">
+                        <button
+                          type="button"
+                          class="action-pill active-approved"
+                        >
+                          Approve
+                        </button>
+                        <button type="button" class="action-pill">
+                          Reject
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="opportunity-cell">
+                        <span class="row-icon"
+                          ><i class="fa-solid fa-user"> </i
+                        ></span>
+                        <div>
+                          <strong> Mona Ali </strong>
+                          <small> mona.ali@example.com </small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Food Distribution Support</td>
+                    <td>Oct 5, 2026</td>
+                    <td>
+                      <span class="status-pill status-rejected">
+                        Rejected
+                      </span>
+                    </td>
+                    <td>
+                      <div class="applicant-actions">
+                        <button type="button" class="action-pill">
+                          Approve
+                        </button>
+                        <button
+                          type="button"
+                          class="action-pill active-rejected"
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
           <section class="vol-panel create-panel" id="create-opportunity">
