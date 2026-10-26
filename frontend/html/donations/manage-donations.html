@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - Manage Donations</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/manage-donations.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="#" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                </div>
+
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar_nav">
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </span>
+                    <span>Manage Requests</span>
+                </a>
+
+                <a href="manage-donations.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Manage Donations</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </span>
+                    <span>Manage Volunteer Opportunities</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-flag"></i>
+                    </span>
+                    <span>Manage Campaigns</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Together we can make a difference">
+                </div>
+            </div>
+
+        </aside>
+
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main_content">
+
+            <!-- HEADER -->
+            <header class="header">
+
+                <div class="header-actions">
+
+                    <button class="header-icon" type="button" aria-label="Search donations" id="focusSearchBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+
+                <!-- PAGE TITLE -->
+                <section class="dashboard-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+
+                    <div>
+                        <h1>Manage Donations</h1>
+                        <p>View and manage all donations from users</p>
+                    </div>
+
+                </section>
+
+                <!-- SUMMARY CARDS -->
+                <section class="stats-grid" aria-label="Donation statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon total-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Total Donations</p>
+                            <h3 id="totalDonations">245</h3>
+                            <span class="stat-caption positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                12% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon amount-icon">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Total Amount</p>
+                            <h3 id="totalAmount">EGP 150,000</h3>
+                            <span class="stat-caption positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                18% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon pending-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Pending</p>
+                            <h3 id="pendingDonations">48</h3>
+                            <span class="stat-caption warning">
+                                <i class="fa-solid fa-arrow-down"></i>
+                                6% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon completed-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Completed</p>
+                            <h3 id="completedDonations">197</h3>
+                            <span class="stat-caption positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                14% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- DASHBOARD CHARTS -->
+                <section class="charts-grid">
+
+                    <!-- DONATION STATUS OVERVIEW -->
+                    <article class="chart-card status-chart-card">
+
+                        <h2>Donation Status Overview</h2>
+
+                        <div class="status-chart-content">
+
+                            <div class="donut-chart" id="donutChart" role="group" aria-label="Donation status chart">
+
+                                <div class="donut-center">
+                                    <strong id="chartTotal">0</strong>
+                                    <span>Total Donations</span>
+                                </div>
+
+                            </div>
+
+                            <div class="chart-legend">
+
+                                <button type="button" class="legend-item" data-status="Completed">
+                                    <span class="legend-dot completed-dot"></span>
+                                    <span>Completed</span>
+                                    <strong id="legendCompleted">0</strong>
+                                    <small id="completedPercentage">0%</small>
+                                </button>
+
+                                <button type="button" class="legend-item" data-status="Pending">
+                                    <span class="legend-dot pending-dot"></span>
+                                    <span>Pending</span>
+                                    <strong id="legendPending">0</strong>
+                                    <small id="pendingPercentage">0%</small>
+                                </button>
+
+                                <button type="button" class="legend-item" data-status="Received">
+                                    <span class="legend-dot received-dot"></span>
+                                    <span>Received</span>
+                                    <strong id="legendReceived">0</strong>
+                                    <small id="receivedPercentage">0%</small>
+                                </button>
+
+                                <button type="button" class="legend-item" data-status="Failed">
+                                    <span class="legend-dot failed-dot"></span>
+                                    <span>Failed</span>
+                                    <strong id="legendFailed">0</strong>
+                                    <small id="failedPercentage">0%</small>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- DONATION TYPE DISTRIBUTION -->
+                    <article class="chart-card type-chart-card">
+
+                        <h2>Donation Type Distribution</h2>
+
+                        <div class="bar-chart">
+
+                            <div class="bar-column">
+                                <strong>62%</strong>
+                                <div class="bar money-bar"></div>
+                            </div>
+
+                            <div class="bar-column">
+                                <strong>38%</strong>
+                                <div class="bar inkind-bar"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="bar-legend">
+
+                            <div>
+                                <span class="type-icon money-type">
+                                    <i class="fa-solid fa-sack-dollar"></i>
+                                </span>
+
+                                <div>
+                                    <span>Money Donations</span>
+                                    <strong id="moneyCount">152</strong>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="type-icon inkind-type">
+                                    <i class="fa-solid fa-gift"></i>
+                                </span>
+
+                                <div>
+                                    <span>In-Kind Donations</span>
+                                    <strong id="inkindCount">93</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- DONATION MANAGEMENT TABLE AND DETAILS -->
+                <section class="donations-workspace">
+
+                    <!-- DONATIONS TABLE -->
+                    <section class="donations-section">
+
+                        <!-- DONATION TABS -->
+                        <div class="donation-tabs" role="tablist" aria-label="Donation type">
+
+                            <button type="button" class="donation-tab active" data-type="all">
+                                All Donations
+                                <span class="tab-count" id="allCount">245</span>
+                            </button>
+
+                            <button type="button" class="donation-tab" data-type="Money">
+                                Money Donations
+                                <span class="tab-count" id="moneyTabCount">152</span>
+                            </button>
+
+                            <button type="button" class="donation-tab" data-type="In-Kind">
+                                In-Kind Donations
+                                <span class="tab-count" id="inkindTabCount">93</span>
+                            </button>
+
+                        </div>
+
+                        <!-- TABLE SEARCH -->
+                        <div class="table-controls">
+
+                            <label class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="searchInput"
+                                    placeholder="Search by donor name, campaign or ID..." aria-label="Search donations">
+                            </label>
+
+                            <button class="filter-icon-btn" type="button" id="clearFiltersBtn"
+                                aria-label="Clear filters" title="Clear filters">
+                                <i class="fa-solid fa-sliders"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- DONATION FILTERS -->
+                        <div class="filter-row">
+
+                            <label class="filter-select">
+                                <select id="statusFilter" aria-label="Filter by status">
+                                    <option value="all">All Statuses</option>
+                                    <option>Completed</option>
+                                    <option>Pending</option>
+                                    <option>Received</option>
+                                    <option>Failed</option>
+                                    <option>Approved</option>
+                                </select>
+                            </label>
+
+                            <label class="filter-select">
+                                <select id="campaignFilter" aria-label="Filter by campaign">
+                                    <option value="all">All Campaigns</option>
+                                    <option>Winter Clothes for Families</option>
+                                    <option>School Supplies for Children</option>
+                                    <option>Medical Supplies for Clinics</option>
+                                    <option>Food Packages for Families</option>
+                                    <option>Clean Water Initiative</option>
+                                    <option>Healthcare for Children</option>
+                                </select>
+                            </label>
+
+                            <label class="date-filter">
+                                <i class="fa-regular fa-calendar"></i>
+                                <input type="text" id="dateFilter" placeholder="Date Range" aria-label="Date range">
+                                <button type="button" id="clearDateBtn" aria-label="Clear date">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </label>
+
+                            <button type="button" class="export-btn" id="exportBtn">
+                                <i class="fa-solid fa-download"></i>
+                                Export CSV
+                            </button>
+
+                        </div>
+
+                        <!-- DONATIONS TABLE -->
+                        <div class="table-container">
+
+                            <table class="donations-table">
+
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll"
+                                                aria-label="Select all visible donations"></th>
+                                        <th>ID</th>
+                                        <th>Type</th>
+                                        <th>Donor</th>
+                                        <th>Campaign</th>
+                                        <th>Amount / Items</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="donationsTableBody">
+
+                                    <tr class="donation-row selected" data-id="DON-001" data-type="Money"
+                                        data-donor=" Habiba Hany" data-email="Habiba@example.com"
+                                        data-campaign="Winter Clothes for Families" data-date="Oct 10, 2026"
+                                        data-amount="500" data-items="" data-payment="Credit Card"
+                                        data-status="Completed" data-time="10:24 AM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-001"></td>
+                                        <td>DON-001</td>
+                                        <td><span class="type-pill money-pill"><i class="fa-solid fa-sack-dollar"></i>
+                                                Money</span></td>
+                                        <td> Habiba Hany</td>
+                                        <td>Winter Clothes<br>for Families</td>
+                                        <td class="value-cell">EGP 500</td>
+                                        <td>Oct 10, 2026<br><small>10:24 AM</small></td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-002" data-type="In-Kind"
+                                        data-donor="Safa Mahmoud" data-email="safa@example.com"
+                                        data-campaign="School Supplies for Children" data-date="Oct 12, 2026"
+                                        data-amount="0" data-items="5 Boxes (Books, Pens, etc.)"
+                                        data-payment="In-Kind Donation" data-status="Pending" data-time="02:15 PM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-002"></td>
+                                        <td>DON-002</td>
+                                        <td><span class="type-pill inkind-pill"><i class="fa-solid fa-gift"></i>
+                                                In-Kind</span></td>
+                                        <td>Safa Mahmoud</td>
+                                        <td>School Supplies<br>for Children</td>
+                                        <td>5 Boxes<br><small>(Books, Pens, etc.)</small></td>
+                                        <td>Oct 12, 2026<br><small>02:15 PM</small></td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-003" data-type="Money"
+                                        data-donor="Ibrahim Hassan" data-email="Ibrahim@example.com"
+                                        data-campaign="Medical Supplies for Clinics" data-date="Oct 14, 2026"
+                                        data-amount="350" data-items="" data-payment="Credit Card"
+                                        data-status="Completed" data-time="11:30 AM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-003"></td>
+                                        <td>DON-003</td>
+                                        <td><span class="type-pill money-pill"><i class="fa-solid fa-sack-dollar"></i>
+                                                Money</span></td>
+                                        <td>Ibrahim Hassan</td>
+                                        <td>Medical Supplies<br>for Clinics</td>
+                                        <td class="value-cell">EGP 350</td>
+                                        <td>Oct 14, 2026<br><small>11:30 AM</small></td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-004" data-type="In-Kind"
+                                        data-donor="Abdullah said" data-email="Abdullah@example.com"
+                                        data-campaign="Food Packages for Families" data-date="Oct 15, 2026"
+                                        data-amount="0" data-items="10 Packages (Non-perishable food)"
+                                        data-payment="In-Kind Donation" data-status="Received" data-time="09:20 AM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-004"></td>
+                                        <td>DON-004</td>
+                                        <td><span class="type-pill inkind-pill"><i class="fa-solid fa-gift"></i>
+                                                In-Kind</span></td>
+                                        <td>Abdullah said</td>
+                                        <td>Food Packages<br>for Families</td>
+                                        <td>10 Packages<br><small>(Non-perishable food)</small></td>
+                                        <td>Oct 15, 2026<br><small>09:20 AM</small></td>
+                                        <td><span class="status-badge received">Received</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-005" data-type="Money"
+                                        data-donor="Abanoub Farag" data-email="Abanoub@example.com"
+                                        data-campaign="Clean Water Initiative" data-date="Oct 16, 2026"
+                                        data-amount="750" data-items="" data-payment="Vodafone Cash"
+                                        data-status="Failed" data-time="04:45 PM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-005"></td>
+                                        <td>DON-005</td>
+                                        <td><span class="type-pill money-pill"><i class="fa-solid fa-sack-dollar"></i>
+                                                Money</span></td>
+                                        <td>Abanoub Farag</td>
+                                        <td>Clean Water<br>Initiative</td>
+                                        <td class="value-cell">EGP 750</td>
+                                        <td>Oct 16, 2026<br><small>04:45 PM</small></td>
+                                        <td><span class="status-badge failed">Failed</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-006" data-type="In-Kind"
+                                        data-donor="Ahmed Ayman" data-email="Ahmed@example.com"
+                                        data-campaign="Healthcare for Children" data-date="Oct 17, 2026" data-amount="0"
+                                        data-items="8 Boxes (Medical supplies)" data-payment="In-Kind Donation"
+                                        data-status="Approved" data-time="01:10 PM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-006"></td>
+                                        <td>DON-006</td>
+                                        <td><span class="type-pill inkind-pill"><i class="fa-solid fa-gift"></i>
+                                                In-Kind</span></td>
+                                        <td>Ahmed Ayman</td>
+                                        <td>Healthcare<br>for Children</td>
+                                        <td>8 Boxes<br><small>(Medical supplies)</small></td>
+                                        <td>Oct 17, 2026<br><small>01:10 PM</small></td>
+                                        <td><span class="status-badge approved">Approved</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr class="donation-row" data-id="DON-007" data-type="Money" data-donor="Jana Nabil"
+                                        data-email="Jana@example.com" data-campaign="Winter Clothes for Families"
+                                        data-date="Oct 18, 2026" data-amount="500" data-items=""
+                                        data-payment="Credit Card" data-status="Pending" data-time="03:25 PM">
+
+                                        <td><input type="checkbox" class="row-check" aria-label="Select DON-007"></td>
+                                        <td>DON-007</td>
+                                        <td><span class="type-pill money-pill"><i class="fa-solid fa-sack-dollar"></i>
+                                                Money</span></td>
+                                        <td>Jana Nabil</td>
+                                        <td>Winter Clothes<br>for Families</td>
+                                        <td class="value-cell">EGP 500</td>
+                                        <td>Oct 18, 2026<br><small>03:25 PM</small></td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button class="view-btn" type="button">View</button>
+                                            <button class="row-menu" type="button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                            <!-- EMPTY STATE -->
+                            <div class="empty-state" id="emptyState" hidden>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <h3>No donations found</h3>
+                                <p>Try changing your search or filter options.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- DONATION DETAILS PANEL -->
+                    <aside class="details-section">
+
+                        <!-- DETAILS HEADER -->
+                        <div class="details-header">
+                            <h2>Donation Details</h2>
+                            <button type="button" class="close-details" aria-label="Close details">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- SELECTED DONATION -->
+                        <div class="details-body">
+
+                            <div class="selected-donation">
+
+                                <div class="selected-donation-icon" id="detailTypeIcon">
+                                    <i class="fa-solid fa-sack-dollar"></i>
+                                </div>
+
+                                <strong id="detailType">Money Donation</strong>
+                                <span class="status-badge completed" id="detailStatus">Completed</span>
+
+                            </div>
+
+                            <!-- DONATION INFORMATION -->
+                            <div class="detail-list">
+
+                                <div class="detail-item">
+                                    <span>Donation ID</span>
+                                    <strong id="detailId">DON-001</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Donor Name</span>
+                                    <strong id="detailDonor">Ahmed Hassan</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Email</span>
+                                    <strong id="detailEmail">ahmed@example.com</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Campaign</span>
+                                    <strong id="detailCampaign">Winter Clothes for Families</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span id="detailValueLabel">Amount</span>
+                                    <strong id="detailAmount">EGP 500</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Payment Method</span>
+                                    <strong id="detailPayment">Credit Card</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Date</span>
+                                    <strong id="detailDate">Oct 10, 2026 · 10:24 AM</strong>
+                                </div>
+
+                            </div>
+
+                            <!-- DONATION STATUS -->
+                            <section class="status-message">
+
+                                <div class="status-message-icon">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+
+                                <div>
+                                    <strong>Donation Status</strong>
+                                    <p id="statusMessageText">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Payment completed successfully.
+                                    </p>
+                                </div>
+
+                            </section>
+
+                            <!-- DONATION PROGRESS -->
+                            <section class="progress-panel">
+
+                                <h3>Donation Progress</h3>
+
+                                <div class="timeline" id="progressTrack">
+
+                                    <div class="timeline-step done">
+                                        <span class="timeline-marker">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Donation Submitted</strong>
+                                            <small>Oct 10, 2026 · 10:24 AM</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-step done">
+                                        <span class="timeline-marker">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Payment Confirmed</strong>
+                                            <small>Oct 10, 2026 · 10:32 AM</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-step done">
+                                        <span class="timeline-marker">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Funds Processing</strong>
+                                            <small>Oct 11, 2026 · 11:15 AM</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-step done">
+                                        <span class="timeline-marker">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Campaign Funded</strong>
+                                            <small>Oct 12, 2026 · 09:00 AM</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="timeline-step done">
+                                        <span class="timeline-marker">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <strong>Completed</strong>
+                                            <small>Oct 14, 2026 · 02:30 PM</small>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                            <!-- UPDATE DONATION STATUS -->
+                            <section class="update-status-section">
+
+                                <h3>Actions</h3>
+
+                                <label for="newStatus">Update Status</label>
+
+                                <select id="newStatus">
+                                    <option>Pending</option>
+                                    <option>Received</option>
+                                    <option>Approved</option>
+                                    <option>Completed</option>
+                                    <option>Failed</option>
+                                </select>
+
+                                <button type="button" class="save-status-btn" id="saveStatusBtn">
+                                    Save Changes
+                                </button>
+
+                                <p class="feedback-message" id="feedbackMessage" role="status" aria-live="polite"></p>
+
+                            </section>
+
+                        </div>
+
+                    </aside>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const tableBody = document.getElementById('donationsTableBody');
+        const rows = () => Array.from(tableBody.querySelectorAll('.donation-row'));
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const campaignFilter = document.getElementById('campaignFilter');
+        const tabs = Array.from(document.querySelectorAll('.donation-tab'));
+
+        const detailFields = {
+            id: document.getElementById('detailId'),
+            type: document.getElementById('detailType'),
+            donor: document.getElementById('detailDonor'),
+            email: document.getElementById('detailEmail'),
+            campaign: document.getElementById('detailCampaign'),
+            amount: document.getElementById('detailAmount'),
+            payment: document.getElementById('detailPayment'),
+            date: document.getElementById('detailDate'),
+            status: document.getElementById('detailStatus')
+        };
+
+        let activeType = 'all';
+        let selectedId = 'DON-001';
+
+        // Format donation amounts
+        function money(value) {
+            return 'EGP ' + Number(value).toLocaleString('en-US');
+        }
+
+        // Update donation status badge
+        function setBadge(element, status) {
+            element.textContent = status;
+            element.className = 'status-badge ' + status.toLowerCase().replace(/[^a-z-]/g, '');
+        }
+
+        // Display selected donation details
+        function showDetails(row) {
+            if (!row) return;
+
+            selectedId = row.dataset.id;
+
+            rows().forEach(item => item.classList.toggle('selected', item === row));
+
+            detailFields.id.textContent = row.dataset.id;
+            detailFields.type.textContent = row.dataset.type === 'Money' ? 'Money Donation' : 'In-Kind Donation';
+            detailFields.donor.textContent = row.dataset.donor;
+            detailFields.email.textContent = row.dataset.email;
+            detailFields.campaign.textContent = row.dataset.campaign;
+
+            detailFields.amount.textContent = row.dataset.type === 'Money'
+                ? money(row.dataset.amount)
+                : row.dataset.items;
+
+            document.getElementById('detailValueLabel').textContent =
+                row.dataset.type === 'Money' ? 'Amount' : 'Items';
+
+            detailFields.payment.textContent = row.dataset.payment;
+            detailFields.date.textContent = row.dataset.date + ' · ' + row.dataset.time;
+
+            setBadge(detailFields.status, row.dataset.status);
+
+            document.getElementById('detailTypeIcon').innerHTML =
+                row.dataset.type === 'Money'
+                    ? '<i class="fa-solid fa-sack-dollar"></i>'
+                    : '<i class="fa-solid fa-gift"></i>';
+
+            document.getElementById('newStatus').value = row.dataset.status;
+
+            document.getElementById('statusMessageText').innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' + statusMessage(row.dataset.status);
+
+            document.getElementById('feedbackMessage').textContent = '';
+
+            updateTimeline(row.dataset.status, row.dataset.type);
+        }
+
+        // Return message according to donation status
+        function statusMessage(status) {
+            const messages = {
+                Completed: 'Donation completed successfully.',
+                Pending: 'This donation is waiting for confirmation.',
+                Received: 'In-kind donation has been received.',
+                Approved: 'Donation has been approved.',
+                Failed: 'This donation could not be processed successfully.'
+            };
+
+            return messages[status] || 'Donation status updated.';
+        }
+
+        // Update donation progress timeline
+        function updateTimeline(status, type) {
+            const steps = type === 'Money'
+                ? ['Donation Submitted', 'Payment Confirmed', 'Funds Processing', 'Campaign Funded', 'Completed']
+                : ['Donation Submitted', 'Donation Reviewed', 'Donation Received', 'Donation Approved', 'Completed'];
+
+            const endIndex = status === 'Completed'
+                ? 4
+                : status === 'Approved' || status === 'Received'
+                    ? 2
+                    : status === 'Failed'
+                        ? 1
+                        : 0;
+
+            document.getElementById('progressTrack').innerHTML = steps.map((step, index) => `
+                <div class="timeline-step ${index <= endIndex ? 'done' : ''} ${status === 'Failed' && index === 1 ? 'timeline-failed' : ''}">
+                    <span class="timeline-marker">
+                        ${status === 'Failed' && index === 1
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : index <= endIndex
+                        ? '<i class="fa-solid fa-check"></i>'
+                        : ''}
+                    </span>
+                    <div>
+                        <strong>${step}</strong>
+                        <small>
+                            ${index === 0
+                    ? 'Donation date: ' + (rows().find(row => row.dataset.id === selectedId)?.dataset.date || '—')
+                    : index <= endIndex
+                        ? 'Status confirmed'
+                        : 'Awaiting update'}
+                        </small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter donations by search, type, status, campaign, and date
+        function filterDonations() {
+            const query = searchInput.value.trim().toLowerCase();
+            const dateQuery = document.getElementById('dateFilter').value.trim().toLowerCase();
+            let visible = 0;
+
+            rows().forEach(row => {
+                const searchable = [
+                    row.dataset.id,
+                    row.dataset.donor,
+                    row.dataset.email,
+                    row.dataset.campaign,
+                    row.dataset.type
+                ].join(' ').toLowerCase();
+
+                const show =
+                    searchable.includes(query) &&
+                    (!dateQuery || row.dataset.date.toLowerCase().includes(dateQuery)) &&
+                    (activeType === 'all' || row.dataset.type === activeType) &&
+                    (statusFilter.value === 'all' || row.dataset.status === statusFilter.value) &&
+                    (campaignFilter.value === 'all' || row.dataset.campaign === campaignFilter.value);
+
+                row.hidden = !show;
+
+                if (show) visible++;
+            });
+
+            document.getElementById('emptyState').hidden = visible !== 0;
+            document.getElementById('tableSummary').textContent =
+                `Showing ${visible} of ${rows().length} demo donations`;
+
+            const selected = rows().find(row => row.dataset.id === selectedId && !row.hidden);
+
+            if (selected) {
+                showDetails(selected);
+            } else if (rows().some(row => !row.hidden)) {
+                showDetails(rows().find(row => !row.hidden));
+            } else {
+                Object.values(detailFields).forEach(field => field.textContent = '—');
+                document.getElementById('progressTrack').innerHTML = '';
+            }
+        }
+
+        // Update dashboard statistics
+        // Update dashboard statistics
+        function updateStats() {
+            const all = rows();
+            const moneyRows = all.filter(row => row.dataset.type === 'Money');
+            const inKindRows = all.filter(row => row.dataset.type === 'In-Kind');
+
+            const statuses = ['Completed', 'Pending', 'Received', 'Failed'];
+
+            const counts = Object.fromEntries(
+                statuses.map(status => [
+                    status,
+                    all.filter(row => row.dataset.status === status).length
+                ])
+            );
+
+            const completed = counts.Completed;
+            const pending = counts.Pending;
+            const amount = moneyRows.reduce(
+                (sum, row) => sum + Number(row.dataset.amount),
+                0
+            );
+
+            document.getElementById('totalDonations').textContent = all.length;
+            document.getElementById('totalAmount').textContent = money(amount);
+            document.getElementById('completedDonations').textContent = completed;
+            document.getElementById('pendingDonations').textContent = pending;
+
+            document.getElementById('allCount').textContent = all.length;
+            document.getElementById('moneyTabCount').textContent = moneyRows.length;
+            document.getElementById('inkindTabCount').textContent = inKindRows.length;
+
+            document.getElementById('moneyCount').textContent = moneyRows.length;
+            document.getElementById('inkindCount').textContent = inKindRows.length;
+
+            document.getElementById('chartTotal').textContent = all.length;
+
+            statuses.forEach(status => {
+                const key = status.charAt(0).toLowerCase() + status.slice(1);
+                const count = counts[status];
+                const percentage = all.length
+                    ? Math.round(count / all.length * 100)
+                    : 0;
+
+                const countElement = document.getElementById(
+                    'legend' + status
+                );
+
+                const percentageElement = document.getElementById(
+                    key + 'Percentage'
+                );
+
+                if (countElement) {
+                    countElement.textContent = count;
+                }
+
+                if (percentageElement) {
+                    percentageElement.textContent = percentage + '%';
+                }
+            });
+
+            const total = all.length || 1;
+            const completedShare = counts.Completed / total * 100;
+            const pendingShare = counts.Pending / total * 100;
+            const receivedShare = counts.Received / total * 100;
+            const failedShare = counts.Failed / total * 100;
+
+            document.getElementById('donutChart').style.setProperty(
+                '--completed-share',
+                completedShare + '%'
+            );
+
+            document.getElementById('donutChart').style.setProperty(
+                '--pending-share',
+                pendingShare + '%'
+            );
+
+            document.getElementById('donutChart').style.setProperty(
+                '--received-share',
+                receivedShare + '%'
+            );
+
+            document.getElementById('donutChart').style.setProperty(
+                '--failed-share',
+                failedShare + '%'
+            );
+        }
+
+        // Select donation from table
+        tableBody.addEventListener('click', event => {
+            const row = event.target.closest('.donation-row');
+
+            if (row) {
+                showDetails(row);
+            }
+        });
+
+        // Search and filters
+        searchInput.addEventListener('input', filterDonations);
+        statusFilter.addEventListener('change', filterDonations);
+        campaignFilter.addEventListener('change', filterDonations);
+        document.getElementById('dateFilter').addEventListener('input', filterDonations);
+
+        // Switch donation type tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(item => item.classList.remove('active'));
+                tab.classList.add('active');
+
+                activeType = tab.dataset.type;
+                filterDonations();
+            });
+        });
+
+        // Save donation status
+        document.getElementById('saveStatusBtn').addEventListener('click', () => {
+            const row = rows().find(item => item.dataset.id === selectedId);
+
+            if (!row) return;
+
+            const previous = row.dataset.status;
+            row.dataset.status = document.getElementById('newStatus').value;
+
+            setBadge(row.querySelector('.status-badge'), row.dataset.status);
+
+            document.getElementById('feedbackMessage').textContent =
+                previous === row.dataset.status
+                    ? 'Status is unchanged.'
+                    : 'Status updated successfully in this demo.';
+
+            updateStats();
+            filterDonations();
+            showDetails(row);
+        });
+
+        // Focus search input
+        document.getElementById('focusSearchBtn').addEventListener('click', () => {
+            searchInput.focus();
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Clear all filters
+        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+            searchInput.value = '';
+            statusFilter.value = 'all';
+            campaignFilter.value = 'all';
+            document.getElementById('dateFilter').value = '';
+
+            activeType = 'all';
+
+            tabs.forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.type === 'all');
+            });
+
+            filterDonations();
+        });
+
+        // Clear date filter
+        document.getElementById('clearDateBtn').addEventListener('click', () => {
+            document.getElementById('dateFilter').value = '';
+            filterDonations();
+        });
+
+        // Select all visible donations
+        document.getElementById('selectAll').addEventListener('change', event => {
+            rows()
+                .filter(row => !row.hidden)
+                .forEach(row => {
+                    row.querySelector('.row-check').checked = event.target.checked;
+                });
+        });
+
+        // Export donations to CSV
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            const data = [[
+                'Donation ID',
+                'Type',
+                'Donor',
+                'Email',
+                'Campaign',
+                'Amount',
+                'Items',
+                'Date',
+                'Time',
+                'Payment Method',
+                'Status'
+            ]];
+
+            rows().forEach(row => {
+                data.push([
+                    row.dataset.id,
+                    row.dataset.type,
+                    row.dataset.donor,
+                    row.dataset.email,
+                    row.dataset.campaign,
+                    row.dataset.amount,
+                    row.dataset.items,
+                    row.dataset.date,
+                    row.dataset.time,
+                    row.dataset.payment,
+                    row.dataset.status
+                ]);
+            });
+
+            const csv = data
+                .map(line => line.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(','))
+                .join('\n');
+
+            const url = URL.createObjectURL(
+                new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' })
+            );
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lumos-donations-report.csv';
+            link.click();
+
+            URL.revokeObjectURL(url);
+        });
+
+        // Close donation details panel
+        document.querySelector('.close-details').addEventListener('click', () => {
+            document.querySelector('.details-section').classList.toggle('details-collapsed');
+        });
+
+        // Initialize dashboard
+        updateStats();
+        showDetails(rows()[0]);
+        filterDonations();
+    </script>
+
+</body>
+
+</html>
