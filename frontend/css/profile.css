@@ -1,9 +1,17 @@
 /* Lumos - Profile Page */
-.profile-page { 
+.main_content{
+    flex:1;
+    min-width: 0;
+    padding:0;
+}
+.main_content .page-content.profile-page{
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 24px 28px 40px;
+    max-width: none;
+    margin: 0;
+    padding: 16px 20px 32px;
+}
+.profile-page { 
+    padding: 16px 20px 32px;
  }
 .sidebar .logo {
     display: flex;
