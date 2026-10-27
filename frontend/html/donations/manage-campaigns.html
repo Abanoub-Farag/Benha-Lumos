@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Page Settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - Manage Campaigns</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/manage-campaigns.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="#" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                </div>
+
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar_nav">
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </span>
+                    <span>Manage Requests</span>
+                </a>
+
+                <a href="manage-donations.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Manage Donations</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </span>
+                    <span>Manage Volunteer Opportunities</span>
+                </a>
+
+                <a href="manage-campaigns.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Manage Campaigns</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Together we can make a difference">
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main_content">
+
+            <!-- HEADER -->
+            <header class="header">
+
+                <div class="header-actions">
+
+                    <button class="header-icon" type="button" aria-label="Search campaigns" id="focusSearchBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+
+                <!-- PAGE TITLE -->
+                <section class="dashboard-title">
+
+                    <div class="title-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+
+                    <div>
+                        <h1>Manage Campaigns</h1>
+                        <p>Review, manage, and monitor community campaigns</p>
+                    </div>
+
+                </section>
+
+                <!-- SUMMARY CARDS -->
+                <section class="stats-grid" aria-label="Campaign statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon total-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Total Campaigns</p>
+                            <h3 id="totalCampaigns">10</h3>
+                            <span class="stat-caption positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                8% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon pending-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Pending Review</p>
+                            <h3 id="pendingCampaigns">3</h3>
+                            <span class="stat-caption warning">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                3 <small>need review</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon published-icon">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Published Campaigns</p>
+                            <h3 id="publishedCampaigns">3</h3>
+                            <span class="stat-caption positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                12% <small>from last month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon archived-icon">
+                            <i class="fa-solid fa-archive"></i>
+                        </div>
+
+                        <div class="stat-info">
+                            <p>Archived Campaigns</p>
+                            <h3 id="archivedCampaigns">1</h3>
+                            <span class="stat-caption">
+                                <i class="fa-solid fa-minus"></i>
+                                1 <small>this month</small>
+                            </span>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- CAMPAIGN MANAGEMENT WORKSPACE -->
+                <section class="campaigns-workspace">
+
+                    <!-- CAMPAIGNS TABLE -->
+                    <section class="campaigns-section">
+
+                        <!-- CAMPAIGN TABS -->
+                        <div class="campaign-tabs" role="tablist" aria-label="Campaign status">
+
+                            <button type="button" class="campaign-tab active" data-status="all">
+                                All Campaigns
+                                <span class="tab-count" id="allCount">10</span>
+                            </button>
+
+                            <button type="button" class="campaign-tab" data-status="Draft">
+                                Draft
+                                <span class="tab-count" id="draftCount">2</span>
+                            </button>
+
+                            <button type="button" class="campaign-tab" data-status="Pending">
+                                Pending
+                                <span class="tab-count" id="pendingCount">3</span>
+                            </button>
+
+                            <button type="button" class="campaign-tab" data-status="Published">
+                                Published
+                                <span class="tab-count" id="publishedCount">3</span>
+                            </button>
+
+                            <button type="button" class="campaign-tab" data-status="Rejected">
+                                Rejected
+                                <span class="tab-count" id="rejectedCount">1</span>
+                            </button>
+
+                            <button type="button" class="campaign-tab" data-status="Archived">
+                                Archived
+                                <span class="tab-count" id="archivedCount">1</span>
+                            </button>
+
+                        </div>
+
+                        <!-- TABLE SEARCH -->
+                        <div class="table-controls">
+
+                            <label class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="search" id="searchInput"
+                                    placeholder="Search by title, campaign ID, or creator..." aria-label="Search campaigns">
+                            </label>
+
+                            <button class="filter-icon-btn" type="button" id="clearFiltersBtn"
+                                aria-label="Clear filters" title="Clear filters">
+                                <i class="fa-solid fa-filter-circle-xmark"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- CAMPAIGN FILTERS -->
+                        <div class="filter-row">
+
+                            <label class="filter-select">
+                                <select id="statusFilter" aria-label="Filter by status">
+                                    <option value="all">All Statuses</option>
+                                    <option>Draft</option>
+                                    <option>Pending</option>
+                                    <option>Published</option>
+                                    <option>Rejected</option>
+                                    <option>Archived</option>
+                                </select>
+                            </label>
+
+                            <label class="filter-select">
+                                <select id="categoryFilter" aria-label="Filter by category">
+                                    <option value="all">All Categories</option>
+                                    <option>Education</option>
+                                    <option>Healthcare</option>
+                                    <option>Food Assistance</option>
+                                    <option>Clothing</option>
+                                    <option>Emergency Relief</option>
+                                    <option>Infrastructure</option>
+                                </select>
+                            </label>
+
+                            <button type="button" class="export-btn" id="exportBtn">
+                                <i class="fa-solid fa-download"></i>
+                                Export CSV
+                            </button>
+
+                        </div>
+
+                        <!-- CAMPAIGNS TABLE -->
+                        <div class="table-container">
+
+                            <table class="campaigns-table">
+
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="selectAll"
+                                                aria-label="Select all visible campaigns"></th>
+                                        <th>Campaign ID</th>
+                                        <th>Campaign Title</th>
+                                        <th>Created By</th>
+                                        <th>Category</th>
+                                        <th>Funding Goal</th>
+                                        <th>Amount Raised</th>
+                                        <th>Creation Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="campaignsTableBody">
+                                    <!-- SAMPLE DATA: edit, copy or delete any <tr> below.
+                                         Keep data-status equal to the Status badge text. -->
+                                    <tr class="campaign-row" data-id="CMP-1001" data-status="Published" data-category="Education">
+                                        <td><input type="checkbox" aria-label="Select CMP-1001"></td>
+                                        <td class="value-cell">CMP-1001</td>
+                                        <td><span class="campaign-title-cell" title="Clean Water for Rural Schools">Clean Water for Rural Schools</span></td>
+                                        <td>Sara Ahmed<br><small>sara.ahmed@example.com</small></td>
+                                        <td>Education</td>
+                                        <td class="value-cell">EGP 50,000</td>
+                                        <td class="value-cell">EGP 32,500
+                                            <span class="funding-mini" title="65% funded"><span style="width: 65%"></span></span>
+                                        </td>
+                                        <td>12 Sep 2026</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1001"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1002" data-status="Published" data-category="Clothing">
+                                        <td><input type="checkbox" aria-label="Select CMP-1002"></td>
+                                        <td class="value-cell">CMP-1002</td>
+                                        <td><span class="campaign-title-cell" title="Winter Clothing Drive 2026">Winter Clothing Drive 2026</span></td>
+                                        <td>Omar Hassan<br><small>omar.hassan@example.com</small></td>
+                                        <td>Clothing</td>
+                                        <td class="value-cell">EGP 30,000</td>
+                                        <td class="value-cell">EGP 34,200
+                                            <span class="funding-mini" title="100% funded"><span style="width: 100%"></span></span>
+                                        </td>
+                                        <td>20 Sep 2026</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1002"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1003" data-status="Published" data-category="Healthcare">
+                                        <td><input type="checkbox" aria-label="Select CMP-1003"></td>
+                                        <td class="value-cell">CMP-1003</td>
+                                        <td><span class="campaign-title-cell" title="Mobile Medical Clinic for Remote Villages">Mobile Medical Clinic for Remote Villages</span></td>
+                                        <td>Mona Khaled<br><small>mona.khaled@example.com</small></td>
+                                        <td>Healthcare</td>
+                                        <td class="value-cell">EGP 120,000</td>
+                                        <td class="value-cell">EGP 78,400
+                                            <span class="funding-mini" title="65% funded"><span style="width: 65%"></span></span>
+                                        </td>
+                                        <td>28 Sep 2026</td>
+                                        <td><span class="status-badge published">Published</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1003"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1004" data-status="Pending" data-category="Food Assistance">
+                                        <td><input type="checkbox" aria-label="Select CMP-1004"></td>
+                                        <td class="value-cell">CMP-1004</td>
+                                        <td><span class="campaign-title-cell" title="Monthly Food Baskets for Families in Need">Monthly Food Baskets for Families in Need</span></td>
+                                        <td>Youssef Ali<br><small>youssef.ali@example.com</small></td>
+                                        <td>Food Assistance</td>
+                                        <td class="value-cell">EGP 60,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>05 Oct 2026</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1004"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1005" data-status="Pending" data-category="Emergency Relief">
+                                        <td><input type="checkbox" aria-label="Select CMP-1005"></td>
+                                        <td class="value-cell">CMP-1005</td>
+                                        <td><span class="campaign-title-cell" title="Emergency Shelter Relief for Flood Victims">Emergency Shelter Relief for Flood Victims</span></td>
+                                        <td>Hana Mostafa<br><small>hana.mostafa@example.com</small></td>
+                                        <td>Emergency Relief</td>
+                                        <td class="value-cell">EGP 200,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>11 Oct 2026</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1005"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1006" data-status="Pending" data-category="Infrastructure">
+                                        <td><input type="checkbox" aria-label="Select CMP-1006"></td>
+                                        <td class="value-cell">CMP-1006</td>
+                                        <td><span class="campaign-title-cell" title="Rebuild the Community Library Roof">Rebuild the Community Library Roof</span></td>
+                                        <td>Karim Nabil<br><small>karim.nabil@example.com</small></td>
+                                        <td>Infrastructure</td>
+                                        <td class="value-cell">EGP 85,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>18 Oct 2026</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1006"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1007" data-status="Draft" data-category="Education">
+                                        <td><input type="checkbox" aria-label="Select CMP-1007"></td>
+                                        <td class="value-cell">CMP-1007</td>
+                                        <td><span class="campaign-title-cell" title="After-School Coding Club for Girls">After-School Coding Club for Girls</span></td>
+                                        <td>Laila Samir<br><small>laila.samir@example.com</small></td>
+                                        <td>Education</td>
+                                        <td class="value-cell">EGP 25,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>21 Oct 2026</td>
+                                        <td><span class="status-badge draft">Draft</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1007"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1008" data-status="Draft" data-category="Education">
+                                        <td><input type="checkbox" aria-label="Select CMP-1008"></td>
+                                        <td class="value-cell">CMP-1008</td>
+                                        <td><span class="campaign-title-cell" title="Back-to-School Supplies Drive">Back-to-School Supplies Drive</span></td>
+                                        <td>Ahmed Fathy<br><small>ahmed.fathy@example.com</small></td>
+                                        <td>Education</td>
+                                        <td class="value-cell">EGP 15,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>24 Oct 2026</td>
+                                        <td><span class="status-badge draft">Draft</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1008"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1009" data-status="Rejected" data-category="Healthcare">
+                                        <td><input type="checkbox" aria-label="Select CMP-1009"></td>
+                                        <td class="value-cell">CMP-1009</td>
+                                        <td><span class="campaign-title-cell" title="Free Eye Surgery Campaign">Free Eye Surgery Campaign</span></td>
+                                        <td>Dina Tarek<br><small>dina.tarek@example.com</small></td>
+                                        <td>Healthcare</td>
+                                        <td class="value-cell">EGP 90,000</td>
+                                        <td class="value-cell">EGP 0
+                                            <span class="funding-mini" title="0% funded"><span style="width: 0%"></span></span>
+                                        </td>
+                                        <td>02 Oct 2026</td>
+                                        <td><span class="status-badge rejected">Rejected</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1009"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="campaign-row" data-id="CMP-1010" data-status="Archived" data-category="Infrastructure">
+                                        <td><input type="checkbox" aria-label="Select CMP-1010"></td>
+                                        <td class="value-cell">CMP-1010</td>
+                                        <td><span class="campaign-title-cell" title="Community Garden Irrigation Upgrade">Community Garden Irrigation Upgrade</span></td>
+                                        <td>Mahmoud Adel<br><small>mahmoud.adel@example.com</small></td>
+                                        <td>Infrastructure</td>
+                                        <td class="value-cell">EGP 40,000</td>
+                                        <td class="value-cell">EGP 40,000
+                                            <span class="funding-mini" title="100% funded"><span style="width: 100%"></span></span>
+                                        </td>
+                                        <td>15 Jun 2026</td>
+                                        <td><span class="status-badge archived">Archived</span></td>
+                                        <td>
+                                            <button type="button" class="view-btn">View</button>
+                                            <button type="button" class="row-menu" aria-label="More actions for CMP-1010"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                            <!-- EMPTY STATE -->
+                            <div class="empty-state" id="emptyState" hidden>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <h3>No campaigns found</h3>
+                                <p>Try changing your search or filter options.</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- CAMPAIGN DETAILS PANEL -->
+                    <aside class="details-section">
+
+                        <!-- DETAILS HEADER -->
+                        <div class="details-header">
+                            <h2>Campaign Details</h2>
+                            <button type="button" class="close-details" id="closeDetailsBtn" aria-label="Close details">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- DETAILS BODY -->
+                        <div class="details-body" id="detailsBody">
+
+                            <!-- INITIAL STATE -->
+                            <div class="initial-state" id="initialState">
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <p>Select a campaign to view its details</p>
+                            </div>
+
+                            <!-- SELECTED CAMPAIGN (Hidden by default) -->
+                            <div id="selectedCampaignDetails" hidden>
+
+                                <!-- Campaign Icon & ID -->
+                                <div class="selected-campaign">
+                                    <div class="selected-campaign-icon">
+                                        <i class="fa-solid fa-bullhorn"></i>
+                                    </div>
+                                    <strong id="selectedCampaignId"></strong>
+                                </div>
+
+                                <!-- Campaign Details List -->
+                                <div class="detail-list">
+                                    <div class="detail-item">
+                                        <span>Campaign Title</span>
+                                        <strong id="detailTitle"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Status</span>
+                                        <strong id="detailStatus"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Creator</span>
+                                        <strong id="detailCreator"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Category</span>
+                                        <strong id="detailCategory"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Funding Goal</span>
+                                        <strong id="detailGoal"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Amount Raised</span>
+                                        <strong id="detailRaised"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Percentage Funded</span>
+                                        <strong id="detailPercentage"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Created On</span>
+                                        <strong id="detailCreated"></strong>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Last Updated</span>
+                                        <strong id="detailUpdated"></strong>
+                                    </div>
+                                    <div class="detail-item" id="publishedDateItem" hidden>
+                                        <span>Published On</span>
+                                        <strong id="detailPublished"></strong>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="description-section">
+                                    <h3>Description</h3>
+                                    <p id="detailDescription"></p>
+                                </div>
+
+                                <!-- Rejection Reason (if rejected) -->
+                                <div class="rejection-section" id="rejectionSection" hidden>
+                                    <div class="rejection-message">
+                                        <div class="rejection-icon">
+                                            <i class="fa-solid fa-exclamation-circle"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Rejection Reason</strong>
+                                            <p id="detailRejectionReason"></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Audit History -->
+                                <div class="audit-section">
+                                    <h3>Audit History</h3>
+                                    <div class="timeline" id="auditTimeline">
+                                        <!-- Timeline items will be inserted here -->
+                                    </div>
+                                </div>
+
+                                <!-- Admin Actions Section -->
+                                <div class="actions-section" id="actionsSection">
+                                    <h3>Admin Actions</h3>
+                                    <div class="action-buttons" id="actionButtons">
+                                        <!-- Action buttons will be inserted here based on campaign status -->
+                                    </div>
+                                </div>
+
+                                <!-- Demo Warning -->
+                                <div class="demo-warning">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                    <p>
+                                        <strong>Prototype Notice:</strong>
+                                        This is a frontend demonstration. Changes are stored in memory only
+                                        and will reset on page reload.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Modals will be added here -->
+
+    <!-- Edit Campaign Modal -->
+    <div class="modal" id="editModal" hidden>
+        <div class="modal-overlay" id="editModalOverlay"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Edit Campaign</h3>
+                <button type="button" class="modal-close" id="closeEditModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="editTitle">Campaign Title <span class="required">*</span></label>
+                        <input type="text" id="editTitle" required>
+                        <span class="error-message" id="editTitleError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Category <span class="required">*</span></label>
+                        <select id="editCategory" required>
+                            <option value="">Select category</option>
+                            <option>Education</option>
+                            <option>Healthcare</option>
+                            <option>Food Assistance</option>
+                            <option>Clothing</option>
+                            <option>Emergency Relief</option>
+                            <option>Infrastructure</option>
+                        </select>
+                        <span class="error-message" id="editCategoryError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGoal">Funding Goal (EGP) <span class="required">*</span></label>
+                        <input type="number" id="editGoal" min="1" step="0.01" required>
+                        <span class="error-message" id="editGoalError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description <span class="required">*</span></label>
+                        <textarea id="editDescription" rows="4" required></textarea>
+                        <span class="error-message" id="editDescriptionError"></span>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Campaign Modal -->
+    <div class="modal" id="rejectModal" hidden>
+        <div class="modal-overlay" id="rejectModalOverlay"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Reject Campaign</h3>
+                <button type="button" class="modal-close" id="closeRejectModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Please provide a reason for rejecting this campaign.</p>
+                <form id="rejectForm">
+                    <div class="form-group">
+                        <label for="rejectReason">Rejection Reason <span class="required">*</span></label>
+                        <textarea id="rejectReason" rows="4" required placeholder="Explain why this campaign is being rejected..."></textarea>
+                        <span class="error-message" id="rejectReasonError"></span>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelRejectBtn">Cancel</button>
+                        <button type="submit" class="btn-danger">Reject Campaign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal (for approve, publish, unpublish, archive actions) -->
+    <div class="modal" id="confirmModal" hidden>
+        <div class="modal-overlay" id="confirmModalOverlay"></div>
+        <div class="modal-dialog modal-dialog-sm">
+            <div class="modal-header">
+                <h3 id="confirmModalTitle">Confirm Action</h3>
+                <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelConfirmBtn">Cancel</button>
+                    <button type="button" class="btn-primary" id="confirmActionBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../js/manage-campaigns.js"></script>
+
+</body>
+
+</html>
