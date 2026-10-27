@@ -755,3 +755,36 @@
     line-height: 1.35;
   }
 }
+
+.applicant-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-pill:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.action-pill.active-approved {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.action-pill.active-rejected {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
