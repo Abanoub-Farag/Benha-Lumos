@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumos - Users Manage Help Requests</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Lumos Global Design System (from Donations Module) -->
+    <link rel="stylesheet" href="../../css/donations/global.css">
+
+    <!-- Page Specific Stylesheet -->
+    <link rel="stylesheet" href="../../css/requests/Manage-Help-Requests.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="../public pages/lumos-home.html" class="logo">
+                <div class="logo-img">
+                    <img src="../../../Design/Lumos Logo.jpeg" alt="Lumos Logo">
+                </div>
+
+                <div class="logo_text">
+                    <h2>Lumos</h2>
+                    <p>Together for brighter futures</p>
+                </div>
+            </a>
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar_nav">
+
+                <a href="../dashboard.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="Browse-Requests.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
+                    <span>Help Requests</span>
+                </a>
+
+                <a href="../donations/donations.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
+                    <span>Donations</span>
+                </a>
+
+                <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span>Volunteer Opportunities</span>
+                </a>
+
+                <a href="../donations/campaigns.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
+                    <span>Campaigns</span>
+                </a>
+
+                <a href="../profile.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <span>My Profile</span>
+                </a>
+
+                <a href="../notifications.html" class="nav-link">
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="footer-illustration">
+                    <img src="../../images/Tumblr Transparents.jpg" alt="Change the world">
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main_content">
+
+            <!-- HEADER / TOP BAR -->
+            <header class="header">
+                <div class="header-actions">
+                    <nav class="top-nav" aria-label="Requests Navigation">
+                        <a href="Browse-Requests.html">Browse Requests</a>
+                        <a href="Create-Request.html">Create Request</a>
+                        <a href="users-manage.html" class="active">users-manage</a>
+                        <a href="admin-manage.html">admin-manage</a>
+                        <a href="Request-Details.html">Request Details</a>
+                    </nav>
+
+                    <div class="header-right">
+                        <div class="donation-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" placeholder="Search requests..." aria-label="Search requests">
+                        </div>
+
+                        <a href="Create-Request.html" class="my-donations-link">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>New Request</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="page-content">
+
+                <!-- SECTION HEADING -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Users Manage - Help Requests</h2>
+                        <p>Track, manage, and monitor the status of the help requests you have submitted.</p>
+                    </div>
+                </div>
+
+                <!-- SUMMARY STATS -->
+                <section class="donation-stats">
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <div>
+                            <p class="stat-label">My Requests</p>
+                            <p class="stat-value">3</p>
+                        </div>
+                    </article>
+
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon success">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <p class="stat-label">Approved</p>
+                            <p class="stat-value">2</p>
+                        </div>
+                    </article>
+
+                    <article class="donation-stat-card">
+                        <div class="donation-stat-icon warning">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="stat-label">Pending Review</p>
+                            <p class="stat-value">1</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- MANAGE GRID (USER'S REQUESTS) -->
+                <div class="manage-grid">
+
+                    <!-- User Card 1 -->
+                    <article class="manage-card">
+                        <div class="manage-card-header">
+                            <h3 class="manage-card-title">
+                                <a href="Request-Details.html" class="text-decoration-none text-dark" data-bs-toggle="modal" data-bs-target="#userModal-1">School Supplies for Students</a>
+                            </h3>
+                            <p class="manage-card-meta">
+                                <i class="fa-solid fa-graduation-cap"></i> Education &bull; Alexandria, Egypt
+                            </p>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="status-badge approved">
+                                <i class="fa-solid fa-circle-check"></i> Approved
+                            </span>
+                            <span class="status-label">Status</span>
+                        </div>
+
+                        <div class="card-details-action">
+                            <button type="button" class="btn-manage-details" data-bs-toggle="modal" data-bs-target="#userModal-1" aria-label="Read details for School Supplies for Students">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>Read Request Details</span>
+                            </button>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="Create-Request.html" class="action-pill">
+                                <i class="fa-regular fa-pen-to-square"></i> Edit
+                            </a>
+                            <button type="button" class="action-pill text-danger" data-bs-toggle="modal" data-bs-target="#userCancelModal-1">
+                                <i class="fa-regular fa-trash-can"></i> Delete
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- User Card 2 -->
+                    <article class="manage-card">
+                        <div class="manage-card-header">
+                            <h3 class="manage-card-title">
+                                <a href="Request-Details.html" class="text-decoration-none text-dark" data-bs-toggle="modal" data-bs-target="#userModal-2">Food Package for a Family</a>
+                            </h3>
+                            <p class="manage-card-meta">
+                                <i class="fa-solid fa-utensils"></i> Food &amp; Essentials &bull; Cairo, Egypt
+                            </p>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="status-badge pending">
+                                <i class="fa-regular fa-clock"></i> Pending Review
+                            </span>
+                            <span class="status-label">Status</span>
+                        </div>
+
+                        <div class="card-details-action">
+                            <button type="button" class="btn-manage-details" data-bs-toggle="modal" data-bs-target="#userModal-2" aria-label="Read details for Food Package for a Family">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>Read Request Details</span>
+                            </button>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="Create-Request.html" class="action-pill">
+                                <i class="fa-regular fa-pen-to-square"></i> Edit
+                            </a>
+                            <button type="button" class="action-pill text-danger" data-bs-toggle="modal" data-bs-target="#userCancelModal-2">
+                                <i class="fa-regular fa-trash-can"></i> Cancel
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- User Card 3 -->
+                    <article class="manage-card">
+                        <div class="manage-card-header">
+                            <h3 class="manage-card-title">
+                                <a href="Request-Details.html" class="text-decoration-none text-dark" data-bs-toggle="modal" data-bs-target="#userModal-3">Winter Clothes for Children</a>
+                            </h3>
+                            <p class="manage-card-meta">
+                                <i class="fa-solid fa-shirt"></i> Clothing &bull; Giza, Egypt
+                            </p>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="status-badge approved">
+                                <i class="fa-solid fa-circle-check"></i> Approved
+                            </span>
+                            <span class="status-label">Status</span>
+                        </div>
+
+                        <div class="card-details-action">
+                            <button type="button" class="btn-manage-details" data-bs-toggle="modal" data-bs-target="#userModal-3" aria-label="Read details for Winter Clothes for Children">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>Read Request Details</span>
+                            </button>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="Create-Request.html" class="action-pill">
+                                <i class="fa-regular fa-pen-to-square"></i> Edit
+                            </a>
+                            <button type="button" class="action-pill text-danger" data-bs-toggle="modal" data-bs-target="#userCancelModal-3">
+                                <i class="fa-regular fa-trash-can"></i> Delete
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- PROTOTYPE FOOTER -->
+                <footer class="prototype-footer">
+                    <p class="prototype-text">
+                        User view: Track and manage your submitted requests. You can edit pending submissions or view status updates directly from here.
+                    </p>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================================================
+         USER REQUEST DETAILS MODALS (Bootstrap 5)
+         ========================================================================== -->
+
+    <!-- Modal 1: School Supplies for Students -->
+    <div class="modal fade" id="userModal-1" tabindex="-1" aria-labelledby="userModalLabel-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="modal-title-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title lumos-modal-title" id="userModalLabel-1">School Supplies for Students</h5>
+                            <span class="modal-subtitle">Request #REQ-1001 &bull; Submitted by <strong>You</strong></span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <!-- Status & Meta Badges Strip -->
+                    <div class="modal-meta-strip">
+                        <span class="status-badge approved">
+                            <i class="fa-solid fa-circle-check"></i> Approved
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-graduation-cap"></i> Education
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-location-dot"></i> Alexandria, Egypt
+                        </span>
+                        <span class="modal-meta-tag text-warning">
+                            <i class="fa-solid fa-clock"></i> Medium Priority
+                        </span>
+                    </div>
+
+                    <!-- Request Description -->
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-align-left"></i> Request Description
+                        </h6>
+                        <p class="modal-description-text">
+                            We are looking for support to provide school supplies for students from low-income families in Alexandria. Providing these essential learning tools enables children to attend classes prepared, build academic confidence, and pursue their education without hardship.
+                        </p>
+                    </div>
+
+                    <!-- Requested Items Breakdown -->
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-list-check"></i> Requested Supplies Checklist
+                        </h6>
+                        <div class="modal-items-grid">
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> School Bags</span>
+                                <span class="modal-item-qty">15 needed</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Notebooks</span>
+                                <span class="modal-item-qty">30 needed</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Pencil Cases</span>
+                                <span class="modal-item-qty">15 needed</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Drawing Sets</span>
+                                <span class="modal-item-qty">10 needed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Details -->
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-circle-info"></i> Delivery & Contact Details
+                        </h6>
+                        <div class="modal-details-grid">
+                            <div class="modal-stat-box">
+                                <span>Beneficiaries</span>
+                                <strong>15 Students</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Target Fulfillment</span>
+                                <strong>November 15, 2026</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Submitted By</span>
+                                <strong>You (Current User)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-page-link-wrapper">
+                        <a href="Request-Details.html" class="modal-fullpage-link">
+                            <span>Open full request details page</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <span class="text-secondary small d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-circle-check text-success"></i> Verified by Lumos Admin
+                    </span>
+                    <div class="modal-actions-right">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                        <a href="Create-Request.html" class="btn btn-primary btn-sm text-white">
+                            <i class="fa-regular fa-pen-to-square"></i> Edit Request
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Food Package for a Family -->
+    <div class="modal fade" id="userModal-2" tabindex="-1" aria-labelledby="userModalLabel-2" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="modal-title-icon" style="background-color: #FEF3C7; color: #B45309;">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title lumos-modal-title" id="userModalLabel-2">Food Package for a Family</h5>
+                            <span class="modal-subtitle">Request #REQ-1002 &bull; Submitted by <strong>You</strong></span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <div class="modal-meta-strip">
+                        <span class="status-badge pending">
+                            <i class="fa-regular fa-clock"></i> Pending Review
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-utensils"></i> Food &amp; Essentials
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-location-dot"></i> Cairo, Egypt
+                        </span>
+                        <span class="modal-meta-tag text-danger">
+                            <i class="fa-solid fa-triangle-exclamation"></i> High Priority
+                        </span>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-align-left"></i> Request Description
+                        </h6>
+                        <p class="modal-description-text">
+                            Monthly staple food package for a family of six residing in Cairo facing acute financial hardship. The package provides essential nutritional commodities including rice, flour, cooking oil, canned pulses, and infant milk.
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-list-check"></i> Requested Items Checklist
+                        </h6>
+                        <div class="modal-items-grid">
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-regular fa-clock text-warning"></i> Rice &amp; Pasta Box</span>
+                                <span class="modal-item-qty">2 cartons</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-regular fa-clock text-warning"></i> Cooking Oil</span>
+                                <span class="modal-item-qty">4 bottles</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-regular fa-clock text-warning"></i> Infant Milk Formula</span>
+                                <span class="modal-item-qty">3 tins</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-circle-info"></i> Delivery & Contact Details
+                        </h6>
+                        <div class="modal-details-grid">
+                            <div class="modal-stat-box">
+                                <span>Beneficiaries</span>
+                                <strong>Family of 6</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Target Fulfillment</span>
+                                <strong>November 1, 2026</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Submitted By</span>
+                                <strong>You (Current User)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-page-link-wrapper">
+                        <a href="Request-Details.html" class="modal-fullpage-link">
+                            <span>Open full request details page</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <span class="text-secondary small d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-shield-halved text-warning"></i> Under Administrator Review
+                    </span>
+                    <div class="modal-actions-right">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                        <a href="Create-Request.html" class="btn btn-primary btn-sm text-white">
+                            <i class="fa-regular fa-pen-to-square"></i> Edit Request
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Winter Clothes for Children -->
+    <div class="modal fade" id="userModal-3" tabindex="-1" aria-labelledby="userModalLabel-3" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="modal-title-icon" style="background-color: #E0E7FF; color: #4338CA;">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title lumos-modal-title" id="userModalLabel-3">Winter Clothes for Children</h5>
+                            <span class="modal-subtitle">Request #REQ-1003 &bull; Submitted by <strong>You</strong></span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <div class="modal-meta-strip">
+                        <span class="status-badge approved">
+                            <i class="fa-solid fa-circle-check"></i> Approved
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-shirt"></i> Clothing
+                        </span>
+                        <span class="modal-meta-tag">
+                            <i class="fa-solid fa-location-dot"></i> Giza, Egypt
+                        </span>
+                        <span class="modal-meta-tag text-warning">
+                            <i class="fa-solid fa-clock"></i> Medium Priority
+                        </span>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-align-left"></i> Request Description
+                        </h6>
+                        <p class="modal-description-text">
+                            Providing warm winter jackets, thermal sweaters, and boots for children aged 5 to 12 in need of winter attire in Giza ahead of the cold season.
+                        </p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-list-check"></i> Requested Items Checklist
+                        </h6>
+                        <div class="modal-items-grid">
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Children Jackets</span>
+                                <span class="modal-item-qty">20 coats</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Sweaters</span>
+                                <span class="modal-item-qty">30 pieces</span>
+                            </div>
+                            <div class="modal-item-chip">
+                                <span class="modal-item-name"><i class="fa-solid fa-circle-check text-success"></i> Winter Boots</span>
+                                <span class="modal-item-qty">15 pairs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h6 class="modal-section-title">
+                            <i class="fa-solid fa-circle-info"></i> Delivery & Contact Details
+                        </h6>
+                        <div class="modal-details-grid">
+                            <div class="modal-stat-box">
+                                <span>Beneficiaries</span>
+                                <strong>20 Children</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Target Fulfillment</span>
+                                <strong>December 1, 2026</strong>
+                            </div>
+                            <div class="modal-stat-box">
+                                <span>Submitted By</span>
+                                <strong>You (Current User)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-page-link-wrapper">
+                        <a href="Request-Details.html" class="modal-fullpage-link">
+                            <span>Open full request details page</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <span class="text-secondary small d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-circle-check text-success"></i> Verified by Lumos Admin
+                    </span>
+                    <div class="modal-actions-right">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                        <a href="Create-Request.html" class="btn btn-primary btn-sm text-white">
+                            <i class="fa-regular fa-pen-to-square"></i> Edit Request
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Cancel Modals -->
+    <div class="modal fade" id="userCancelModal-1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <h5 class="modal-title text-danger fs-6"><i class="fa-solid fa-triangle-exclamation"></i> Delete Request</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <p class="mb-0">Are you sure you want to delete <strong>"School Supplies for Students"</strong>? This will permanently remove your request.</p>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Keep Request</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="userCancelModal-2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <h5 class="modal-title text-danger fs-6"><i class="fa-solid fa-triangle-exclamation"></i> Cancel Request</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <p class="mb-0">Are you sure you want to cancel the pending request <strong>"Food Package for a Family"</strong>?</p>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Keep Request</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">Yes, Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="userCancelModal-3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content lumos-modal-content">
+                <div class="modal-header lumos-modal-header">
+                    <h5 class="modal-title text-danger fs-6"><i class="fa-solid fa-triangle-exclamation"></i> Delete Request</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body lumos-modal-body">
+                    <p class="mb-0">Are you sure you want to delete <strong>"Winter Clothes for Children"</strong>? This will permanently remove your request.</p>
+                </div>
+                <div class="modal-footer lumos-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Keep Request</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
