@@ -402,6 +402,17 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Tab Sync Script -->
+    <script>
+        document.querySelectorAll('[data-bs-toggle="tab"]').forEach(trigger => {
+            trigger.addEventListener('shown.bs.tab', event => {
+                const target = event.target.getAttribute('data-bs-target');
+                document.querySelectorAll(`[data-bs-target="${target}"]`).forEach(el => el.classList.add('active'));
+                document.querySelectorAll(`[data-bs-toggle="tab"]:not([data-bs-target="${target}"])`).forEach(el => el.classList.remove('active'));
+            });
+        });
+    </script>
 </body>
 
 </html>
