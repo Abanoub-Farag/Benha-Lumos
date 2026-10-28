@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumos – Manage Users</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lumos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="/admin">Lumos Admin</a>
+    <div class="nav-actions nav-end"><span class="muted" id="admin-name"></span></div>
+  </div>
+</header>
+
+<div class="container app">
+  <aside class="sidebar" aria-label="Admin">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/users" class="active" aria-current="page">Manage Users</a>
+    <a href="/admin/help-requests">Help Requests</a>
+    <a href="/admin/campaigns">Campaigns</a>
+    <a href="/admin/audit-log">Audit Log</a>
+  </aside>
+
+  <main>
+    <div class="page-heading">
+      <h1>Manage Users</h1>
+      <p>Search accounts, change account status, and manage roles according to policy.</p>
+    </div>
+
+    <div id="msg" role="status" aria-live="polite"></div>
+
+    <!-- FR-ADMIN-14: search + filters -->
+    <div class="toolbar">
+      <label class="search">
+        <input type="search" id="q" placeholder="Search by name, user ID or email…" aria-label="Search users">
+      </label>
+      <select class="select" id="f-role" aria-label="Filter by role">
+        <option value="">All roles</option><option>Administrator</option><option>Moderator</option><option>Donor</option><option>Volunteer</option><option>Requester</option>
+      </select>
+      <select class="select" id="f-status" aria-label="Filter by status">
+        <option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="restricted">Restricted</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>User</th><th>ID</th><th>Email (masked)</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Recent admin actions</h2>
+    <ul class="audit" id="audit"><li class="muted">No actions yet.</li></ul>
+  </main>
+</div>
+
+<!-- View user (FR-ADMIN-14, 18) -->
+<dialog class="modal" id="dlg-view">
+  <h2>User details</h2>
+  <dl class="kv" id="view-body"></dl>
+  <div class="modal-actions">
+    <button class="btn btn-outline btn-sm" id="reveal" type="button">Reveal contact info</button>
+    <button class="btn btn-primary btn-sm" value="close" onclick="this.closest('dialog').close()">Close</button>
+  </div>
+</dialog>
+
+<!-- Change status (FR-ADMIN-15, 17) -->
+<dialog class="modal" id="dlg-status">
+  <form method="dialog" id="form-status" class="form">
+    <h2>Change account status</h2>
+    <p class="muted" id="status-who"></p>
+    <div class="field"><label for="new-status">New status</label>
+      <select class="input" id="new-status"><option value="active">Active</option><option value="inactive">Inactive (deactivate)</option><option value="restricted">Restricted</option></select></div>
+    <div class="field"><label for="status-reason">Reason (required, logged)</label>
+      <textarea class="textarea" id="status-reason" rows="3" required></textarea></div>
+    <div id="status-err" class="alert alert-error" hidden></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-sm" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Change role (FR-ADMIN-16, 17) -->
+<dialog class="modal" id="dlg-role">
+  <form method="dialog" id="form-role" class="form">
+    <h2>Change role</h2>
+    <p class="muted" id="role-who"></p>
+    <div class="field"><label for="new-role">New role</label>
+      <select class="input" id="new-role"><option>Administrator</option><option>Moderator</option><option>Donor</option><option>Volunteer</option><option>Requester</option></select></div>
+    <div class="field"><label for="role-reason">Reason (required, logged)</label>
+      <textarea class="textarea" id="role-reason" rows="3" required></textarea></div>
+    <div id="role-err" class="alert alert-error" hidden></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-sm" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ---- Current admin permissions (get these from your backend session) ---- */
+const currentAdmin = {id:"U-001", name:"Sara Admin", canManageStatus:true, canChangeRoles:true};
+
+/* ---- Sample data: replace with API calls ---- */
+let users = [
+  {id:"U-001", name:"Sara Admin",     email:"sara.admin@lumos.org",   phone:"01012345678", role:"Administrator", status:"active",     joined:"2026-01-12"},
+  {id:"U-002", name:"Omar Hassan",    email:"omar.hassan@mail.com",   phone:"01123456789", role:"Donor",         status:"active",     joined:"2026-03-02"},
+  {id:"U-003", name:"Mona Adel",      email:"mona.adel@mail.com",     phone:"01234567890", role:"Volunteer",     status:"active",     joined:"2026-04-18"},
+  {id:"U-004", name:"Youssef Karim",  email:"y.karim@mail.com",       phone:"01098765432", role:"Requester",     status:"restricted", joined:"2026-05-09"},
+  {id:"U-005", name:"Nour Ibrahim",   email:"nour.i@mail.com",        phone:"01155551234", role:"Moderator",     status:"inactive",   joined:"2026-06-21"}
+];
+const auditLog = [];
+const revealed = new Set();
+
+const $ = id => document.getElementById(id);
+const esc = s => {const d=document.createElement("div");d.textContent=s;return d.innerHTML};
+/* FR-ADMIN-18: mask sensitive data */
+const maskEmail = e => {const [u,d]=e.split("@");return u[0]+"***@"+d};
+const maskPhone = p => "*******"+p.slice(-3);
+
+$("admin-name").textContent = currentAdmin.name;
+
+function flash(text, type="ok"){
+  $("msg").innerHTML = `<div class="alert alert-${type==="ok"?"ok":"error"}">${esc(text)}</div>`;
+  setTimeout(()=>$("msg").innerHTML="", 5000);
+}
+
+function log(action, target, reason){
+  auditLog.unshift({t:new Date().toLocaleString(), actor:currentAdmin.name, action, target, reason});
+  $("audit").innerHTML = auditLog.slice(0,8).map(l =>
+    `<li><time>${esc(l.t)}</time><strong>${esc(l.actor)}</strong> — ${esc(l.action)} · ${esc(l.target)}${l.reason?` <span class="muted">(${esc(l.reason)})</span>`:""}</li>`).join("");
+  /* TODO: POST to /api/admin/audit-log */
+}
+
+/* FR-ADMIN-17: would this change leave zero active administrators? */
+function removesLastAdmin(user, newRole, newStatus){
+  const isActiveAdmin = user.role==="Administrator" && user.status==="active";
+  if(!isActiveAdmin) return false;
+  const stillAdmin = (newRole ?? user.role)==="Administrator" && (newStatus ?? user.status)==="active";
+  if(stillAdmin) return false;
+  return users.filter(u=>u.role==="Administrator" && u.status==="active").length <= 1;
+}
+
+/* ---- Table (FR-ADMIN-14) ---- */
+function render(){
+  const q=$("q").value.trim().toLowerCase(), fr=$("f-role").value, fs=$("f-status").value;
+  const list = users.filter(u =>
+    (!fr||u.role===fr) && (!fs||u.status===fs) &&
+    (!q || [u.name,u.id,u.email].some(v=>v.toLowerCase().includes(q))));
+  $("rows").innerHTML = list.length ? list.map(u=>`
+    <tr>
+      <td><strong>${esc(u.name)}</strong></td>
+      <td>${esc(u.id)}</td>
+      <td>${esc(maskEmail(u.email))}</td>
+      <td>${esc(u.role)}</td>
+      <td><span class="status status-${u.status==="active"?"completed":u.status==="restricted"?"pending":"inactive"}">${esc(u.status)}</span></td>
+      <td><div class="row-actions">
+        <button class="btn btn-outline btn-sm" data-act="view" data-id="${u.id}">View</button>
+        <button class="btn btn-outline btn-sm" data-act="status" data-id="${u.id}" ${currentAdmin.canManageStatus?"":"disabled title='Not authorized'"}>Status</button>
+        <button class="btn btn-outline btn-sm" data-act="role" data-id="${u.id}" ${currentAdmin.canChangeRoles?"":"disabled title='Only authorized administrators can change roles'"}>Role</button>
+      </div></td>
+    </tr>`).join("") : `<tr><td colspan="6" class="muted">No users match your search.</td></tr>`;
+}
+["q","f-role","f-status"].forEach(id=>$(id).addEventListener("input",render));
+
+let current=null;
+$("rows").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]"); if(!b) return;
+  current = users.find(u=>u.id===b.dataset.id);
+  if(b.dataset.act==="view") openView();
+  if(b.dataset.act==="status"){ $("status-who").textContent=`${current.name} (${current.id}) — currently ${current.status}`; $("new-status").value=current.status; $("status-reason").value=""; $("status-err").hidden=true; $("dlg-status").showModal(); }
+  if(b.dataset.act==="role"){ $("role-who").textContent=`${current.name} (${current.id}) — currently ${current.role}`; $("new-role").value=current.role; $("role-reason").value=""; $("role-err").hidden=true; $("dlg-role").showModal(); }
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+
+/* ---- View (FR-ADMIN-18: masked by default, reveal is logged) ---- */
+function openView(){
+  const show = revealed.has(current.id);
+  $("view-body").innerHTML = `
+    <dt>Name</dt><dd>${esc(current.name)}</dd>
+    <dt>User ID</dt><dd>${esc(current.id)}</dd>
+    <dt>Email</dt><dd>${esc(show?current.email:maskEmail(current.email))}</dd>
+    <dt>Phone</dt><dd>${esc(show?current.phone:maskPhone(current.phone))}</dd>
+    <dt>Role</dt><dd>${esc(current.role)}</dd>
+    <dt>Status</dt><dd>${esc(current.status)}</dd>
+    <dt>Joined</dt><dd>${esc(current.joined)}</dd>`;
+  $("reveal").hidden = show;
+  if(!$("dlg-view").open) $("dlg-view").showModal();
+}
+$("reveal").addEventListener("click",()=>{
+  revealed.add(current.id);
+  log("Revealed contact info", `${current.name} (${current.id})`, "");
+  openView();
+});
+
+/* ---- Save status (FR-ADMIN-15, 17) ---- */
+$("form-status").addEventListener("submit",e=>{
+  e.preventDefault();
+  const ns=$("new-status").value, reason=$("status-reason").value.trim();
+  if(!currentAdmin.canManageStatus){ return showErr("status-err","You are not authorized to change account status."); }
+  if(!reason) return showErr("status-err","A reason is required.");
+  if(removesLastAdmin(current,null,ns)) return showErr("status-err","This is the last active administrator. Assign another active administrator first.");
+  const old=current.status; current.status=ns;
+  log(`Status ${old} → ${ns}`, `${current.name} (${current.id})`, reason);
+  $("dlg-status").close(); render(); flash(`${current.name} is now ${ns}.`);
+});
+
+/* ---- Save role (FR-ADMIN-16, 17) ---- */
+$("form-role").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nr=$("new-role").value, reason=$("role-reason").value.trim();
+  if(!currentAdmin.canChangeRoles){ return showErr("role-err","Only specifically authorized administrators can change roles."); }
+  if(!reason) return showErr("role-err","A reason is required.");
+  if(current.id===currentAdmin.id && nr!==current.role) return showErr("role-err","You cannot change your own role.");
+  if(removesLastAdmin(current,nr,null)) return showErr("role-err","This is the last active administrator. Assign another active administrator first.");
+  const old=current.role; current.role=nr;
+  log(`Role ${old} → ${nr}`, `${current.name} (${current.id})`, reason);
+  $("dlg-role").close(); render(); flash(`${current.name} is now ${nr}.`);
+});
+function showErr(id,t){const el=$(id);el.textContent=t;el.hidden=false}
+
+render();
+</script>
+</body>
+</html>
