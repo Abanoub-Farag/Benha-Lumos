@@ -9,7 +9,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,6 +30,7 @@
 
     <div class="dashboard">
 
+      
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
@@ -43,40 +46,54 @@
             </a>
 
             <!-- SIDEBAR NAVIGATION -->
-            <nav class="sidebar_nav">
+            <nav class="sidebar_nav" aria-label="Main navigation">
 
-                <a href="../dashboard.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+                <a href="dashboard.html" class="nav-link " >
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
                     <span>Dashboard</span>
                 </a>
 
                 <a href="../requests/Browse-Requests.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-inbox"></i>
+                    </span>
                     <span>Help Requests</span>
                 </a>
 
                 <a href="../donations/donations.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </span>
                     <span>Donations</span>
                 </a>
 
                 <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-star"></i></span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
                     <span>Volunteer Opportunities</span>
                 </a>
 
                 <a href="../donations/campaigns.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </span>
                     <span>Campaigns</span>
                 </a>
 
-                <a href="profile.html" class="nav-link active" aria-current="page">
-                    <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
+                <a href="../profile.html" class="nav-link active" aria-current="page">
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
                     <span>My Profile</span>
                 </a>
 
                 <a href="../notifications.html" class="nav-link">
-                    <span class="nav-icon"><i class="fa-regular fa-bell"></i></span>
+                    <span class="nav-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </span>
                     <span>Notifications</span>
                 </a>
 
@@ -98,10 +115,13 @@
             <header class="header">
                 <div class="header-actions">
                     <nav class="top-nav" aria-label="Profile Navigation">
-                        <a href="#about" class="active" id="header-about-link" data-bs-toggle="tab" data-bs-target="#about">About</a>
+                        <a href="#about" class="active" id="header-about-link" data-bs-toggle="tab"
+                            data-bs-target="#about">About</a>
                         <a href="#stats" id="header-stats-link" data-bs-toggle="tab" data-bs-target="#stats">Stats</a>
-                        <a href="#activity" id="header-activity-link" data-bs-toggle="tab" data-bs-target="#activity">Activity</a>
-                        <a href="#settings" id="header-settings-link" data-bs-toggle="tab" data-bs-target="#settings">Settings</a>
+                        <a href="#activity" id="header-activity-link" data-bs-toggle="tab"
+                            data-bs-target="#activity">Activity</a>
+                        <a href="#settings" id="header-settings-link" data-bs-toggle="tab"
+                            data-bs-target="#settings">Settings</a>
                     </nav>
 
                     <div class="header-right">
@@ -136,7 +156,8 @@
                     <div class="profile-info">
                         <h1 class="profile-name">Safa Mahmoud</h1>
                         <span class="profile-badge"><i class="fa-solid fa-star"></i> Regular Donor</span>
-                        <p class="profile-bio">Computer Science student | Believe in the power of small actions to create a better tomorrow.</p>
+                        <p class="profile-bio">Computer Science student | Believe in the power of small actions to
+                            create a better tomorrow.</p>
                         <ul class="profile-meta-list">
                             <li><i class="fa-solid fa-location-dot"></i> Benha, Egypt</li>
                             <li><i class="fa-regular fa-calendar"></i> Joined Mar 2025</li>
@@ -151,22 +172,26 @@
                 <!-- BOOTSTRAP 5 NAV TABS (Clean, Standard, No Radio Hacks) -->
                 <ul class="nav nav-tabs profile-nav-tabs" id="profileTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="about-tab" data-bs-toggle="tab" data-bs-target="#about" type="button" role="tab" aria-controls="about" aria-selected="true">
+                        <button class="nav-link active" id="about-tab" data-bs-toggle="tab" data-bs-target="#about"
+                            type="button" role="tab" aria-controls="about" aria-selected="true">
                             <i class="fa-regular fa-user me-1"></i> About
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats" type="button" role="tab" aria-controls="stats" aria-selected="false">
+                        <button class="nav-link" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats"
+                            type="button" role="tab" aria-controls="stats" aria-selected="false">
                             <i class="fa-solid fa-chart-simple me-1"></i> Stats
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" type="button" role="tab" aria-controls="activity" aria-selected="false">
+                        <button class="nav-link" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity"
+                            type="button" role="tab" aria-controls="activity" aria-selected="false">
                             <i class="fa-regular fa-calendar-check me-1"></i> Activity
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab" aria-controls="settings" aria-selected="false">
+                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings"
+                            type="button" role="tab" aria-controls="settings" aria-selected="false">
                             <i class="fa-solid fa-gear me-1"></i> Settings
                         </button>
                     </li>
@@ -180,7 +205,8 @@
                         <div class="row g-4 mb-4">
                             <div class="col-12 col-xl-7">
                                 <article class="profile-card">
-                                    <h2 class="card-heading"><i class="fa-regular fa-user"></i> Personal Information</h2>
+                                    <h2 class="card-heading"><i class="fa-regular fa-user"></i> Personal Information
+                                    </h2>
                                     <dl class="info-list">
                                         <div class="info-row">
                                             <dt>Full Name</dt>
@@ -207,7 +233,8 @@
                                             <dd>Female</dd>
                                         </div>
                                     </dl>
-                                    <a href="#settings" class="btn-outline-lumos" data-bs-toggle="tab" data-bs-target="#settings">
+                                    <a href="#settings" class="btn-outline-lumos" data-bs-toggle="tab"
+                                        data-bs-target="#settings">
                                         <i class="fa-solid fa-pen"></i> Edit Information
                                     </a>
                                 </article>
@@ -301,7 +328,8 @@
                     <div class="tab-pane fade" id="activity" role="tabpanel" aria-labelledby="activity-tab">
                         <article class="profile-card">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h2 class="card-heading mb-0"><i class="fa-regular fa-calendar-check"></i> Recent Activity</h2>
+                                <h2 class="card-heading mb-0"><i class="fa-regular fa-calendar-check"></i> Recent
+                                    Activity</h2>
                                 <a href="#" class="view-all">View All</a>
                             </div>
 
