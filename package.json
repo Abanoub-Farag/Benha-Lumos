@@ -1,0 +1,26 @@
+{
+  "name": "benha-lumos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumos - Community Support, Donations & Volunteer Management Platform",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start:backend": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:frontend": "npm --prefix frontend start",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "keywords": [
+    "lumos",
+    "express",
+    "postgresql",
+    "node"
+  ],
+  "author": "Lumos Team",
+  "license": "ISC"
+}
