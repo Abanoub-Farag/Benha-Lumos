@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,7 +24,9 @@
 
     <!-- Dashboard Module Stylesheet -->
     <link rel="stylesheet" href="../../css/dashboard/dashboard.css">
+    <link rel="stylesheet" href="../../css/dashboard/admin_dashboard.css">
 </head>
+
 <body>
 
     <div class="dashboard">
@@ -47,35 +52,35 @@
                     <span class="nav-icon">
                         <i class="fa-solid fa-house"></i>
                     </span>
-                    <span>Dashboard</span>
+                    <span> Dashboard</span>
                 </a>
 
                 <a href="../requests/Manage-Help-Requests.html" class="nav-link">
                     <span class="nav-icon">
-                        <i class="fa-solid fa-inbox"></i>
+                        <i class="fa-solid fa-clipboard-list"></i>
                     </span>
-                    <span>Help Requests</span>
+                    <span>Manage Requests</span>
                 </a>
 
                 <a href="../donations/manage-donations.html" class="nav-link">
                     <span class="nav-icon">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                     </span>
-                    <span>Donations</span>
+                    <span>Manage Donations</span>
                 </a>
 
                 <a href="../volunter/Lumos-Manage-Volunteer-Opportunities.html" class="nav-link">
                     <span class="nav-icon">
-                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-people-group"></i>
                     </span>
-                    <span>Volunteer Opportunities</span>
+                    <span>Manage Volunteer Opportunities</span>
                 </a>
 
                 <a href="../donations/campaigns.html" class="nav-link">
                     <span class="nav-icon">
-                        <i class="fa-solid fa-bullhorn"></i>
+                        <i class="fa-solid fa-flag"></i>
                     </span>
-                    <span>Campaigns</span>
+                    <span>Manage Campaigns</span>
                 </a>
 
                 <a href="../profile.html" class="nav-link">
@@ -103,40 +108,30 @@
 
         </aside>
 
-        <!-- MAIN CONTENT -->
+        <!-- HEADER -->
         <div class="main_content">
 
-            <!-- HEADER / TOP BAR -->
             <header class="header">
-                <div class="header-actions">
-                    <nav class="top-nav" aria-label="Dashboard Navigation">
-                        <a href="dashboard.html">User Dashboard</a>
-                        <a href="admin-dashboard.html" class="active">Admin Dashboard</a>
-                    </nav>
 
-                    <div class="header-right">
-                        <div class="donation-search">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <input type="search" placeholder="Search..." aria-label="Search">
-                        </div>
+                <div class="header-action" style="width: 100%;display: flex; justify-content: flex-end;">
 
-                        <a href="../requests/Manage-Help-Requests.html" class="my-donations-link">
-                            <i class="fa-solid fa-list-check"></i>
-                            <span>Manage Requests</span>
-                        </a>
-                    </div>
+                    <button type="button" class="admin-search-btn" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
                 </div>
             </header>
-
-            <!-- PAGE CONTENT -->
             <main class="page-content">
 
-                <!-- SECTION HEADING -->
-                <div class="section-heading">
-                    <div>
-                        <h2>Admin Dashboard</h2>
+                <div class="admin-page-head">
+                    <div class="admin-page-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <div class="admin-page-text">
+                        <h1>Admin Dashboard</h1>
                         <p>Review requests and keep track of everything happening on Lumos.</p>
                     </div>
+
                 </div>
 
                 <!-- STAT CARDS -->
@@ -388,4 +383,5 @@
     </div>
 
 </body>
+
 </html>
