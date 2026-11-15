@@ -11,6 +11,8 @@ prisma/*.db-journal
 prisma/migrations/
 *.prisma.backup
 
+
+# IDE/Claude configs
 .agents/
 .claude/
 .cursor/
