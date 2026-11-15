@@ -1,8 +1,3 @@
-import pg from 'pg';
-import config from './env.js';
+import prisma from './prisma.js';
 
-const { Pool } = pg;
-
-const pool = new Pool(config.db);
-
-export default pool;
+export default prisma;
