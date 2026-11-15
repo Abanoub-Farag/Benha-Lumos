@@ -8,3 +8,7 @@ yarn-error.log*
 uploads/
 coverage/
 .DS_Store
+prisma/*.db
+prisma/*.db-journal
+prisma/migrations/
+*.prisma.backup
