@@ -253,17 +253,24 @@
 
                                 <button type="button" class="legend-item" data-status="Received">
                                     <span class="legend-dot received-dot"></span>
-                                    <span>Received</span>
+                                    <span>Approved</span>
                                     <strong id="legendReceived">0</strong>
                                     <small id="receivedPercentage">0%</small>
                                 </button>
 
-                                <button type="button" class="legend-item" data-status="Failed">
-                                    <span class="legend-dot failed-dot"></span>
-                                    <span>Failed</span>
-                                    <strong id="legendFailed">0</strong>
-                                    <small id="failedPercentage">0%</small>
-                                </button>
+                              <button type="button" class="legend-item" data-status="Collected">
+    <span class="legend-dot collected-dot"></span>
+    <span>Collected</span>
+    <strong id="legendCollected">0</strong>
+    <small id="collectedPercentage">0%</small>
+</button>
+
+<button type="button" class="legend-item" data-status="Rejected">
+    <span class="legend-dot rejected-dot"></span>
+    <span>Rejected</span>
+    <strong id="legendRejected">0</strong>
+    <small id="rejectedPercentage">0%</small>
+</button>
 
                             </div>
 
@@ -309,9 +316,10 @@
                                 </span>
 
                                 <div>
-                                    <span>In-Kind Donations</span>
-                                    <strong id="inkindCount">93</strong>
-                                </div>
+    <span>In-Kind Donations</span>
+    <strong id="inkindCount">0</strong>
+    <small id="inkindQuantity">0 items</small>
+</div>
                             </div>
 
                         </div>
@@ -368,11 +376,11 @@
                             <label class="filter-select">
                                 <select id="statusFilter" aria-label="Filter by status">
                                     <option value="all">All Statuses</option>
-                                    <option>Completed</option>
-                                    <option>Pending</option>
-                                    <option>Received</option>
-                                    <option>Failed</option>
-                                    <option>Approved</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="collected">Collected</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="rejected">Rejected</option>
                                 </select>
                             </label>
 
@@ -423,7 +431,8 @@
                                     </tr>
                                 </thead>
 
-                                <tbody id="donationsTableBody">
+                                <!-- <tbody id="donationsTableBody">
+
 
                                     <tr class="donation-row selected" data-id="DON-001" data-type="Money"
                                         data-donor=" Habiba Hany" data-email="Habiba@example.com"
@@ -592,8 +601,14 @@
 
                                     </tr>
 
+                                </tbody> -->
+                                <tbody id="donationsTableBody">
+                                    <tr>
+                                        <td colspan="9" style="text-align:center; padding:30px;">
+                                            Loading donations...
+                                        </td>
+                                    </tr>
                                 </tbody>
-
                             </table>
 
                             <!-- EMPTY STATE -->
@@ -668,6 +683,25 @@
                                 <div class="detail-item">
                                     <span>Date</span>
                                     <strong id="detailDate">Oct 10, 2026 · 10:24 AM</strong>
+                                </div>
+                                <div class="detail-item">
+                                    <span>Item Category</span>
+                                    <strong id="detailCategory">—</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Quantity</span>
+                                    <strong id="detailQuantity">—</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Pickup Address</span>
+                                    <strong id="detailAddress">—</strong>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span>Notes</span>
+                                    <strong id="detailNotes">—</strong>
                                 </div>
 
                             </div>
@@ -758,11 +792,11 @@
                                 <label for="newStatus">Update Status</label>
 
                                 <select id="newStatus">
-                                    <option>Pending</option>
-                                    <option>Received</option>
-                                    <option>Approved</option>
-                                    <option>Completed</option>
-                                    <option>Failed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="collected">Collected</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="rejected">Rejected</option>
                                 </select>
 
                                 <button type="button" class="save-status-btn" id="saveStatusBtn">
@@ -786,348 +820,1117 @@
     </div>
 
     <!-- JAVASCRIPT -->
-    <script>
-        const tableBody = document.getElementById('donationsTableBody');
-        const rows = () => Array.from(tableBody.querySelectorAll('.donation-row'));
-        const searchInput = document.getElementById('searchInput');
-        const statusFilter = document.getElementById('statusFilter');
-        const campaignFilter = document.getElementById('campaignFilter');
-        const tabs = Array.from(document.querySelectorAll('.donation-tab'));
+    
 
-        const detailFields = {
-            id: document.getElementById('detailId'),
-            type: document.getElementById('detailType'),
-            donor: document.getElementById('detailDonor'),
-            email: document.getElementById('detailEmail'),
-            campaign: document.getElementById('detailCampaign'),
-            amount: document.getElementById('detailAmount'),
-            payment: document.getElementById('detailPayment'),
-            date: document.getElementById('detailDate'),
-            status: document.getElementById('detailStatus')
+             <script>
+    const API_URL = 'http://localhost:5000/api/donations';
+
+    const tableBody = document.getElementById('donationsTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const campaignFilter = document.getElementById('campaignFilter');
+    const tabs = Array.from(document.querySelectorAll('.donation-tab'));
+
+    let donations = [];
+    let activeType = 'all';
+    let selectedId = null;
+
+    const detailFields = {
+        id: document.getElementById('detailId'),
+        type: document.getElementById('detailType'),
+        donor: document.getElementById('detailDonor'),
+        email: document.getElementById('detailEmail'),
+        campaign: document.getElementById('detailCampaign'),
+        amount: document.getElementById('detailAmount'),
+        payment: document.getElementById('detailPayment'),
+        date: document.getElementById('detailDate'),
+        status: document.getElementById('detailStatus'),
+        category: document.getElementById('detailCategory'),
+        quantity: document.getElementById('detailQuantity'),
+        address: document.getElementById('detailAddress'),
+        notes: document.getElementById('detailNotes')
+    };
+
+    // ==============================
+    // GENERAL FUNCTIONS
+    // ==============================
+
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[char]);
+    }
+
+    function money(value) {
+        return 'EGP ' + Number(value || 0).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatDate(value) {
+        if (!value) return '—';
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return '—';
+
+        return date.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
+    }
+
+    function formatTime(value) {
+        if (!value) return '—';
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return '—';
+
+        return date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function statusLabel(status) {
+        const labels = {
+            pending: 'Pending',
+            approved: 'Approved',
+            collected: 'Collected',
+            completed: 'Completed',
+            rejected: 'Rejected'
         };
 
-        let activeType = 'all';
-        let selectedId = 'DON-001';
+        return labels[status] || status;
+    }
 
-        // Format donation amounts
-        function money(value) {
-            return 'EGP ' + Number(value).toLocaleString('en-US');
+    function typeLabel(donation) {
+        if (donation.donationType === 'money') return 'Money';
+        if (donation.donationType === 'clothes') return 'Clothes';
+
+        return 'Items';
+    }
+
+    function isMoney(donation) {
+        return donation.donationType === 'money';
+    }
+
+    function isInKind(donation) {
+        return ['clothes', 'items'].includes(donation.donationType);
+    }
+
+    function displayId(id) {
+        return 'DON-' + String(id).padStart(3, '0');
+    }
+
+    function setBadge(element, status) {
+        element.textContent = statusLabel(status);
+
+        element.className =
+            'status-badge ' +
+            String(status).toLowerCase().replace(/[^a-z-]/g, '');
+    }
+
+    function getDonorName(donation) {
+        return donation.user?.name || 'Guest';
+    }
+
+    function getCampaignName(donation) {
+        return donation.campaign?.title || 'General Donation';
+    }
+
+    // ==============================
+    // CREATE TABLE ROW
+    // ==============================
+
+    function createDonationRow(donation) {
+        const id = displayId(donation.id);
+
+        const type = typeLabel(donation);
+        const donor = getDonorName(donation);
+        const campaign = getCampaignName(donation);
+
+        const date = formatDate(donation.createdAt);
+        const time = formatTime(donation.createdAt);
+
+        const amount = isMoney(donation)
+            ? money(donation.amount)
+            : `${donation.quantity ?? 0} ${Number(donation.quantity) === 1 ? 'item' : 'items'}`;
+
+        const typeClass = isMoney(donation)
+            ? 'money-pill'
+            : 'inkind-pill';
+
+        const typeIcon = isMoney(donation)
+            ? 'fa-sack-dollar'
+            : 'fa-gift';
+
+        const row = document.createElement('tr');
+
+        row.className = 'donation-row';
+        row.dataset.id = donation.id;
+
+        row.innerHTML = `
+            <td>
+                <input type="checkbox"
+                    class="row-check"
+                    aria-label="Select ${escapeHTML(id)}">
+            </td>
+
+            <td>${escapeHTML(id)}</td>
+
+            <td>
+                <span class="type-pill ${typeClass}">
+                    <i class="fa-solid ${typeIcon}"></i>
+                    ${escapeHTML(type)}
+                </span>
+            </td>
+
+            <td>${escapeHTML(donor)}</td>
+
+            <td>${escapeHTML(campaign)}</td>
+
+            <td class="${isMoney(donation) ? 'value-cell' : ''}">
+                ${escapeHTML(amount)}
+            </td>
+
+            <td>
+                ${escapeHTML(date)}
+                <br>
+                <small>${escapeHTML(time)}</small>
+            </td>
+
+            <td>
+                <span class="status-badge ${escapeHTML(donation.status)}">
+                    ${escapeHTML(statusLabel(donation.status))}
+                </span>
+            </td>
+
+            <td>
+                <button class="view-btn" type="button">
+                    View
+                </button>
+
+                <button class="row-menu" type="button"
+                    aria-label="More actions"
+                    title="More actions">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+            </td>
+        `;
+
+        return row;
+    }
+
+    function renderDonations() {
+        tableBody.innerHTML = '';
+
+        if (donations.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="9" style="text-align:center; padding:30px;">
+                        No donations available.
+                    </td>
+                </tr>
+            `;
+
+            return;
         }
 
-        // Update donation status badge
-        function setBadge(element, status) {
-            element.textContent = status;
-            element.className = 'status-badge ' + status.toLowerCase().replace(/[^a-z-]/g, '');
+        donations.forEach(donation => {
+            tableBody.appendChild(createDonationRow(donation));
+        });
+
+        if (
+            selectedId === null ||
+            !donations.some(item => item.id === selectedId)
+        ) {
+            selectedId = donations[0].id;
         }
+    }
 
-        // Display selected donation details
-        function showDetails(row) {
-            if (!row) return;
+    function rows() {
+        return Array.from(
+            tableBody.querySelectorAll('.donation-row')
+        );
+    }
 
-            selectedId = row.dataset.id;
+    // ==============================
+    // DONATION DETAILS
+    // ==============================
 
-            rows().forEach(item => item.classList.toggle('selected', item === row));
+    function showDetails(donation) {
+        if (!donation) return;
 
-            detailFields.id.textContent = row.dataset.id;
-            detailFields.type.textContent = row.dataset.type === 'Money' ? 'Money Donation' : 'In-Kind Donation';
-            detailFields.donor.textContent = row.dataset.donor;
-            detailFields.email.textContent = row.dataset.email;
-            detailFields.campaign.textContent = row.dataset.campaign;
+        selectedId = donation.id;
 
-            detailFields.amount.textContent = row.dataset.type === 'Money'
-                ? money(row.dataset.amount)
-                : row.dataset.items;
+        rows().forEach(row => {
+            row.classList.toggle(
+                'selected',
+                Number(row.dataset.id) === donation.id
+            );
+        });
 
-            document.getElementById('detailValueLabel').textContent =
-                row.dataset.type === 'Money' ? 'Amount' : 'Items';
+        const moneyDonation = isMoney(donation);
+        const type = typeLabel(donation);
 
-            detailFields.payment.textContent = row.dataset.payment;
-            detailFields.date.textContent = row.dataset.date + ' · ' + row.dataset.time;
+        detailFields.id.textContent = displayId(donation.id);
 
-            setBadge(detailFields.status, row.dataset.status);
+        detailFields.type.textContent =
+            moneyDonation ? 'Money Donation' : type + ' Donation';
 
-            document.getElementById('detailTypeIcon').innerHTML =
-                row.dataset.type === 'Money'
-                    ? '<i class="fa-solid fa-sack-dollar"></i>'
-                    : '<i class="fa-solid fa-gift"></i>';
+        detailFields.donor.textContent = getDonorName(donation);
 
-            document.getElementById('newStatus').value = row.dataset.status;
+        detailFields.email.textContent =
+            donation.user?.email || 'Not available';
 
-            document.getElementById('statusMessageText').innerHTML =
-                '<i class="fa-solid fa-circle-check"></i> ' + statusMessage(row.dataset.status);
+        detailFields.campaign.textContent = getCampaignName(donation);
 
-            document.getElementById('feedbackMessage').textContent = '';
+        detailFields.amount.textContent = moneyDonation
+            ? money(donation.amount)
+            : `${donation.quantity ?? 0} items`;
 
-            updateTimeline(row.dataset.status, row.dataset.type);
-        }
+        document.getElementById('detailValueLabel').textContent =
+            moneyDonation ? 'Amount' : 'Quantity';
 
-        // Return message according to donation status
-        function statusMessage(status) {
-            const messages = {
-                Completed: 'Donation completed successfully.',
-                Pending: 'This donation is waiting for confirmation.',
-                Received: 'In-kind donation has been received.',
-                Approved: 'Donation has been approved.',
-                Failed: 'This donation could not be processed successfully.'
-            };
+        detailFields.payment.textContent =
+            donation.paymentMethod || 'N/A';
 
-            return messages[status] || 'Donation status updated.';
-        }
+        detailFields.date.textContent =
+            formatDate(donation.createdAt) +
+            ' · ' +
+            formatTime(donation.createdAt);
 
-        // Update donation progress timeline
-        function updateTimeline(status, type) {
-            const steps = type === 'Money'
-                ? ['Donation Submitted', 'Payment Confirmed', 'Funds Processing', 'Campaign Funded', 'Completed']
-                : ['Donation Submitted', 'Donation Reviewed', 'Donation Received', 'Donation Approved', 'Completed'];
+        detailFields.category.textContent =
+            donation.itemCategory || '—';
 
-            const endIndex = status === 'Completed'
-                ? 4
-                : status === 'Approved' || status === 'Received'
-                    ? 2
-                    : status === 'Failed'
-                        ? 1
-                        : 0;
+        detailFields.quantity.textContent =
+            donation.quantity ?? '—';
 
-            document.getElementById('progressTrack').innerHTML = steps.map((step, index) => `
-                <div class="timeline-step ${index <= endIndex ? 'done' : ''} ${status === 'Failed' && index === 1 ? 'timeline-failed' : ''}">
+        detailFields.address.textContent =
+            donation.pickupAddress || '—';
+
+        detailFields.notes.textContent =
+            donation.notes || '—';
+
+        setBadge(detailFields.status, donation.status);
+
+        document.getElementById('detailTypeIcon').innerHTML =
+            moneyDonation
+                ? '<i class="fa-solid fa-sack-dollar"></i>'
+                : '<i class="fa-solid fa-gift"></i>';
+
+        document.getElementById('newStatus').value =
+            donation.status;
+
+        document.getElementById('statusMessageText').innerHTML =
+            '<i class="fa-solid fa-circle-info"></i> ' +
+            escapeHTML(statusMessage(donation.status));
+
+        document.getElementById('feedbackMessage').textContent = '';
+
+        updateTimeline(donation);
+    }
+
+    function statusMessage(status) {
+        const messages = {
+            pending: 'This donation is waiting for review.',
+            approved: 'This donation has been approved.',
+            collected: 'The in-kind donation has been collected.',
+            completed: 'Donation completed successfully.',
+            rejected: 'This donation has been rejected.'
+        };
+
+        return messages[status] || 'Donation status updated.';
+    }
+
+    // ==============================
+    // DONATION TIMELINE
+    // ==============================
+
+    function updateTimeline(donation) {
+        const steps = isMoney(donation)
+            ? [
+                'Donation Submitted',
+                'Payment Processing',
+                'Donation Approved',
+                'Completed'
+            ]
+            : [
+                'Donation Submitted',
+                'Donation Reviewed',
+                'Donation Collected',
+                'Completed'
+            ];
+
+        const progress = {
+            pending: 0,
+            approved: 1,
+            collected: 2,
+            completed: 3,
+            rejected: 0
+        };
+
+        const endIndex = progress[donation.status] ?? 0;
+
+        document.getElementById('progressTrack').innerHTML =
+            steps.map((step, index) => `
+                <div class="timeline-step
+                    ${index <= endIndex ? 'done' : ''}
+                    ${donation.status === 'rejected' && index === 1
+                        ? 'timeline-failed'
+                        : ''}">
+
                     <span class="timeline-marker">
-                        ${status === 'Failed' && index === 1
-                    ? '<i class="fa-solid fa-xmark"></i>'
-                    : index <= endIndex
-                        ? '<i class="fa-solid fa-check"></i>'
-                        : ''}
+                        ${donation.status === 'rejected' && index === 1
+                            ? '<i class="fa-solid fa-xmark"></i>'
+                            : index <= endIndex
+                                ? '<i class="fa-solid fa-check"></i>'
+                                : ''
+                        }
                     </span>
+
                     <div>
-                        <strong>${step}</strong>
+                        <strong>${escapeHTML(step)}</strong>
                         <small>
                             ${index === 0
-                    ? 'Donation date: ' + (rows().find(row => row.dataset.id === selectedId)?.dataset.date || '—')
-                    : index <= endIndex
-                        ? 'Status confirmed'
-                        : 'Awaiting update'}
+                                ? formatDate(donation.createdAt) +
+                                    ' · ' + formatTime(donation.createdAt)
+                                : index <= endIndex
+                                    ? 'Status confirmed'
+                                    : 'Awaiting update'
+                            }
                         </small>
                     </div>
                 </div>
             `).join('');
+    }
+
+    // ==============================
+    // CAMPAIGN FILTER
+    // ==============================
+
+    function updateCampaignFilter() {
+        const selectedCampaign = campaignFilter.value;
+
+        const campaigns = [
+            ...new Set(
+                donations
+                    .map(item => item.campaign?.title)
+                    .filter(Boolean)
+            )
+        ];
+
+        campaignFilter.innerHTML =
+            '<option value="all">All Campaigns</option>';
+
+        campaigns.forEach(campaign => {
+            const option = document.createElement('option');
+
+            option.value = campaign;
+            option.textContent = campaign;
+
+            campaignFilter.appendChild(option);
+        });
+
+        if (campaigns.includes(selectedCampaign)) {
+            campaignFilter.value = selectedCampaign;
         }
+    }
 
-        // Filter donations by search, type, status, campaign, and date
-        function filterDonations() {
-            const query = searchInput.value.trim().toLowerCase();
-            const dateQuery = document.getElementById('dateFilter').value.trim().toLowerCase();
-            let visible = 0;
+    // ==============================
+    // FILTER DONATIONS
+    // ==============================
 
-            rows().forEach(row => {
-                const searchable = [
-                    row.dataset.id,
-                    row.dataset.donor,
-                    row.dataset.email,
-                    row.dataset.campaign,
-                    row.dataset.type
-                ].join(' ').toLowerCase();
+    function filterDonations() {
+        const query = searchInput.value.trim().toLowerCase();
 
-                const show =
-                    searchable.includes(query) &&
-                    (!dateQuery || row.dataset.date.toLowerCase().includes(dateQuery)) &&
-                    (activeType === 'all' || row.dataset.type === activeType) &&
-                    (statusFilter.value === 'all' || row.dataset.status === statusFilter.value) &&
-                    (campaignFilter.value === 'all' || row.dataset.campaign === campaignFilter.value);
+        const dateQuery =
+            document.getElementById('dateFilter')
+                .value.trim().toLowerCase();
 
-                row.hidden = !show;
+        let visible = 0;
 
-                if (show) visible++;
-            });
+        rows().forEach(row => {
+            const donation = donations.find(
+                item => item.id === Number(row.dataset.id)
+            );
 
-            document.getElementById('emptyState').hidden = visible !== 0;
-            document.getElementById('tableSummary').textContent =
-                `Showing ${visible} of ${rows().length} demo donations`;
+            if (!donation) return;
 
-            const selected = rows().find(row => row.dataset.id === selectedId && !row.hidden);
+            const searchable = [
+                displayId(donation.id),
+                getDonorName(donation),
+                donation.user?.email || '',
+                getCampaignName(donation),
+                donation.donationType,
+                donation.itemCategory || '',
+                donation.pickupAddress || '',
+                donation.notes || ''
+            ].join(' ').toLowerCase();
 
-            if (selected) {
-                showDetails(selected);
-            } else if (rows().some(row => !row.hidden)) {
-                showDetails(rows().find(row => !row.hidden));
+            const date = formatDate(donation.createdAt).toLowerCase();
+
+            const typeMatches =
+                activeType === 'all' ||
+                (activeType === 'Money' && isMoney(donation)) ||
+                (activeType === 'In-Kind' && isInKind(donation));
+
+            const show =
+                searchable.includes(query) &&
+                (!dateQuery || date.includes(dateQuery)) &&
+                typeMatches &&
+                (
+                    statusFilter.value === 'all' ||
+                    donation.status === statusFilter.value
+                ) &&
+                (
+                    campaignFilter.value === 'all' ||
+                    getCampaignName(donation) === campaignFilter.value
+                );
+
+            row.hidden = !show;
+
+            if (show) visible++;
+        });
+
+        document.getElementById('emptyState').hidden = visible !== 0;
+
+        const selected = donations.find(
+            item => item.id === selectedId
+        );
+
+        const selectedRow = rows().find(
+            row =>
+                Number(row.dataset.id) === selectedId &&
+                !row.hidden
+        );
+
+        if (selectedRow && selected) {
+            showDetails(selected);
+        } else {
+            const firstVisibleRow = rows().find(row => !row.hidden);
+
+            if (firstVisibleRow) {
+                const donation = donations.find(
+                    item => item.id === Number(firstVisibleRow.dataset.id)
+                );
+
+                showDetails(donation);
             } else {
-                Object.values(detailFields).forEach(field => field.textContent = '—');
+                selectedId = null;
+
+                Object.values(detailFields).forEach(field => {
+                    if (field) field.textContent = '—';
+                });
+
                 document.getElementById('progressTrack').innerHTML = '';
             }
         }
+    }
 
-        // Update dashboard statistics
-        // Update dashboard statistics
-        function updateStats() {
-            const all = rows();
-            const moneyRows = all.filter(row => row.dataset.type === 'Money');
-            const inKindRows = all.filter(row => row.dataset.type === 'In-Kind');
+    // ==============================
+    // STATISTICS AND CHARTS
+    // ==============================
 
-            const statuses = ['Completed', 'Pending', 'Received', 'Failed'];
+    function updateStats() {
+        const total = donations.length;
 
-            const counts = Object.fromEntries(
-                statuses.map(status => [
-                    status,
-                    all.filter(row => row.dataset.status === status).length
-                ])
-            );
+        const moneyDonations = donations.filter(isMoney);
+        const inKindDonations = donations.filter(isInKind);
 
-            const completed = counts.Completed;
-            const pending = counts.Pending;
-            const amount = moneyRows.reduce(
-                (sum, row) => sum + Number(row.dataset.amount),
-                0
-            );
+        const countStatus = status =>
+            donations.filter(item => item.status === status).length;
 
-            document.getElementById('totalDonations').textContent = all.length;
-            document.getElementById('totalAmount').textContent = money(amount);
-            document.getElementById('completedDonations').textContent = completed;
-            document.getElementById('pendingDonations').textContent = pending;
+        const completed = countStatus('completed');
+        const pending = countStatus('pending');
+        const approved = countStatus('approved');
+        const collected = countStatus('collected');
+        const rejected = countStatus('rejected');
 
-            document.getElementById('allCount').textContent = all.length;
-            document.getElementById('moneyTabCount').textContent = moneyRows.length;
-            document.getElementById('inkindTabCount').textContent = inKindRows.length;
+        // Total money amount
+        const totalAmount = moneyDonations.reduce(
+            (sum, item) => sum + Number(item.amount || 0),
+            0
+        );
 
-            document.getElementById('moneyCount').textContent = moneyRows.length;
-            document.getElementById('inkindCount').textContent = inKindRows.length;
+        // Total donated items
+        const totalItems = inKindDonations.reduce(
+            (sum, item) => sum + Number(item.quantity || 0),
+            0
+        );
 
-            document.getElementById('chartTotal').textContent = all.length;
+        // Summary cards
+        document.getElementById('totalDonations').textContent = total;
 
-            statuses.forEach(status => {
-                const key = status.charAt(0).toLowerCase() + status.slice(1);
-                const count = counts[status];
-                const percentage = all.length
-                    ? Math.round(count / all.length * 100)
-                    : 0;
+        document.getElementById('totalAmount').textContent =
+            money(totalAmount);
 
-                const countElement = document.getElementById(
-                    'legend' + status
-                );
+        document.getElementById('pendingDonations').textContent = pending;
 
-                const percentageElement = document.getElementById(
-                    key + 'Percentage'
-                );
+        document.getElementById('completedDonations').textContent =
+            completed;
 
-                if (countElement) {
-                    countElement.textContent = count;
-                }
+        // Tabs
+        document.getElementById('allCount').textContent = total;
 
-                if (percentageElement) {
-                    percentageElement.textContent = percentage + '%';
-                }
-            });
+        document.getElementById('moneyTabCount').textContent =
+            moneyDonations.length;
 
-            const total = all.length || 1;
-            const completedShare = counts.Completed / total * 100;
-            const pendingShare = counts.Pending / total * 100;
-            const receivedShare = counts.Received / total * 100;
-            const failedShare = counts.Failed / total * 100;
+        document.getElementById('inkindTabCount').textContent =
+            inKindDonations.length;
 
-            document.getElementById('donutChart').style.setProperty(
-                '--completed-share',
-                completedShare + '%'
-            );
+        // Chart values
+        document.getElementById('chartTotal').textContent = total;
 
-            document.getElementById('donutChart').style.setProperty(
-                '--pending-share',
-                pendingShare + '%'
-            );
+        // Money and in-kind donation counts
+        document.getElementById('moneyCount').textContent =
+            moneyDonations.length;
 
-            document.getElementById('donutChart').style.setProperty(
-                '--received-share',
-                receivedShare + '%'
-            );
+        document.getElementById('inkindCount').textContent =
+            inKindDonations.length;
 
-            document.getElementById('donutChart').style.setProperty(
-                '--failed-share',
-                failedShare + '%'
-            );
+        // Display actual totals in the chart labels
+        document.querySelector('.money-bar')
+            .previousElementSibling.textContent =
+            money(totalAmount);
+
+        document.querySelector('.inkind-bar')
+            .previousElementSibling.textContent =
+            totalItems + ' items';
+
+        // Status chart
+       const chartGroups = [
+    {
+        count: completed,
+        countId: 'legendCompleted',
+        percentageId: 'completedPercentage'
+    },
+    {
+        count: pending,
+        countId: 'legendPending',
+        percentageId: 'pendingPercentage'
+    },
+    {
+        count: approved,
+        countId: 'legendReceived',
+        percentageId: 'receivedPercentage'
+    },
+    {
+        count: collected,
+        countId: 'legendCollected',
+        percentageId: 'collectedPercentage'
+    },
+    {
+        count: rejected,
+        countId: 'legendRejected',
+        percentageId: 'rejectedPercentage'
+    }
+];
+        chartGroups.forEach(group => {
+            const percentage = total
+                ? Math.round(group.count / total * 100)
+                : 0;
+
+            document.getElementById(group.countId).textContent =
+                group.count;
+
+            document.getElementById(group.percentageId).textContent =
+                percentage + '%';
+        });
+const divisor = total || 1;
+
+const donut = document.getElementById('donutChart');
+
+donut.style.setProperty(
+    '--completed-share',
+    completed / divisor * 100 + '%'
+);
+
+donut.style.setProperty(
+    '--pending-share',
+    pending / divisor * 100 + '%'
+);
+
+donut.style.setProperty(
+    '--received-share',
+    approved / divisor * 100 + '%'
+);
+
+donut.style.setProperty(
+    '--collected-share',
+    collected / divisor * 100 + '%'
+);
+
+donut.style.setProperty(
+    '--rejected-share',
+    rejected / divisor * 100 + '%'
+);
+
+        // Donation type chart:
+        // Bar height represents number of donations of each type.
+        const moneyPercentage = total
+            ? moneyDonations.length / total * 100
+            : 0;
+
+        const inkindPercentage = total
+            ? inKindDonations.length / total * 100
+            : 0;
+
+        document.querySelector('.money-bar').style.height =
+            moneyPercentage + '%';
+
+        document.querySelector('.inkind-bar').style.height =
+            inkindPercentage + '%';
+    }
+
+    // ==============================
+    // THREE DOTS ACTION MENU
+    // ==============================
+
+    // Create menu styling
+    const menuStyle = document.createElement('style');
+
+    menuStyle.textContent = `
+        .donation-actions-menu {
+            position: fixed;
+            z-index: 99999;
+            min-width: 175px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            box-shadow: 0 5px 22px rgba(0,0,0,.15);
+            padding: 6px;
         }
 
-        // Select donation from table
-        tableBody.addEventListener('click', event => {
-            const row = event.target.closest('.donation-row');
+        .donation-actions-menu button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: #444;
+        }
 
-            if (row) {
-                showDetails(row);
+        .donation-actions-menu button:hover {
+            background: #f5efe6;
+        }
+
+        .donation-actions-menu .reject-action {
+            color: #c0392b;
+        }
+
+        .donation-actions-menu button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+    `;
+
+    document.head.appendChild(menuStyle);
+
+    let activeMenu = null;
+
+    function closeActionMenu() {
+        if (activeMenu) {
+            activeMenu.remove();
+            activeMenu = null;
+        }
+    }
+
+    function openActionMenu(button, donation) {
+        closeActionMenu();
+
+        const menu = document.createElement('div');
+
+        menu.className = 'donation-actions-menu';
+
+        menu.innerHTML = `
+            <button type="button" data-action="view">
+                <i class="fa-regular fa-eye"></i>
+                View Details
+            </button>
+
+            <button type="button" data-action="approved">
+                <i class="fa-solid fa-check"></i>
+                Approve
+            </button>
+
+            <button type="button" data-action="collected">
+                <i class="fa-solid fa-box"></i>
+                Mark Collected
+            </button>
+
+            <button type="button" data-action="completed">
+                <i class="fa-solid fa-circle-check"></i>
+                Complete
+            </button>
+
+            <button type="button" data-action="rejected"
+                class="reject-action">
+                <i class="fa-solid fa-xmark"></i>
+                Reject
+            </button>
+        `;
+
+        document.body.appendChild(menu);
+
+        const rect = button.getBoundingClientRect();
+
+        const menuHeight = menu.offsetHeight;
+        const menuWidth = menu.offsetWidth;
+
+        let top = rect.bottom + 5;
+        let left = rect.right - menuWidth;
+
+        if (top + menuHeight > window.innerHeight) {
+            top = rect.top - menuHeight - 5;
+        }
+
+        if (left < 5) left = 5;
+
+        menu.style.top = top + 'px';
+        menu.style.left = left + 'px';
+
+        activeMenu = menu;
+
+        menu.addEventListener('click', async event => {
+            const actionButton = event.target.closest('button');
+
+            if (!actionButton) return;
+
+            const action = actionButton.dataset.action;
+
+            closeActionMenu();
+
+            if (action === 'view') {
+                showDetails(donation);
+
+                document.querySelector('.details-section')
+                    .classList.remove('details-collapsed');
+
+                return;
             }
+
+            await updateDonationStatus(donation, action);
+        });
+    }
+
+    // ==============================
+    // UPDATE DONATION STATUS
+    // ==============================
+
+    async function updateDonationStatus(donation, newStatus) {
+        const feedback = document.getElementById('feedbackMessage');
+        const saveButton = document.getElementById('saveStatusBtn');
+
+        if (!donation) return;
+
+        if (donation.status === newStatus) {
+            if (feedback) {
+                feedback.textContent = 'Status is unchanged.';
+            }
+
+            return;
+        }
+
+        if (feedback) {
+            feedback.textContent = 'Saving changes...';
+        }
+
+        if (saveButton) {
+            saveButton.disabled = true;
+        }
+
+        try {
+            const response = await fetch(
+                `${API_URL}/${donation.id}/status`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        status: newStatus
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || 'Could not update donation status.'
+                );
+            }
+
+            donation.status = newStatus;
+
+            renderDonations();
+            updateStats();
+            filterDonations();
+
+            showDetails(donation);
+
+            if (feedback) {
+                feedback.textContent =
+                    'Donation status updated successfully!';
+            }
+
+        } catch (error) {
+            console.error('Status update error:', error);
+
+            if (feedback) {
+                feedback.textContent = error.message;
+            }
+        } finally {
+            if (saveButton) {
+                saveButton.disabled = false;
+            }
+        }
+    }
+
+    // ==============================
+    // LOAD DONATIONS
+    // ==============================
+
+    async function loadDonations() {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="9" style="text-align:center; padding:30px;">
+                    Loading donations...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error('Failed to retrieve donations.');
+            }
+
+            const result = await response.json();
+
+            if (!result.success || !Array.isArray(result.data)) {
+                throw new Error('Invalid donations response.');
+            }
+
+            donations = result.data;
+
+            renderDonations();
+            updateCampaignFilter();
+            updateStats();
+            filterDonations();
+
+            if (donations.length > 0) {
+                const selectedDonation = donations.find(
+                    item => item.id === selectedId
+                ) || donations[0];
+
+                showDetails(selectedDonation);
+            }
+
+        } catch (error) {
+            console.error('Error loading donations:', error);
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="9" style="text-align:center; padding:30px;">
+                        Unable to load donations.
+                        Please check that the backend is running.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // ==============================
+    // TABLE CLICK EVENTS
+    // ==============================
+
+    tableBody.addEventListener('click', event => {
+        const row = event.target.closest('.donation-row');
+
+        if (!row) return;
+
+        const donation = donations.find(
+            item => item.id === Number(row.dataset.id)
+        );
+
+        if (!donation) return;
+
+        // Three dots
+        if (event.target.closest('.row-menu')) {
+            event.stopPropagation();
+
+            openActionMenu(
+                event.target.closest('.row-menu'),
+                donation
+            );
+
+            return;
+        }
+
+        // View button
+        if (event.target.closest('.view-btn')) {
+            showDetails(donation);
+
+            document.querySelector('.details-section')
+                .classList.remove('details-collapsed');
+
+            return;
+        }
+
+        // Checkbox
+        if (event.target.closest('.row-check')) {
+            return;
+        }
+
+        // Click on row
+        showDetails(donation);
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', event => {
+        if (
+            activeMenu &&
+            !event.target.closest('.donation-actions-menu') &&
+            !event.target.closest('.row-menu')
+        ) {
+            closeActionMenu();
+        }
+    });
+
+    // Close menu on scroll
+    window.addEventListener('scroll', closeActionMenu, true);
+
+    // ==============================
+    // SEARCH AND FILTERS
+    // ==============================
+
+    searchInput.addEventListener('input', filterDonations);
+
+    statusFilter.addEventListener('change', filterDonations);
+
+    campaignFilter.addEventListener('change', filterDonations);
+
+    document.getElementById('dateFilter')
+        .addEventListener('input', filterDonations);
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(item => item.classList.remove('active'));
+
+            tab.classList.add('active');
+
+            activeType = tab.dataset.type;
+
+            filterDonations();
+        });
+    });
+
+    // ==============================
+    // SAVE STATUS BUTTON
+    // ==============================
+
+    document.getElementById('saveStatusBtn')
+        .addEventListener('click', async () => {
+
+            const donation = donations.find(
+                item => item.id === selectedId
+            );
+
+            if (!donation) return;
+
+            const newStatus =
+                document.getElementById('newStatus').value;
+
+            await updateDonationStatus(donation, newStatus);
         });
 
-        // Search and filters
-        searchInput.addEventListener('input', filterDonations);
-        statusFilter.addEventListener('change', filterDonations);
-        campaignFilter.addEventListener('change', filterDonations);
-        document.getElementById('dateFilter').addEventListener('input', filterDonations);
+    // ==============================
+    // FOCUS SEARCH
+    // ==============================
 
-        // Switch donation type tabs
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(item => item.classList.remove('active'));
-                tab.classList.add('active');
+    document.getElementById('focusSearchBtn')
+        .addEventListener('click', () => {
 
-                activeType = tab.dataset.type;
-                filterDonations();
+            searchInput.focus();
+
+            searchInput.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
             });
         });
 
-        // Save donation status
-        document.getElementById('saveStatusBtn').addEventListener('click', () => {
-            const row = rows().find(item => item.dataset.id === selectedId);
+    // ==============================
+    // CLEAR FILTERS
+    // ==============================
 
-            if (!row) return;
+    document.getElementById('clearFiltersBtn')
+        .addEventListener('click', () => {
 
-            const previous = row.dataset.status;
-            row.dataset.status = document.getElementById('newStatus').value;
-
-            setBadge(row.querySelector('.status-badge'), row.dataset.status);
-
-            document.getElementById('feedbackMessage').textContent =
-                previous === row.dataset.status
-                    ? 'Status is unchanged.'
-                    : 'Status updated successfully in this demo.';
-
-            updateStats();
-            filterDonations();
-            showDetails(row);
-        });
-
-        // Focus search input
-        document.getElementById('focusSearchBtn').addEventListener('click', () => {
-            searchInput.focus();
-            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-
-        // Clear all filters
-        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
             searchInput.value = '';
             statusFilter.value = 'all';
             campaignFilter.value = 'all';
+
             document.getElementById('dateFilter').value = '';
 
             activeType = 'all';
 
             tabs.forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.type === 'all');
+                tab.classList.toggle(
+                    'active',
+                    tab.dataset.type === 'all'
+                );
             });
 
             filterDonations();
         });
 
-        // Clear date filter
-        document.getElementById('clearDateBtn').addEventListener('click', () => {
+    document.getElementById('clearDateBtn')
+        .addEventListener('click', () => {
+
             document.getElementById('dateFilter').value = '';
+
             filterDonations();
         });
 
-        // Select all visible donations
-        document.getElementById('selectAll').addEventListener('change', event => {
+    // ==============================
+    // SELECT ALL
+    // ==============================
+
+    document.getElementById('selectAll')
+        .addEventListener('change', event => {
+
             rows()
                 .filter(row => !row.hidden)
                 .forEach(row => {
-                    row.querySelector('.row-check').checked = event.target.checked;
+                    row.querySelector('.row-check').checked =
+                        event.target.checked;
                 });
         });
 
-        // Export donations to CSV
-        document.getElementById('exportBtn').addEventListener('click', () => {
+    // ==============================
+    // EXPORT CSV
+    // ==============================
+
+    document.getElementById('exportBtn')
+        .addEventListener('click', () => {
+
             const data = [[
                 'Donation ID',
                 'Type',
@@ -1135,56 +1938,85 @@
                 'Email',
                 'Campaign',
                 'Amount',
-                'Items',
+                'Item Category',
+                'Quantity',
+                'Pickup Address',
+                'Notes',
                 'Date',
-                'Time',
                 'Payment Method',
+                'Payment Status',
                 'Status'
             ]];
 
-            rows().forEach(row => {
-                data.push([
-                    row.dataset.id,
-                    row.dataset.type,
-                    row.dataset.donor,
-                    row.dataset.email,
-                    row.dataset.campaign,
-                    row.dataset.amount,
-                    row.dataset.items,
-                    row.dataset.date,
-                    row.dataset.time,
-                    row.dataset.payment,
-                    row.dataset.status
-                ]);
-            });
+            rows()
+                .filter(row => !row.hidden)
+                .forEach(row => {
 
-            const csv = data
-                .map(line => line.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(','))
-                .join('\n');
+                    const donation = donations.find(
+                        item => item.id === Number(row.dataset.id)
+                    );
+
+                    if (!donation) return;
+
+                    data.push([
+                        displayId(donation.id),
+                        typeLabel(donation),
+                        getDonorName(donation),
+                        donation.user?.email || 'Not available',
+                        getCampaignName(donation),
+                        donation.amount || '',
+                        donation.itemCategory || '',
+                        donation.quantity ?? '',
+                        donation.pickupAddress || '',
+                        donation.notes || '',
+                        formatDate(donation.createdAt),
+                        donation.paymentMethod || '',
+                        donation.paymentStatus || '',
+                        donation.status
+                    ]);
+                });
+
+            const csv = data.map(line =>
+                line.map(value =>
+                    '"' + String(value).replace(/"/g, '""') + '"'
+                ).join(',')
+            ).join('\n');
 
             const url = URL.createObjectURL(
-                new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' })
+                new Blob(['\uFEFF' + csv], {
+                    type: 'text/csv;charset=utf-8;'
+                })
             );
 
             const link = document.createElement('a');
+
             link.href = url;
             link.download = 'lumos-donations-report.csv';
+
             link.click();
 
             URL.revokeObjectURL(url);
         });
 
-        // Close donation details panel
-        document.querySelector('.close-details').addEventListener('click', () => {
-            document.querySelector('.details-section').classList.toggle('details-collapsed');
+    // ==============================
+    // CLOSE DETAILS PANEL
+    // ==============================
+
+    document.querySelector('.close-details')
+        .addEventListener('click', () => {
+            document.querySelector('.details-section')
+                .classList.toggle('details-collapsed');
         });
 
-        // Initialize dashboard
-        updateStats();
-        showDetails(rows()[0]);
-        filterDonations();
-    </script>
+    // ==============================
+    // START DASHBOARD
+    // ==============================
 
+    loadDonations();
+
+</script>
+
+       
 </body>
 
 </html>

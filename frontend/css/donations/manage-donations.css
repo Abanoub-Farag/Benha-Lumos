@@ -223,8 +223,12 @@
 }
 
 .donut-chart {
-    --completed-share: 80%;
-    --pending-share: 20%;
+    --completed-share: 0%;
+    --pending-share: 0%;
+    --received-share: 0%;
+    --collected-share: 0%;
+    --rejected-share: 0%;
+
     position: relative;
     display: grid;
     place-items: center;
@@ -232,7 +236,26 @@
     width: 142px;
     height: 142px;
     border-radius: 50%;
-    background: conic-gradient(#0b9f85 0 var(--completed-share), #ffbd43 var(--completed-share) 95%, #ff6969 95% 100%);
+
+    background: conic-gradient(
+        #0b9f85 0% var(--completed-share),
+
+        #ffbd43 var(--completed-share)
+        calc(var(--completed-share) + var(--pending-share)),
+
+        #3988f5
+        calc(var(--completed-share) + var(--pending-share))
+        calc(var(--completed-share) + var(--pending-share) + var(--received-share)),
+
+        #E5A000
+        calc(var(--completed-share) + var(--pending-share) + var(--received-share))
+        calc(var(--completed-share) + var(--pending-share) + var(--received-share) + var(--collected-share)),
+
+        #E74C3C
+        calc(var(--completed-share) + var(--pending-share) + var(--received-share) + var(--collected-share))
+        100%
+    );
+
     transform: rotate(-8deg);
 }
 
@@ -1419,4 +1442,11 @@
     .chart-legend .legend-item {
         transition: none;
     }
+}
+.collected-dot {
+    background-color: #E5A000;
+}
+
+.rejected-dot {
+    background-color: #E74C3C;
 }

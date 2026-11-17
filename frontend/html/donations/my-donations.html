@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-   <link rel="stylesheet" href="../../css/donations/global.css">
+    <link rel="stylesheet" href="../../css/donations/global.css">
     <link rel="stylesheet" href="../../css/donations/my-donations.css">
 </head>
 
@@ -120,6 +120,7 @@
                     </a>
                 </section>
 
+                <!-- Donation Statistics -->
                 <section class="donation-stats">
 
                     <article class="donation-stat-card">
@@ -129,7 +130,7 @@
 
                         <div>
                             <h3>Total Donations</h3>
-                            <p class="stat-value">3</p>
+                            <p class="stat-value" id="totalDonations">0</p>
                         </div>
                     </article>
 
@@ -140,7 +141,7 @@
 
                         <div>
                             <h3>Total Contributed</h3>
-                            <p class="stat-value">EGP 1,350</p>
+                            <p class="stat-value" id="totalContributed">EGP 0</p>
                         </div>
                     </article>
 
@@ -151,12 +152,13 @@
 
                         <div>
                             <h3>Pending Items</h3>
-                            <p class="stat-value">1</p>
+                            <p class="stat-value" id="pendingItems">0</p>
                         </div>
                     </article>
 
                 </section>
 
+                <!-- Donations Content -->
                 <section class="donations-content">
 
                     <div class="donations-content-header">
@@ -176,6 +178,7 @@
                         </a>
                     </div>
 
+                    <!-- Donation History -->
                     <section id="donation-history">
 
                         <div class="donations-toolbar">
@@ -186,102 +189,107 @@
 
                             <label class="donations-search">
                                 <i class="fa-solid fa-magnifying-glass"></i>
-                                <input type="search" placeholder="Search donations..." aria-label="Search donations">
+
+                                <input type="search" id="donationSearch" placeholder="Search donations..."
+                                    aria-label="Search donations">
                             </label>
                         </div>
 
-                        <div class="donation-list">
-
-                            <article class="donation-item">
-
-                                <div class="donation-item-image">
-                                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
-                                        alt="Winter clothes campaign">
-                                </div>
-
-                                <div class="donation-item-info">
-                                    <h3>Winter Clothes for Families</h3>
-                                    <p>Donation ID: DON-2026-001</p>
-                                    <p><i class="fa-regular fa-calendar"></i> October 10, 2026</p>
-                                    <p>Payment method: Credit Card</p>
-                                    <div class="donation-item-amount">EGP 500</div>
-                                </div>
-
-                                <div class="donation-item-status">
-                                    <span class="donation-status completed">Completed</span>
-                                </div>
-
-                                <div class="donation-actions">
-                                    <a href="campaign-details.html#campaign-1" class="donation-btn">
-                                        <i class="fa-regular fa-eye"></i>
-                                        View Details
-                                    </a>
-
-
-                                </div>
-
-                            </article>
-
-                            <article class="donation-item">
-
-                                <div class="donation-item-image">
-                                    <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
-                                        alt="School supplies campaign">
-                                </div>
-
-                                <div class="donation-item-info">
-                                    <h3>School Supplies for Children</h3>
-                                    <p>Donation ID: DON-2026-002</p>
-                                    <p><i class="fa-regular fa-calendar"></i> October 14, 2026</p>
-                                    <p>Payment method: Online Payment</p>
-                                    <div class="donation-item-amount">EGP 350</div>
-                                </div>
-
-                                <div class="donation-item-status">
-                                    <span class="donation-status pending">Pending</span>
-                                </div>
-
-                                <div class="donation-actions">
-                                    <a href="campaign-details.html#campaign-3" class="donation-btn">
-                                        <i class="fa-regular fa-eye"></i>
-                                        View Details
-                                    </a>
-                                </div>
-
-                            </article>
-
-                            <article class="donation-item">
-
-                                <div class="donation-item-image">
-                                    <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
-                                        alt="Medical supplies campaign">
-                                </div>
-
-                                <div class="donation-item-info">
-                                    <h3>Medical Supplies for Clinics</h3>
-                                    <p>Donation ID: DON-2026-003</p>
-                                    <p><i class="fa-regular fa-calendar"></i> October 15, 2026</p>
-                                    <p>Payment method: Credit Card</p>
-                                    <div class="donation-item-amount">EGP 500</div>
-                                </div>
-
-                                <div class="donation-item-status">
-                                    <span class="donation-status completed">Completed</span>
-                                </div>
-
-                                <div class="donation-actions">
-                                    <a href="campaign-details.html#campaign-2" class="donation-btn">
-                                        <i class="fa-regular fa-eye"></i>
-                                        View Details
-                                    </a>
-                                </div>
-
-                            </article>
-
+                        <div class="donation-list" id="donationHistoryList">
+                            <p>Loading donations...</p>
                         </div>
+
+                        <!-- Old static donation cards preserved -->
+
+                        <!--
+                        <article class="donation-item">
+
+                            <div class="donation-item-image">
+                                <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                    alt="Winter clothes campaign">
+                            </div>
+
+                            <div class="donation-item-info">
+                                <h3>Winter Clothes for Families</h3>
+                                <p>Donation ID: DON-2026-001</p>
+                                <p><i class="fa-regular fa-calendar"></i> October 10, 2026</p>
+                                <p>Payment method: Credit Card</p>
+                                <div class="donation-item-amount">EGP 500</div>
+                            </div>
+
+                            <div class="donation-item-status">
+                                <span class="donation-status completed">Completed</span>
+                            </div>
+
+                            <div class="donation-actions">
+                                <a href="campaign-details.html#campaign-1" class="donation-btn">
+                                    <i class="fa-regular fa-eye"></i>
+                                    View Details
+                                </a>
+                            </div>
+
+                        </article>
+
+                        <article class="donation-item">
+
+                            <div class="donation-item-image">
+                                <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+                                    alt="School supplies campaign">
+                            </div>
+
+                            <div class="donation-item-info">
+                                <h3>School Supplies for Children</h3>
+                                <p>Donation ID: DON-2026-002</p>
+                                <p><i class="fa-regular fa-calendar"></i> October 14, 2026</p>
+                                <p>Payment method: Online Payment</p>
+                                <div class="donation-item-amount">EGP 350</div>
+                            </div>
+
+                            <div class="donation-item-status">
+                                <span class="donation-status pending">Pending</span>
+                            </div>
+
+                            <div class="donation-actions">
+                                <a href="campaign-details.html#campaign-3" class="donation-btn">
+                                    <i class="fa-regular fa-eye"></i>
+                                    View Details
+                                </a>
+                            </div>
+
+                        </article>
+
+                        <article class="donation-item">
+
+                            <div class="donation-item-image">
+                                <img src="../../images/63935c71333bf49b433a442364d2a635.jpg"
+                                    alt="Medical supplies campaign">
+                            </div>
+
+                            <div class="donation-item-info">
+                                <h3>Medical Supplies for Clinics</h3>
+                                <p>Donation ID: DON-2026-003</p>
+                                <p><i class="fa-regular fa-calendar"></i> October 15, 2026</p>
+                                <p>Payment method: Credit Card</p>
+                                <div class="donation-item-amount">EGP 500</div>
+                            </div>
+
+                            <div class="donation-item-status">
+                                <span class="donation-status completed">Completed</span>
+                            </div>
+
+                            <div class="donation-actions">
+                                <a href="campaign-details.html#campaign-2" class="donation-btn">
+                                    <i class="fa-regular fa-eye"></i>
+                                    View Details
+                                </a>
+                            </div>
+
+                        </article>
+                        -->
 
                     </section>
 
+                    <!-- Donation Requests -->
                     <section id="donation-requests">
 
                         <div class="donations-toolbar">
@@ -291,38 +299,40 @@
                             </div>
                         </div>
 
-                        <div class="donation-list">
-
-                            <article class="donation-request-item">
-
-                                <div class="donation-item-image">
-                                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
-                                        alt="Clothes donation request">
-                                </div>
-
-                                <div class="donation-request-info">
-                                    <h3>Clothes Pickup Request</h3>
-                                    <p>Request ID: REQ-2026-001</p>
-                                    <p><i class="fa-regular fa-calendar"></i> Submitted October 12, 2026</p>
-                                    <p>Pickup type: Clothes donation</p>
-                                </div>
-
-                                <div class="donation-item-status">
-                                    <span class="donation-status in-progress">In Progress</span>
-                                </div>
-
-                                <div class="donation-actions">
-                                    <a href="campaign-details.html#campaign-1" class="donation-btn">
-                                        <i class="fa-regular fa-eye"></i>
-                                        View Details
-                                    </a>
-
-
-                                </div>
-
-                            </article>
-
+                        <div class="donation-list" id="donationRequestsList">
+                            <p>Loading requests...</p>
                         </div>
+
+                        <!-- Old static request preserved -->
+
+                        <!--
+                        <article class="donation-request-item">
+
+                            <div class="donation-item-image">
+                                <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                                    alt="Clothes donation request">
+                            </div>
+
+                            <div class="donation-request-info">
+                                <h3>Clothes Pickup Request</h3>
+                                <p>Request ID: REQ-2026-001</p>
+                                <p><i class="fa-regular fa-calendar"></i> Submitted October 12, 2026</p>
+                                <p>Pickup type: Clothes donation</p>
+                            </div>
+
+                            <div class="donation-item-status">
+                                <span class="donation-status in-progress">In Progress</span>
+                            </div>
+
+                            <div class="donation-actions">
+                                <a href="campaign-details.html#campaign-1" class="donation-btn">
+                                    <i class="fa-regular fa-eye"></i>
+                                    View Details
+                                </a>
+                            </div>
+
+                        </article>
+                        -->
 
                     </section>
 
@@ -333,6 +343,353 @@
         </div>
 
     </div>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/donations";
+
+        let allDonations = [];
+
+        const historyList = document.getElementById("donationHistoryList");
+        const requestsList = document.getElementById("donationRequestsList");
+
+        // Prevent HTML injection
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        // Format date
+        function formatDate(date) {
+            if (!date) return "Date unavailable";
+
+            const parsedDate = new Date(date);
+
+            if (isNaN(parsedDate.getTime())) {
+                return "Date unavailable";
+            }
+
+            return parsedDate.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        // Format status text
+        function formatStatus(status) {
+            return String(status || "pending")
+                .replace(/_/g, " ")
+                .replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        // Get campaign or donation image
+        // Get campaign or donation image
+        function getImage(donation) {
+
+            if (donation.campaignId) {
+
+                const images = {
+                    1: "../../images/photo-1488521787991-ed7bbaae773c.avif",
+                    2: "../../images/63935c71333bf49b433a442364d2a635.jpg",
+                    3: "../../images/32570ba08d550fd265997e1f2a04a131.jpg",
+                    4: "../../images/3e93feb0777eb984125202906e922840.jpg",
+                    5: "../../images/2254ecd8e6633e3272216c5436744f14.jpg",
+                    6: "../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+                };
+
+                return images[donation.campaignId] ||
+                    "../../images/Tumblr Transparents.jpg";
+            }
+
+            if (donation.donationType === "clothes") {
+                return "../../images/photo-1488521787991-ed7bbaae773c.avif";
+            }
+
+            if (donation.itemCategory?.toLowerCase().includes("food")) {
+                return "../../images/3e93feb0777eb984125202906e922840.jpg";
+            }
+
+            return "../../images/32570ba08d550fd265997e1f2a04a131.jpg";
+        }
+        // Update statistics
+function updateStats(donations) {
+
+    // Total number of donations
+    const totalDonations = donations.length;
+
+    // Total money contributed
+    const totalContributed = donations
+        .filter(d => d.donationType === "money")
+        .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+
+    // Pending in-kind donations
+    const pendingItems = donations.filter(d =>
+        ["clothes", "items"].includes(d.donationType) &&
+        d.status === "pending"
+    ).length;
+
+    document.getElementById("totalDonations").textContent =
+        totalDonations;
+
+    document.getElementById("totalContributed").textContent =
+        `EGP ${totalContributed.toLocaleString("en-US")}`;
+
+    document.getElementById("pendingItems").textContent =
+        pendingItems;
+}
+        // Create financial donation card
+        function createDonationCard(donation) {
+
+            const title = donation.campaign?.title ||
+                "General Donation";
+
+            const amount =
+                `EGP ${Number(donation.amount || 0).toLocaleString("en-US")}`;
+
+            const paymentMethod = donation.paymentMethod
+                ? `Payment method: ${escapeHTML(donation.paymentMethod)}`
+                : "Payment method: Not specified";
+
+            const status = donation.status || "pending";
+
+            const statusClass = [
+                "pending",
+                "approved",
+                "collected",
+                "completed",
+                "rejected"
+            ].includes(status) ? status : "pending";
+
+            const campaignLink = donation.campaignId
+                ? `
+                <a href="campaign-details.html#campaign-${donation.campaignId}"
+                   class="donation-btn">
+                    <i class="fa-regular fa-eye"></i>
+                    View Details
+                </a>
+            `
+                : "";
+
+            return `
+                <article class="donation-item">
+
+                    <div class="donation-item-image">
+                        <img src="${getImage(donation)}"
+                             alt="${escapeHTML(title)}">
+                    </div>
+
+                    <div class="donation-item-info">
+
+                        <h3>${escapeHTML(title)}</h3>
+
+                        <p>Donation ID: DON-${donation.id}</p>
+
+                        <p>
+                            <i class="fa-regular fa-calendar"></i>
+                            ${formatDate(donation.createdAt)}
+                        </p>
+
+                        <p>${paymentMethod}</p>
+
+                        <div class="donation-item-amount">
+                            ${amount}
+                        </div>
+
+                    </div>
+
+                    <div class="donation-item-status">
+                        <span class="donation-status ${statusClass}">
+                            ${formatStatus(status)}
+                        </span>
+                    </div>
+
+                    <div class="donation-actions">
+                        ${campaignLink}
+                    </div>
+
+                </article>
+            `;
+        }
+
+        // Create in-kind donation request card
+       // Create in-kind donation request card
+function createRequestCard(donation) {
+
+    const title = donation.itemCategory || "Item Donation";
+
+    // Get item condition from notes
+    let condition = "Not specified";
+
+    if (donation.notes) {
+        const conditionMatch = donation.notes.match(/Item condition:\s*([^.]+)/i);
+
+        if (conditionMatch) {
+            condition = conditionMatch[1].trim();
+        }
+    }
+
+    let statusClass = "in-progress";
+
+    if (donation.status === "completed" ||
+        donation.status === "collected") {
+        statusClass = "completed";
+    } else if (donation.status === "rejected") {
+        statusClass = "rejected";
+    }
+
+    return `
+        <article class="donation-request-item">
+
+            <div class="donation-item-image">
+                <img src="${getImage(donation)}"
+                     alt="${escapeHTML(title)}">
+            </div>
+
+            <div class="donation-request-info">
+
+                <h3>${escapeHTML(title)}</h3>
+
+                <p>Request ID: REQ-${donation.id}</p>
+
+                <p>
+                    <i class="fa-regular fa-calendar"></i>
+                    Submitted ${formatDate(donation.createdAt)}
+                </p>
+
+                <p>
+                    Item Condition: ${escapeHTML(condition)}
+                </p>
+
+                <p>
+                    Quantity: ${escapeHTML(donation.quantity)}
+                </p>
+
+                <p>
+                    Pickup address: ${escapeHTML(donation.pickupAddress || "Not specified")}
+                </p>
+
+            </div>
+
+            <div class="donation-item-status">
+                <span class="donation-status ${statusClass}">
+                    ${formatStatus(donation.status)}
+                </span>
+            </div>
+
+        </article>
+    `;
+}
+        // Display financial donations
+        function displayHistory(donations) {
+
+            const moneyDonations = donations.filter(d =>
+                d.donationType === "money"
+            );
+
+            if (moneyDonations.length === 0) {
+                historyList.innerHTML =
+                    "<p>No donations found.</p>";
+                return;
+            }
+
+            historyList.innerHTML = moneyDonations
+                .map(createDonationCard)
+                .join("");
+        }
+
+        // Display in-kind donation requests
+        function displayRequests(donations) {
+
+            const requests = donations.filter(d =>
+                ["clothes", "items"].includes(d.donationType)
+            );
+
+            if (requests.length === 0) {
+                requestsList.innerHTML =
+                    "<p>No donation requests found.</p>";
+                return;
+            }
+
+            requestsList.innerHTML = requests
+                .map(createRequestCard)
+                .join("");
+        }
+
+        // Search financial donations
+        document.getElementById("donationSearch")
+            .addEventListener("input", function () {
+
+                const searchValue = this.value.toLowerCase().trim();
+
+                const filteredDonations = allDonations.filter(d => {
+
+                    if (d.donationType !== "money") {
+                        return false;
+                    }
+
+                    const title = d.campaign?.title ||
+                        "General Donation";
+
+                    return (
+                        title.toLowerCase().includes(searchValue) ||
+                        String(d.id).includes(searchValue) ||
+                        String(d.status).toLowerCase().includes(searchValue) ||
+                        String(d.paymentMethod || "").toLowerCase().includes(searchValue)
+                    );
+                });
+
+                displayHistory(filteredDonations);
+            });
+
+        // Fetch donations from backend
+        async function loadDonations() {
+
+            try {
+
+                historyList.innerHTML = "<p>Loading donations...</p>";
+                requestsList.innerHTML = "<p>Loading requests...</p>";
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to retrieve donations.");
+                }
+
+                const result = await response.json();
+
+                if (!result.success || !Array.isArray(result.data)) {
+                    throw new Error("Invalid API response.");
+                }
+
+                allDonations = result.data;
+
+                updateStats(allDonations);
+
+                displayHistory(allDonations);
+
+                displayRequests(allDonations);
+
+            } catch (error) {
+
+                console.error("Error loading donations:", error);
+
+                historyList.innerHTML =
+                    "<p>Unable to load donation history. Please try again.</p>";
+
+                requestsList.innerHTML =
+                    "<p>Unable to load donation requests. Please try again.</p>";
+            }
+        }
+
+        // Initialize page
+        loadDonations();
+
+    </script>
 
 </body>
 

@@ -252,11 +252,10 @@
 
                     </div>
 
-                    <div class="campaign-grid">
+                    <div class="campaign-grid" id="featuredCampaigns">
 
-                        <!-- CAMPAIGN 1: WINTER CLOTHES -->
-                        <article class="campaign-card">
-
+                        CAMPAIGN 1: WINTER CLOTHES
+                        <!-- <article class="campaign-card" >
                             <a href="campaign-details.html#campaign-1" class="campaign-image">
 
                                 <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
@@ -299,10 +298,10 @@
 
                             </div>
 
-                        </article>
+                        </article> -->
 
                         <!-- CAMPAIGN 2: MEDICAL SUPPLIES -->
-                        <article class="campaign-card">
+                        <!-- <article class="campaign-card">
 
                             <a href="campaign-details.html#campaign-2" class="campaign-image">
 
@@ -346,10 +345,10 @@
 
                             </div>
 
-                        </article>
+                        </article> -->
 
                         <!-- CAMPAIGN 3: SCHOOL SUPPLIES -->
-                        <article class="campaign-card">
+                        <!-- <article class="campaign-card">
 
                             <a href="campaign-details.html#campaign-3" class="campaign-image">
 
@@ -393,7 +392,7 @@
 
                             </div>
 
-                        </article>
+                        </article> -->
 
                     </div>
 
@@ -404,6 +403,128 @@
         </div>
 
     </div>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        const campaignImages = {
+            1: '../../images/photo-1488521787991-ed7bbaae773c.avif',
+            2: '../../images/63935c71333bf49b433a442364d2a635.jpg',
+            3: '../../images/32570ba08d550fd265997e1f2a04a131.jpg',
+            4: '../../images/3e93feb0777eb984125202906e922840.jpg',
+            5: '../../images/2254ecd8e6633e3272216c5436744f14.jpg',
+            6: '../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg'
+        };
+
+        const campaignCategories = {
+            1: 'Children',
+            2: 'Medical',
+            3: 'Education',
+            4: 'Food',
+            5: 'Community',
+            6: 'Healthcare'
+        };
+
+        async function loadFeaturedCampaigns() {
+            const container = document.getElementById('featuredCampaigns');
+
+            try {
+                const response = await fetch(`${API_URL}/campaigns`);
+
+                if (!response.ok) {
+                    throw new Error('Failed to load campaigns');
+                }
+
+                const result = await response.json();
+                const campaigns = result.data;
+
+                if (!Array.isArray(campaigns) || campaigns.length === 0) {
+                    container.textContent = 'No campaigns available.';
+                    return;
+                }
+
+                container.innerHTML = '';
+
+                campaigns
+                    .sort((a, b) => a.id - b.id)
+                    .slice(0, 3)
+                    .forEach(campaign => {
+                        const goal = Number(campaign.goalAmount);
+                        const raised = Number(campaign.raisedAmount);
+
+                        const percentage = goal > 0
+                            ? Math.min((raised / goal) * 100, 100)
+                            : 0;
+
+                        const card = document.createElement('article');
+                        card.className = 'campaign-card';
+
+                        const image = campaignImages[campaign.id]
+                            || '../../images/donation.jpeg';
+
+                        const category = campaignCategories[campaign.id]
+                            || 'Community';
+
+                        card.innerHTML = `
+                    <a href="campaign-details.html#campaign-${campaign.id}"
+                       class="campaign-image">
+
+                        <img src="${image}" alt="${category}">
+
+                        <span class="campaign-category">
+                            ${category}
+                        </span>
+                    </a>
+
+                    <div class="campaign-body">
+
+                        <h3>
+                            <a href="campaign-details.html#campaign-${campaign.id}">
+                                ${campaign.title}
+                            </a>
+                        </h3>
+
+                        <p>${campaign.description}</p>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                                 style="width: ${percentage}%;">
+                            </div>
+                        </div>
+
+                        <div class="campaign-stats">
+                            <strong>
+                                EGP ${raised.toLocaleString('en-US')}
+                                <span>raised</span>
+                            </strong>
+
+                            <span>${percentage.toFixed(0)}%</span>
+                        </div>
+
+                        <div class="campaign-footer">
+                            <span>
+                               Goal: EGP ${goal.toLocaleString('en-US')}
+                            </span>
+
+                            <a href="money-donation.html?campaign=${campaign.id}">
+                                Donate →
+                            </a>
+                        </div>
+
+                    </div>
+                `;
+
+                        container.appendChild(card);
+                    });
+
+            } catch (error) {
+                console.error('Campaign loading error:', error);
+                container.textContent =
+                    'Unable to load campaigns. Please try again later.';
+            }
+        }
+
+        loadFeaturedCampaigns();
+    </script>
 
 </body>
 
