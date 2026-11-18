@@ -242,10 +242,10 @@
 
 
                 <!-- Submit -->
-                <a href="my-donations.html" class="submit-donation-btn text-decoration-none">
+                <button type="submit" class="submit-donation-btn text-decoration-none" id="submitDonationBtn">
                     Submit Donation Request
                     <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                </button>
 
             </form>
 
@@ -277,7 +277,82 @@
     </div>
 
 
+    <script>
+        const API_URL = "http://localhost:5000/api/donations";
 
+        const donationForm = document.getElementById("clothesDonationForm");
+        const successMessage = document.getElementById("successMessage");
+        const submitButton = document.getElementById("submitDonationBtn");
+
+        donationForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            // Get selected form values
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const condition = document.querySelector('input[name="condition"]:checked').value;
+            const quantityOption = document.querySelector('input[name="quantity"]:checked').value;
+            const pickupAddress = document.getElementById("pickupAddress").value.trim();
+
+            // Convert quantity range to a number
+            let quantity;
+
+            if (quantityOption === "1-4 items") {
+                quantity = 4;
+            } else if (quantityOption === "5-10 items") {
+                quantity = 10;
+            } else {
+                quantity = 11;
+            }
+
+            // Prepare donation data
+            const donationData = {
+                donationType: "clothes",
+                itemCategory: category,
+                quantity: quantity,
+                pickupAddress: pickupAddress,
+                notes: `Item condition: ${condition}. Estimated quantity: ${quantityOption}`
+            };
+
+            // Prevent duplicate submissions
+            submitButton.disabled = true;
+            submitButton.innerHTML = 'Submitting... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+            try {
+
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(donationData)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Failed to submit donation request.");
+                }
+
+                // Show success message
+                donationForm.reset();
+                successMessage.hidden = false;
+
+            } catch (error) {
+
+                console.error("Donation Error:", error);
+
+                alert(error.message || "Something went wrong. Please try again.");
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.innerHTML = 'Submit Donation Request <i class="fa-solid fa-arrow-right"></i>';
+
+            }
+
+        });
+    </script>
 </body>
 
 </html>

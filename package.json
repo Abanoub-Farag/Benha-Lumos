@@ -22,5 +22,9 @@
     "node"
   ],
   "author": "Lumos Team",
-  "license": "ISC"
+  "license": "ISC",
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
 }

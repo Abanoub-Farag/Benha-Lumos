@@ -1,38 +1,112 @@
 import * as donationsService from './donations.service.js';
 
+// Handle donation errors
+const handleError = (error, res, next) => {
+ if (
+  typeof error.message === 'string' &&
+  (
+    error.message.startsWith('Invalid') ||
+    error.message.includes('must be a positive') ||
+    error.message.includes('is required') ||
+    error.message === 'Campaign not found' ||
+    error.message === 'Campaign is not active'
+  )
+) {
+  return res.status(
+    error.message === 'Campaign not found' ? 404 : 400
+  ).json({
+    success: false,
+    message: error.message
+  });
+}
+
+  if (error.code === 'P2025') {
+    return res.status(404).json({
+      success: false,
+      message: 'Donation not found'
+    });
+  }
+
+  next(error);
+};
+
+// Get all donations
 export const getDonations = async (req, res, next) => {
   try {
-    // Get donations controller stub
-    res.status(200).json({ message: 'Get donations endpoint stub' });
+    const donations = await donationsService.getAllDonations(req.query);
+
+    res.status(200).json({
+      success: true,
+      message: 'Donations retrieved successfully',
+      data: donations
+    });
+
   } catch (error) {
-    next(error);
+    console.error('DONATIONS ERROR:', error);
+    console.error('ERROR CODE:', error.code);
+    console.error('ERROR META:', error.meta);
+
+    handleError(error, res, next);
   }
 };
 
+// Create a new donation
 export const createDonation = async (req, res, next) => {
   try {
-    // Create donation controller stub
-    res.status(201).json({ message: 'Create donation endpoint stub' });
+    const donation = await donationsService.createNewDonation(req.body);
+
+    res.status(201).json({
+      success: true,
+      message: 'Donation created successfully',
+      data: donation
+    });
+
   } catch (error) {
-    next(error);
+    handleError(error, res, next);
   }
 };
 
+// Get donation by ID
 export const getDonationById = async (req, res, next) => {
   try {
-    // Get donation by id controller stub
-    res.status(200).json({ message: 'Get donation by id endpoint stub' });
+    const donation = await donationsService.findDonationById(req.params.id);
+
+    if (!donation) {
+      return res.status(404).json({
+        success: false,
+        message: 'Donation not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Donation retrieved successfully',
+      data: donation
+    });
+
   } catch (error) {
-    next(error);
+    handleError(error, res, next);
   }
 };
 
+// Update donation status
 export const updateDonationStatus = async (req, res, next) => {
   try {
-    // Update donation status controller stub
-    res.status(200).json({ message: 'Update donation status endpoint stub' });
+    const { status } = req.body;
+
+    const donation = await donationsService.updateStatus(
+      req.params.id,
+      status
+    );
+
+    res.status(200).json({
+      success: true,
+      message: 'Donation status updated successfully',
+      data: donation
+    });
+
   } catch (error) {
-    next(error);
+    handleError(error, res, next);
   }
 };
 
