@@ -2,8 +2,11 @@ import * as notificationsService from './notifications.service.js';
 
 export const getNotifications = async (req, res, next) => {
   try {
-    // Get notifications controller stub
-    res.status(200).json({ message: 'Get notifications endpoint stub' });
+    const notifications = await notificationsService.getUserNotifications(
+      req.user.id
+    );
+
+    res.status(200).json(notifications);
   } catch (error) {
     next(error);
   }
@@ -11,8 +14,12 @@ export const getNotifications = async (req, res, next) => {
 
 export const markAsRead = async (req, res, next) => {
   try {
-    // Mark notification as read controller stub
-    res.status(200).json({ message: 'Mark notification as read endpoint stub' });
+    const notification = await notificationsService.markNotificationRead(
+      req.params.id,
+      req.user.id
+    );
+
+    res.status(200).json(notification);
   } catch (error) {
     next(error);
   }
@@ -20,8 +27,12 @@ export const markAsRead = async (req, res, next) => {
 
 export const deleteNotification = async (req, res, next) => {
   try {
-    // Delete notification controller stub
-    res.status(200).json({ message: 'Delete notification endpoint stub' });
+    await notificationsService.removeNotification(
+      req.params.id,
+      req.user.id
+    );
+
+    res.status(200).json({ message: 'Notification deleted successfully' });
   } catch (error) {
     next(error);
   }
@@ -30,5 +41,5 @@ export const deleteNotification = async (req, res, next) => {
 export default {
   getNotifications,
   markAsRead,
-  deleteNotification
+  deleteNotification,
 };

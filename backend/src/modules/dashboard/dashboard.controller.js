@@ -2,8 +2,11 @@ import * as dashboardService from './dashboard.service.js';
 
 export const getUserDashboard = async (req, res, next) => {
   try {
-    // User dashboard controller stub
-    res.status(200).json({ message: 'User dashboard endpoint stub' });
+    const dashboardData = await dashboardService.getUserDashboardData(
+      req.user.id
+    );
+
+    res.status(200).json(dashboardData);
   } catch (error) {
     next(error);
   }
@@ -11,8 +14,8 @@ export const getUserDashboard = async (req, res, next) => {
 
 export const getAdminDashboard = async (req, res, next) => {
   try {
-    // Admin dashboard controller stub
-    res.status(200).json({ message: 'Admin dashboard endpoint stub' });
+    const dashboardData = await dashboardService.getAdminDashboardData();
+    res.status(200).json(dashboardData);
   } catch (error) {
     next(error);
   }
