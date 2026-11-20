@@ -8,7 +8,7 @@
 // API Configuration
 // ==========================================
 
-const API_BASE_URL = 'http://localhost:3001/api'; // Update based on your backend URL
+const API_BASE_URL = 'http://localhost:5000/api'; // Update based on your backend URL
 const REQUESTS_ENDPOINT = `${API_BASE_URL}/requests`;
 
 // Helper to get auth token (if needed)
