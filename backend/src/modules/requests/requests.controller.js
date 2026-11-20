@@ -1,160 +1,129 @@
 import * as requestsService from './requests.service.js';
 
-// Handle request errors
-const handleError = (error, res, next) => {
-  if (
-    typeof error.message === 'string' &&
-    (
-      error.message.startsWith('Invalid') ||
-      error.message.includes('is required') ||
-      error.message.includes('cannot be empty') ||
-      error.message.includes('Cannot update') ||
-      error.message.includes('Cannot delete') ||
-      error.message === 'User not found' ||
-      error.message === 'Request not found'
-    )
-  ) {
-    return res.status(
-      error.message === 'Request not found' || error.message === 'User not found' ? 404 : 400
-    ).json({
-      success: false,
-      message: error.message
-    });
-  }
-
-  if (error.code === 'P2025') {
-    return res.status(404).json({
-      success: false,
-      message: 'Request not found'
-    });
-  }
-
-  next(error);
-};
-
-// Get all requests
 export const getRequests = async (req, res, next) => {
   try {
-    const requests = await requestsService.getAllRequests(req.query);
-
+    const data = await requestsService.getAllRequests(req.query, req.user);
     res.status(200).json({
       success: true,
       message: 'Requests retrieved successfully',
-      data: requests
+      data
     });
   } catch (error) {
-    console.error('REQUESTS ERROR:', error);
-    console.error('ERROR CODE:', error.code);
-    console.error('ERROR META:', error.meta);
-
-    handleError(error, res, next);
+    next(error);
   }
 };
 
-// Create a new request
+export const getMyRequests = async (req, res, next) => {
+  try {
+    const data = await requestsService.getMyRequests(req.query, req.user);
+    res.status(200).json({
+      success: true,
+      message: 'My requests retrieved successfully',
+      data
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const createRequest = async (req, res, next) => {
   try {
-    const request = await requestsService.createNewRequest(req.body);
-
+    const data = await requestsService.createNewRequest(req.body, req.user);
     res.status(201).json({
       success: true,
       message: 'Request created successfully',
-      data: request
+      data
     });
   } catch (error) {
-    console.error('CREATE REQUEST ERROR:', error);
-
-    handleError(error, res, next);
+    next(error);
   }
 };
 
-// Get request by ID
 export const getRequestById = async (req, res, next) => {
   try {
-    const request = await requestsService.findRequestById(req.params.id);
-
-    if (!request) {
-      return res.status(404).json({
-        success: false,
-        message: 'Request not found'
-      });
-    }
-
+    const data = await requestsService.findRequestById(req.params.id, req.user);
     res.status(200).json({
       success: true,
       message: 'Request retrieved successfully',
-      data: request
+      data
     });
   } catch (error) {
-    console.error('GET REQUEST ERROR:', error);
-
-    handleError(error, res, next);
+    next(error);
   }
 };
 
-// Update request
 export const updateRequest = async (req, res, next) => {
   try {
-    const request = await requestsService.updateRequestById(
-      req.params.id,
-      req.body
-    );
-
+    const data = await requestsService.updateRequestById(req.params.id, req.body, req.user);
     res.status(200).json({
       success: true,
       message: 'Request updated successfully',
-      data: request
+      data
     });
   } catch (error) {
-    console.error('UPDATE REQUEST ERROR:', error);
-
-    handleError(error, res, next);
+    next(error);
   }
 };
 
-// Delete request
 export const deleteRequest = async (req, res, next) => {
   try {
-    await requestsService.deleteRequestById(req.params.id);
-
+    await requestsService.deleteRequestById(req.params.id, req.user);
     res.status(200).json({
       success: true,
       message: 'Request deleted successfully'
     });
   } catch (error) {
-    console.error('DELETE REQUEST ERROR:', error);
-
-    handleError(error, res, next);
+    next(error);
   }
 };
 
-// Update request status
 export const updateRequestStatus = async (req, res, next) => {
   try {
-    const { status } = req.body;
-
-    const request = await requestsService.updateStatus(
-      req.params.id,
-      status
-    );
-
+    const data = await requestsService.updateStatus(req.params.id, req.body.status, req.user);
     res.status(200).json({
       success: true,
       message: 'Request status updated successfully',
-      data: request
+      data
     });
   } catch (error) {
-    console.error('UPDATE REQUEST STATUS ERROR:', error);
+    next(error);
+  }
+};
 
-    handleError(error, res, next);
+export const createOffer = async (req, res, next) => {
+  try {
+    const data = await requestsService.createOffer(req.params.id, req.body, req.user);
+    res.status(201).json({
+      success: true,
+      message: 'Offer created successfully',
+      data
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateOfferStatus = async (req, res, next) => {
+  try {
+    const data = await requestsService.updateOfferStatus(req.params.offerId, req.body.status, req.user);
+    res.status(200).json({
+      success: true,
+      message: 'Offer status updated successfully',
+      data
+    });
+  } catch (error) {
+    next(error);
   }
 };
 
 export default {
   getRequests,
+  getMyRequests,
   createRequest,
   getRequestById,
   updateRequest,
   deleteRequest,
-  updateRequestStatus
+  updateRequestStatus,
+  createOffer,
+  updateOfferStatus
 };

@@ -45,13 +45,11 @@ Benha-Lumos/
     └── src/
         ├── app.js                  # Express app configuration & middlewares
         ├── config/
-        │   ├── database.js         # PostgreSQL connection pool (pg)
-        │   └── env.js              # Environment variable loader
-        ├── db/
-        │   └── init.sql            # PostgreSQL schema initialization script
+        │   └── prisma.js           # Prisma client configuration
         ├── middlewares/
-        │   ├── auth.middleware.js  # Authentication & RBAC stubs
-        │   └── error.middleware.js # Global error handling middleware
+        │   ├── auth.middleware.js  # Authentication & RBAC middleware
+        │   ├── error.middleware.js # Global error handling middleware
+        │   └── validate.middleware.js # Zod request validation middleware
         ├── routes/
         │   └── index.js            # Central router mounting all module routes
         └── modules/                # Feature-based modular structure
@@ -111,10 +109,9 @@ Docker Compose starts the **PostgreSQL database**, **Backend API**, and **Fronte
 - [PostgreSQL](https://www.postgresql.org/) running locally
 
 #### 1. Setup Database
-Create a PostgreSQL database named `lumos_db` and run the initialization script:
+Ensure PostgreSQL is running locally and your database `lumos_db` is created:
 ```bash
 psql -U postgres -c "CREATE DATABASE lumos_db;"
-psql -U postgres -d lumos_db -f backend/src/db/init.sql
 ```
 
 #### 2. Setup & Start Backend
@@ -122,6 +119,8 @@ psql -U postgres -d lumos_db -f backend/src/db/init.sql
 cd backend
 cp .env.example .env
 npm install
+npm run db:generate
+npx prisma migrate deploy
 npm run dev
 ```
 The backend server will run on [http://localhost:5000](http://localhost:5000).
@@ -151,6 +150,8 @@ Copy `backend/.env.example` to `backend/.env` and configure as needed:
 | `DB_USER` | `postgres` | Database user |
 | `DB_PASSWORD` | `postgres` | Database password |
 | `DATABASE_URL`| `postgresql://postgres:postgres@localhost:5432/lumos_db` | Full PostgreSQL connection string |
+| `JWT_SECRET` | `your_jwt_secret_key_minimum_32_characters_here` | Secret key for signing and verifying JWT tokens |
+| `CORS_ORIGIN` | `http://localhost:3000` | Allowed CORS origin for frontend requests |
 
 ---
 

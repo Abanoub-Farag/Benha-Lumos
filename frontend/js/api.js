@@ -1,0 +1,106 @@
+/**
+ * Lumos Shared API Utility
+ */
+
+const API_BASE_URL = (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_BASE_URL) || 'http://localhost:5000/api';
+
+/**
+ * Helper to determine the relative path to lumos-login.html
+ */
+function getLoginUrl() {
+  if (typeof window === 'undefined') return '/html/public pages/lumos-login.html';
+  const path = window.location.pathname;
+  if (path.includes('/public pages/')) {
+    return 'lumos-login.html';
+  }
+  if (path.includes('/html/')) {
+    return '../public pages/lumos-login.html';
+  }
+  return 'html/public pages/lumos-login.html';
+}
+
+/**
+ * Fetch wrapper for Lumos API
+ * @param {string} path - Endpoint path or full URL
+ * @param {RequestInit} [options={}] - Fetch options
+ * @returns {Promise<any>}
+ */
+async function apiFetch(path, options = {}) {
+  const url = path.startsWith('http://') || path.startsWith('https://')
+    ? path
+    : `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
+
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(options.headers || {})
+  };
+
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
+  if (token && !headers['Authorization']) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  const fetchOptions = {
+    ...options,
+    headers
+  };
+
+  if (fetchOptions.body && typeof fetchOptions.body === 'object' && !(fetchOptions.body instanceof FormData)) {
+    fetchOptions.body = JSON.stringify(fetchOptions.body);
+  }
+
+  const response = await fetch(url, fetchOptions);
+
+  let data = null;
+  const contentType = response.headers.get('content-type');
+  if (contentType && contentType.includes('application/json')) {
+    try {
+      data = await response.json();
+    } catch (e) {
+      data = null;
+    }
+  } else {
+    try {
+      const text = await response.text();
+      data = text ? JSON.parse(text) : null;
+    } catch (e) {
+      // not JSON
+    }
+  }
+
+  if (response.status === 401) {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
+
+    const isAuthEndpoint = typeof path === 'string' && (path.includes('/auth/login') || path.includes('/auth/register'));
+    const isAuthPage = typeof window !== 'undefined' &&
+      (window.location.pathname.includes('lumos-login.html') || window.location.pathname.includes('lumos-signup.html'));
+
+    if (!isAuthEndpoint && !isAuthPage && typeof window !== 'undefined') {
+      window.location.href = getLoginUrl();
+    }
+  }
+
+  if (!response.ok) {
+    const errorMsg = data?.message || `Request failed with status ${response.status}`;
+    const error = new Error(errorMsg);
+    error.status = response.status;
+    error.data = data;
+    error.errors = data?.errors;
+    throw error;
+  }
+
+  return data;
+}
+
+if (typeof window !== 'undefined') {
+  window.API_BASE_URL = API_BASE_URL;
+  window.apiFetch = apiFetch;
+  window.getLoginUrl = getLoginUrl;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { API_BASE_URL, apiFetch, getLoginUrl };
+}

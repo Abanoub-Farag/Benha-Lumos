@@ -2,8 +2,12 @@ import * as authService from './auth.service.js';
 
 export const register = async (req, res, next) => {
   try {
-    // Register controller stub
-    res.status(201).json({ message: 'Register endpoint stub' });
+    const data = await authService.register(req.body);
+    res.status(201).json({
+      success: true,
+      message: 'User registered successfully',
+      data
+    });
   } catch (error) {
     next(error);
   }
@@ -11,8 +15,25 @@ export const register = async (req, res, next) => {
 
 export const login = async (req, res, next) => {
   try {
-    // Login controller stub
-    res.status(200).json({ message: 'Login endpoint stub' });
+    const data = await authService.login(req.body);
+    res.status(200).json({
+      success: true,
+      message: 'Login successful',
+      data
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const logout = async (req, res, next) => {
+  try {
+    const token = req.token || (req.headers.authorization ? req.headers.authorization.split(' ')[1] : req.body?.token);
+    await authService.logout(token);
+    res.status(200).json({
+      success: true,
+      message: 'Logout successful'
+    });
   } catch (error) {
     next(error);
   }
@@ -20,8 +41,12 @@ export const login = async (req, res, next) => {
 
 export const resetPassword = async (req, res, next) => {
   try {
-    // Reset password controller stub
-    res.status(200).json({ message: 'Reset password endpoint stub' });
+    const data = await authService.resetPassword(req.body);
+    res.status(200).json({
+      success: true,
+      message: 'Password reset instructions sent',
+      data
+    });
   } catch (error) {
     next(error);
   }
@@ -30,5 +55,6 @@ export const resetPassword = async (req, res, next) => {
 export default {
   register,
   login,
+  logout,
   resetPassword
 };

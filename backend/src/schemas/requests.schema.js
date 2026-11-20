@@ -1,9 +1,20 @@
 import { z } from 'zod';
 
-// Create request schema
+const idParam = z.string().or(z.number()).transform((val, ctx) => {
+  const num = Number(val);
+  if (!Number.isInteger(num) || num <= 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Invalid ID'
+    });
+    return z.NEVER;
+  }
+  return num;
+});
+
+// Create request schema (userId must NOT be accepted)
 export const createRequestSchema = z.object({
   body: z.object({
-    userId: z.number().int().positive('User ID must be a positive integer'),
     title: z.string().min(1, 'Title is required').max(255, 'Title must not exceed 255 characters'),
     category: z.string().min(1, 'Category is required').max(100, 'Category must not exceed 100 characters'),
     region: z.string().min(1, 'Region is required').max(100, 'Region must not exceed 100 characters'),
@@ -16,13 +27,7 @@ export const createRequestSchema = z.object({
 // Update request schema
 export const updateRequestSchema = z.object({
   params: z.object({
-    id: z.string().or(z.number()).transform((val) => {
-      const num = Number(val);
-      if (!Number.isInteger(num) || num <= 0) {
-        throw new Error('Invalid request ID');
-      }
-      return num;
-    })
+    id: idParam
   }),
   body: z.object({
     title: z.string().min(1, 'Title cannot be empty').max(255, 'Title must not exceed 255 characters').optional(),
@@ -37,13 +42,7 @@ export const updateRequestSchema = z.object({
 // Update request status schema
 export const updateRequestStatusSchema = z.object({
   params: z.object({
-    id: z.string().or(z.number()).transform((val) => {
-      const num = Number(val);
-      if (!Number.isInteger(num) || num <= 0) {
-        throw new Error('Invalid request ID');
-      }
-      return num;
-    })
+    id: idParam
   }),
   body: z.object({
     status: z.enum(['pending', 'approved', 'in_progress', 'completed', 'rejected', 'cancelled'], {
@@ -55,25 +54,35 @@ export const updateRequestStatusSchema = z.object({
 // Get request by ID schema
 export const getRequestByIdSchema = z.object({
   params: z.object({
-    id: z.string().or(z.number()).transform((val) => {
-      const num = Number(val);
-      if (!Number.isInteger(num) || num <= 0) {
-        throw new Error('Invalid request ID');
-      }
-      return num;
-    })
+    id: idParam
   })
 });
 
 // Delete request schema
 export const deleteRequestSchema = z.object({
   params: z.object({
-    id: z.string().or(z.number()).transform((val) => {
-      const num = Number(val);
-      if (!Number.isInteger(num) || num <= 0) {
-        throw new Error('Invalid request ID');
-      }
-      return num;
+    id: idParam
+  })
+});
+
+// Create offer schema
+export const createOfferSchema = z.object({
+  params: z.object({
+    id: idParam
+  }),
+  body: z.object({
+    message: z.string().max(500, 'Message must not exceed 500 characters').optional().nullable()
+  })
+});
+
+// Update offer status schema
+export const updateOfferStatusSchema = z.object({
+  params: z.object({
+    offerId: idParam
+  }),
+  body: z.object({
+    status: z.enum(['accepted', 'declined'], {
+      errorMap: () => ({ message: 'Status must be accepted or declined' })
     })
   })
 });
@@ -83,5 +92,7 @@ export default {
   updateRequestSchema,
   updateRequestStatusSchema,
   getRequestByIdSchema,
-  deleteRequestSchema
+  deleteRequestSchema,
+  createOfferSchema,
+  updateOfferStatusSchema
 };

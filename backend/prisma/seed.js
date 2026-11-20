@@ -1,4 +1,5 @@
 import prisma from '../src/config/prisma.js';
+import bcrypt from 'bcrypt';
 
 const campaigns = [
   {
@@ -72,9 +73,59 @@ const seedCampaigns = async () => {
   }
 };
 
-seedCampaigns()
+const seedUsers = async () => {
+  const users = [
+    {
+      name: 'Sara Admin',
+      email: 'admin@lumos.org',
+      password: 'Admin1234!',
+      role: 'admin',
+      isActive: true
+    },
+    {
+      name: 'Demo User',
+      email: 'demo@lumos.org',
+      password: 'Lumos1234',
+      role: 'user',
+      isActive: true
+    }
+  ];
+
+  for (const u of users) {
+    const existingUser = await prisma.user.findUnique({
+      where: {
+        email: u.email
+      }
+    });
+
+    if (existingUser) {
+      console.log(`User already exists: ${u.email}`);
+      continue;
+    }
+
+    const passwordHash = await bcrypt.hash(u.password, 10);
+    await prisma.user.create({
+      data: {
+        name: u.name,
+        email: u.email,
+        passwordHash,
+        role: u.role,
+        isActive: u.isActive
+      }
+    });
+
+    console.log(`Created user: ${u.email} (${u.role})`);
+  }
+};
+
+const seed = async () => {
+  await seedUsers();
+  await seedCampaigns();
+};
+
+seed()
   .catch((error) => {
-    console.error('Campaign seeding failed:', error);
+    console.error('Seeding failed:', error);
     process.exitCode = 1;
   })
   .finally(async () => {

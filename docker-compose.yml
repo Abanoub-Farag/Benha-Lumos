@@ -16,6 +16,8 @@ services:
       DB_USER: postgres
       DB_PASSWORD: postgres
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/lumos_db
+      JWT_SECRET: placeholder_jwt_secret_key_minimum_32_characters_lumos
+      CORS_ORIGIN: http://localhost:3000
     volumes:
       - ./backend:/app
       - /app/node_modules
@@ -51,7 +53,6 @@ services:
       POSTGRES_DB: lumos_db
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backend/src/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d lumos_db"]
       interval: 5s
