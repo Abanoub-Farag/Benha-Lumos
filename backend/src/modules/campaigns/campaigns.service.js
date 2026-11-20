@@ -1,5 +1,4 @@
 import prisma from '../../config/prisma.js';
-import { Prisma } from '../../generated/prisma/index.js';
 import { z } from 'zod';
 
 // Status mappings
