@@ -148,3 +148,5 @@ yarn-error.log*
 docker-compose.override.yml
 .docker/
 .agents
+
+generated/
