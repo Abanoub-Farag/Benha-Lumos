@@ -3,46 +3,58 @@
 ### Requirements
 - Docker
 - Docker Compose
+- Node.js (v20+) & npm (for local development)
 
-### Setup
+### Setup (Docker)
 
 1. Clone the repository.
-2. Create your `.env` file using `.env.example`.
-3. Start the services:
-
+2. Copy `.env.example` to `.env` in `backend/`:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+3. Start the services (automatically runs Prisma migrations and seeds in development):
    ```bash
    docker compose up -d --build
    ```
 
-4. Generate Prisma Client:
+### Setup (Local Development)
 
+1. Ensure PostgreSQL is running and `lumos_db` exists.
+2. Configure `backend/.env` with your database credentials and `JWT_SECRET`.
+3. Install dependencies and initialize Prisma:
    ```bash
-   docker compose exec backend npm run db:generate
+   cd backend
+   npm install
+   npm run db:generate
+   npx prisma migrate deploy
+   npm run dev
    ```
 
+### Database Management with Prisma
 
-### Development
+- **Deploy migrations**:
+  ```bash
+  docker compose exec backend npx prisma migrate deploy
+  # or locally:
+  npx prisma migrate deploy
+  ```
 
-Start full project:
+- **Run database seed**:
+  ```bash
+  docker compose exec backend node prisma/seed.js
+  # or locally:
+  node prisma/seed.js
+  ```
 
-```bash
-docker compose up -d --build
-```
+- **Generate Prisma client**:
+  ```bash
+  docker compose exec backend npm run db:generate
+  # or locally:
+  npm run db:generate
+  ```
 
-Start the backend:
+- **Validate Prisma schema**:
+  ```bash
+  docker compose exec backend npm run db:validate
+  ```
 
-```bash
-docker compose up -d backend
-```
-
-View logs:
-
-```bash
-docker compose logs -f backend
-```
-
-Validate Prisma schema:
-
-```bash
-docker compose exec backend npm run db:validate
-```

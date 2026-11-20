@@ -482,10 +482,11 @@
     </aside>
   </main>
 
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
   <script>
     (function () {
       var ALLOWED_ROLES = ["beneficiary", "donor", "volunteer"];
-      var TAKEN_EMAILS = ["taken@example.com"]; // demo only: real uniqueness is checked by the backend
       var role = "beneficiary";
       var $ = function (id) { return document.getElementById(id) };
       var f = $("f"), nameEl = $("name"), emailEl = $("email"), pwEl = $("pw"), termsEl = $("terms"), btn = $("submit"), banner = $("banner");
@@ -531,19 +532,7 @@
       pwEl.addEventListener("blur", function () { if (pwEl.value) validators.pw() });
       termsEl.addEventListener("change", validators.terms);
 
-      // Stand-in for POST /auth/register. The real endpoint must repeat every check,
-      // hash the password (bcrypt/argon2), and enforce the role allow-list.
-      function fakeRegister(payload) {
-        return new Promise(function (res) {
-          setTimeout(function () {
-            if (ALLOWED_ROLES.indexOf(payload.role) === -1) return res({ ok: false, errors: [{ field: "form", message: "Choose a valid account type." }] });
-            if (TAKEN_EMAILS.indexOf(payload.email.toLowerCase()) !== -1) return res({ ok: false, errors: [{ field: "email", message: "This email is already registered. Log in or use a different email." }] });
-            res({ ok: true });
-          }, 700);
-        });
-      }
-
-      f.addEventListener("submit", function (e) {
+      f.addEventListener("submit", async function (e) {
         e.preventDefault();
         banner.classList.add("hidden");
         var results = [validators.name(), validators.email(), validators.pw(), validators.terms()];
@@ -552,21 +541,40 @@
           firstBad.focus();
           return;
         }
-        btn.disabled = true; btn.textContent = "Creating account…";
-        fakeRegister({ name: nameEl.value.trim(), email: emailEl.value.trim(), password: pwEl.value, role: role }).then(function (r) {
-          btn.disabled = false; btn.textContent = "Sign up";
-          if (!r.ok) {
-            r.errors.forEach(function (er) {
-              if (er.field === "email") { setErr(emailEl, "email-msg", er.message); emailEl.focus() }
-              else { banner.textContent = er.message; banner.classList.remove("hidden") }
-            });
-            return;
-          }
+        btn.disabled = true;
+        btn.textContent = "Creating account…";
+
+        try {
+          await auth.register({
+            name: nameEl.value.trim(),
+            email: emailEl.value.trim(),
+            password: pwEl.value,
+            role: "user"
+          });
+          btn.disabled = false;
+          btn.textContent = "Sign up";
           pwEl.value = "";
-          $("doneText").textContent = "Welcome to Lumos, " + nameEl.value.trim().split(" ")[0] + ". You're signed up as a " + role + ".";
+          $("doneText").textContent = "Welcome to Lumos, " + nameEl.value.trim().split(" ")[0] + ". Your account has been created.";
           $("formView").classList.add("hidden");
           $("doneView").classList.remove("hidden");
-        });
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = "Sign up";
+          if (err.errors && Array.isArray(err.errors)) {
+            err.errors.forEach(function (er) {
+              if (er.field && er.field.includes("email")) {
+                setErr(emailEl, "email-msg", er.message);
+                emailEl.focus();
+              } else {
+                banner.textContent = er.message;
+                banner.classList.remove("hidden");
+              }
+            });
+          } else {
+            banner.textContent = err.message || "Failed to create account. Please try again.";
+            banner.classList.remove("hidden");
+          }
+        }
       });
     })();
   </script>

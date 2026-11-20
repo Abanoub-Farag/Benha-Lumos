@@ -23,10 +23,17 @@ export const validate = (schema) => {
       
       next();
     } catch (error) {
+      const formattedErrors = error.errors
+        ? error.errors.map(err => ({
+            field: err.path ? err.path.filter(p => p !== 'body' && p !== 'params' && p !== 'query').join('.') || err.path.join('.') : '',
+            message: err.message
+          }))
+        : [{ message: error.message }];
+
       return res.status(400).json({
         success: false,
         message: 'Validation failed',
-        errors: error.errors
+        errors: formattedErrors
       });
     }
   };
