@@ -21,6 +21,9 @@
 
     <!-- Page Specific Stylesheet -->
     <link rel="stylesheet" href="../../css/requests/Request-Details.css">
+
+    <!-- Dynamic Content Styles -->
+    <link rel="stylesheet" href="../../css/requests/requests-dynamic.css">
 </head>
 <body>
 
@@ -134,117 +137,18 @@
             <!-- PAGE CONTENT -->
             <main class="page-content request-details-page">
 
+                <!-- NOTIFICATION CONTAINER -->
+                <div id="notification-container"></div>
+
                 <div class="back-links-container">
-                    <a href="admin-manage.html" class="back-link">
-                        <i class="fa-solid fa-arrow-left"></i> Back to Manage Requests
-                    </a>
-                    <a href="Browse-Requests.html" class="text-secondary small text-decoration-none">
-                        Browse all requests <i class="fa-solid fa-arrow-right"></i>
+                    <a href="Browse-Requests.html" class="back-link">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Requests
                     </a>
                 </div>
 
-                <!-- DETAILS CARD CONTAINER -->
-                <article class="details-card-container">
-
-                    <!-- Image with user badge -->
-                    <div class="details-image">
-                        <img src="../../images/32570ba08d550fd265997e1f2a04a131.jpg" alt="School Supplies for Students">
-                        <span class="details-username-tag">@chezolivia</span>
-                    </div>
-
-                    <!-- Header tags -->
-                    <div class="details-header-tags">
-                        <span class="status-badge approved">
-                            <i class="fa-solid fa-circle-check"></i> Verified &amp; Approved
-                        </span>
-                        <span class="details-category">Education</span>
-                    </div>
-
-                    <h1 class="details-title">School Supplies for Students</h1>
-
-                    <p class="details-location">
-                        <i class="fa-solid fa-location-dot"></i> Alexandria, Egypt
-                    </p>
-
-                    <p class="details-description">
-                        We are looking for support to provide school supplies for students from low-income families in Alexandria. Providing these essential learning tools enables children to attend classes prepared, build academic confidence, and pursue their education without hardship.
-                    </p>
-
-                    <!-- Needed Items Checklist -->
-                    <div class="needed-items-box">
-                        <h3 class="needed-items-title">Requested Supplies Checklist</h3>
-                        <div class="needed-items-list">
-                            <div class="needed-item">
-                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> School Bags</span>
-                                <span class="item-qty-badge">15 needed</span>
-                            </div>
-                            <div class="needed-item">
-                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Notebooks</span>
-                                <span class="item-qty-badge">30 needed</span>
-                            </div>
-                            <div class="needed-item">
-                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Pencil Cases</span>
-                                <span class="item-qty-badge">15 needed</span>
-                            </div>
-                            <div class="needed-item">
-                                <span class="item-name"><i class="fa-solid fa-check text-success"></i> Sets of Stationery</span>
-                                <span class="item-qty-badge">15 needed</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Details Meta Grid -->
-                    <div class="details-meta">
-                        <div class="details-meta-item">
-                            <span>Beneficiaries</span>
-                            <strong>30 Primary Students</strong>
-                        </div>
-
-                        <div class="details-meta-item">
-                            <span>Target Date</span>
-                            <strong>Next Semester Intake</strong>
-                        </div>
-
-                        <div class="details-meta-item">
-                            <span>Urgency Level</span>
-                            <strong class="text-warning"><i class="fa-solid fa-circle text-warning fs-6"></i> Medium Priority</strong>
-                        </div>
-                    </div>
-
-                    <!-- Support Button -->
-                    <a href="../donations/money-donation.html?campaign=school-kits" class="details-support-btn">
-                        <i class="fa-solid fa-heart"></i>
-                        <span>Support This Request</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                    <!-- Administrative Action Section -->
-                    <div class="admin-review-box">
-                        <div class="admin-review-header">
-                            <div>
-                                <span class="admin-review-badge"><i class="fa-solid fa-shield-halved"></i> Administrative Review</span>
-                                <h4 class="admin-review-title">Manage Request Status</h4>
-                            </div>
-                            <span class="status-badge approved">
-                                <i class="fa-solid fa-circle-check"></i> Approved
-                            </span>
-                        </div>
-                        <p class="admin-review-desc">
-                            Review all submitted details above before deciding whether to approve or reject this community request.
-                        </p>
-                        <div class="admin-review-actions">
-                            <a href="admin-manage.html" class="admin-action-btn btn-reject">
-                                <i class="fa-solid fa-xmark"></i> Reject Request
-                            </a>
-                            <a href="admin-manage.html" class="admin-action-btn btn-pending">
-                                <i class="fa-regular fa-clock"></i> Keep Pending
-                            </a>
-                            <a href="admin-manage.html" class="admin-action-btn btn-approve">
-                                <i class="fa-solid fa-circle-check"></i> Approve Request
-                            </a>
-                        </div>
-                    </div>
-
+                <!-- DETAILS CARD CONTAINER - DYNAMICALLY POPULATED -->
+                <article class="details-card-container" id="request-detail">
+                    <!-- Request details will be loaded here by JavaScript -->
                 </article>
 
                 <p class="brand-motto">
@@ -260,6 +164,8 @@
 
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Requests Module JavaScript -->
+    <script src="../../js/requests.js"></script>
 </body>
 </html>
