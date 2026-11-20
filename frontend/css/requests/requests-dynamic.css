@@ -219,13 +219,24 @@
     color: var(--primary);
 }
 
+/* Filter Section */
+.filters-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--background);
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+}
+
 /* Filter Chips */
 .filter-bar {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin: 20px 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .filter-chip {
@@ -241,6 +252,7 @@
     white-space: nowrap;
     transition: all var(--transition-fast);
     cursor: pointer;
+    font-family: inherit;
 }
 
 .filter-chip:hover {
@@ -252,6 +264,50 @@
     background-color: var(--primary);
     color: white;
     border-color: var(--primary);
+}
+
+/* Filter Controls */
+.filter-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-controls .form-select-sm {
+    min-width: 150px;
+    font-size: 13px;
+    height: 38px;
+}
+
+@media (max-width: 768px) {
+    .filters-section {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+    }
+
+    .filter-controls .form-select-sm {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .filter-bar {
+        padding-bottom: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-bar {
+        gap: 8px;
+    }
+
+    .filter-chip {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
 }
 
 /* Manage Cards */
@@ -574,3 +630,159 @@
         gap: 12px;
     }
 }
+
+/* ========================================================================== 
+   FILTER SECTIONS - Enhanced Styling
+   ========================================================================== */
+
+.filters-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--background);
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+}
+
+.filter-chip {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+    font-family: inherit;
+}
+
+.filter-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.filter-chip.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-controls .form-select-sm {
+    min-width: 150px;
+    font-size: 13px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: white;
+}
+
+/* ========================================================================== 
+   RESPONSIVE DESIGN - Mobile First
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .requests-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+    }
+
+    .filters-section {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+    }
+
+    .filter-controls .form-select-sm {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .card-media {
+        height: 180px;
+    }
+
+    .detail-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .detail-title {
+        font-size: 22px;
+    }
+
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+    }
+
+    .detail-actions .btn {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .requests-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .filter-bar {
+        gap: 8px;
+    }
+
+    .filter-chip {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .card-media {
+        height: 150px;
+    }
+
+    .detail-title {
+        font-size: 18px;
+    }
+
+    .detail-meta {
+        gap: 8px;
+    }
+
+    .detail-section {
+        padding: 12px;
+    }
+
+    .offer-item {
+        padding: 10px;
+    }
+}
+

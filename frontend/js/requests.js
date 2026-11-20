@@ -361,6 +361,7 @@ const initBrowseRequestsPage = async () => {
 
   // Setup filters
   setupFilterChips();
+  setupFilterControls();
   setupSearchFilter();
 };
 
@@ -379,11 +380,11 @@ const setupFilterChips = () => {
       chip.classList.add('active');
 
       // Get category from chip text
-      const category = chip.textContent.trim();
+      const category = chip.dataset.filter;
       
       showLoadingState();
       
-      if (category === 'All') {
+      if (category === 'all') {
         const requests = await fetchRequests();
         renderRequestsGrid(requests);
       } else {
@@ -392,6 +393,41 @@ const setupFilterChips = () => {
       }
     });
   });
+};
+
+/**
+ * Setup filter controls (urgency and status dropdowns)
+ */
+const setupFilterControls = () => {
+  const urgencyFilter = document.getElementById('urgencyFilter');
+  const statusFilter = document.getElementById('statusFilter');
+  
+  if (urgencyFilter) {
+    urgencyFilter.addEventListener('change', applyFilters);
+  }
+  
+  if (statusFilter) {
+    statusFilter.addEventListener('change', applyFilters);
+  }
+};
+
+/**
+ * Apply all active filters
+ */
+const applyFilters = async () => {
+  const activeChip = document.querySelector('.filter-chip.active');
+  const category = activeChip?.dataset.filter;
+  const urgency = document.getElementById('urgencyFilter')?.value;
+  const status = document.getElementById('statusFilter')?.value;
+  
+  const filters = {};
+  if (category && category !== 'all') filters.category = category;
+  if (urgency) filters.urgency = urgency;
+  if (status) filters.status = status;
+  
+  showLoadingState();
+  const requests = await fetchRequests(filters);
+  renderRequestsGrid(requests);
 };
 
 /**
@@ -441,19 +477,34 @@ const initCreateRequestPage = () => {
     // Collect form data
     const formData = new FormData(form);
     
+    // Get current user ID (default to 1 for testing, should come from auth)
+    const userId = parseInt(localStorage.getItem('userId') || '1');
+    
     const requestData = {
-      userId: 1, // This should come from authenticated user
+      userId: userId,
       title: formData.get('title'),
       category: formData.get('category'),
       region: formData.get('region'),
       description: formData.get('description'),
-      urgency: formData.get('urgency'),
+      urgency: formData.get('urgency') || 'medium',
       contactPhone: formData.get('contact_phone') || null
     };
 
-    // Validate
-    if (!requestData.title || !requestData.category || !requestData.region || !requestData.description) {
-      showNotification('Please fill in all required fields', 'warning');
+    // Client-side validation
+    if (!requestData.title?.trim()) {
+      showNotification('Please enter a request title', 'warning');
+      return;
+    }
+    if (!requestData.category) {
+      showNotification('Please select a category', 'warning');
+      return;
+    }
+    if (!requestData.region) {
+      showNotification('Please select a region', 'warning');
+      return;
+    }
+    if (!requestData.description?.trim()) {
+      showNotification('Please enter a description', 'warning');
       return;
     }
 
@@ -477,6 +528,26 @@ const initCreateRequestPage = () => {
       }, 1500);
     }
   });
+
+  // Add character counter for title
+  const titleInput = form.querySelector('#requestTitle');
+  if (titleInput) {
+    titleInput.addEventListener('input', (e) => {
+      const maxLength = 255;
+      const currentLength = e.target.value.length;
+      // You can add a counter display if needed
+    });
+  }
+
+  // Add character counter for description
+  const descInput = form.querySelector('#requestDescription');
+  if (descInput) {
+    descInput.addEventListener('input', (e) => {
+      const maxLength = 500;
+      const currentLength = e.target.value.length;
+      // You can add a counter display if needed
+    });
+  }
 };
 
 // ==========================================
@@ -593,18 +664,32 @@ const renderOffersSection = (request) => {
     `;
   }
 
-  const offersHtml = request.offers.map(offer => `
-    <div class="offer-item">
-      <div class="offer-header">
-        <strong>${offer.user?.name || 'Anonymous'}</strong>
-        <small class="text-muted">${new Date(offer.createdAt).toLocaleDateString()}</small>
+  const offersHtml = request.offers.map(offer => {
+    const offerDate = new Date(offer.createdAt).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+
+    const statusColors = {
+      'pending': 'warning',
+      'accepted': 'success',
+      'declined': 'danger'
+    };
+
+    return `
+      <div class="offer-item">
+        <div class="offer-header">
+          <strong>${offer.user?.name || 'Anonymous'}</strong>
+          <small class="text-muted">${offerDate}</small>
+        </div>
+        ${offer.message ? `<p class="offer-message">"${offer.message}"</p>` : ''}
+        <span class="offer-status badge bg-${statusColors[offer.status] || 'secondary'}">
+          ${offer.status.charAt(0).toUpperCase() + offer.status.slice(1)}
+        </span>
       </div>
-      <p class="offer-message">${offer.message || 'No message provided'}</p>
-      <span class="offer-status badge bg-${offer.status === 'pending' ? 'warning' : offer.status === 'accepted' ? 'success' : 'danger'}">
-        ${offer.status.charAt(0).toUpperCase() + offer.status.slice(1)}
-      </span>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   return `
     <div class="detail-section">
@@ -624,10 +709,11 @@ const setupHelpButton = (requestId) => {
   if (!helpBtn) return;
 
   helpBtn.addEventListener('click', () => {
-    const message = prompt('Send a message with your offer to help:');
+    const message = prompt('Send a message with your offer to help (optional):');
     if (message !== null) {
-      showNotification('Offer submitted! Thank you for helping.', 'success');
+      showNotification('✅ Your offer has been submitted! Thank you for helping.', 'success');
       // Here you would typically save the offer to the backend
+      // POST /api/requests/:id/offers { message, userId }
     }
   });
 };

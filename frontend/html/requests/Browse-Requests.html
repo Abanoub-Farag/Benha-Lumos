@@ -148,14 +148,32 @@
                     </div>
                 </div>
 
-                <!-- CATEGORY FILTER CHIPS -->
-                <div class="filter-bar">
-                    <a href="Browse-Requests.html" class="filter-chip active">All</a>
-                    <a href="#" class="filter-chip">Education</a>
-                    <a href="#" class="filter-chip">Food &amp; Essentials</a>
-                    <a href="#" class="filter-chip">Clothing</a>
-                    <a href="#" class="filter-chip">Medical &amp; Healthcare</a>
-                    <a href="#" class="filter-chip">Shelter &amp; Bedding</a>
+                <!-- FILTERS SECTION -->
+                <div class="filters-section">
+                    <div class="filter-bar">
+                        <button class="filter-chip active" data-filter="all">All Requests</button>
+                        <button class="filter-chip" data-filter="Education">Education</button>
+                        <button class="filter-chip" data-filter="Food & Essentials">Food & Essentials</button>
+                        <button class="filter-chip" data-filter="Clothing">Clothing</button>
+                        <button class="filter-chip" data-filter="Medical & Healthcare">Medical</button>
+                        <button class="filter-chip" data-filter="Shelter & Bedding">Shelter</button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="urgencyFilter" class="form-select form-select-sm">
+                            <option value="">All Urgencies</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                        <select id="statusFilter" class="form-select form-select-sm">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- REQUESTS GRID - DYNAMICALLY POPULATED -->
