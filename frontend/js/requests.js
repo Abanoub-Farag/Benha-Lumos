@@ -88,20 +88,26 @@ const fetchRequests = async (filters = {}) => {
  */
 const fetchRequestById = async (id) => {
   try {
-    const response = await fetch(`${REQUESTS_ENDPOINT}/${id}`, {
+    const url = `${REQUESTS_ENDPOINT}/${id}`;
+    console.log('Fetching from:', url);
+    
+    const response = await fetch(url, {
       method: 'GET',
       headers: getHeaders()
     });
 
+    console.log('Response status:', response.status);
+
     if (!response.ok) {
-      throw new Error(`Failed to fetch request: ${response.statusText}`);
+      throw new Error(`Failed to fetch request: ${response.status} ${response.statusText}`);
     }
 
     const data = await response.json();
+    console.log('Response data:', data);
     return data.data || null;
   } catch (error) {
     console.error('Error fetching request:', error);
-    showNotification('Failed to load request details.', 'danger');
+    // Don't show notification here - let the caller handle it
     return null;
   }
 };
@@ -556,25 +562,40 @@ const initCreateRequestPage = () => {
 
 const initRequestDetailsPage = async () => {
   const detailContainer = document.getElementById('request-detail');
-  if (!detailContainer) return; // Not on details page
+  if (!detailContainer) {
+    console.log('Not on Request Details page');
+    return; // Not on details page
+  }
 
   // Get request ID from URL
   const params = new URLSearchParams(window.location.search);
   const requestId = params.get('id');
 
+  console.log('Request Details page - looking for ID:', requestId);
+  console.log('Full URL:', window.location.href);
+  console.log('Search string:', window.location.search);
+
   if (!requestId) {
-    showNotification('Request ID not found', 'danger');
+    console.error('No request ID found in URL');
+    detailContainer.innerHTML = `
+      <div class="alert alert-danger" role="alert">
+        <i class="fa-solid fa-exclamation-triangle"></i>
+        <strong>Error:</strong> Request ID not found in URL. Please click a request from the browse page.
+      </div>
+    `;
     return;
   }
 
+  console.log('Fetching request with ID:', requestId);
   showLoadingState('request-detail');
 
   const request = await fetchRequestById(requestId);
   if (!request) {
+    console.error('Request not found for ID:', requestId);
     detailContainer.innerHTML = `
-      <div class="alert alert-danger">
+      <div class="alert alert-danger" role="alert">
         <i class="fa-solid fa-exclamation-triangle"></i>
-        Request not found or was deleted.
+        <strong>Error:</strong> Request not found or was deleted.
       </div>
     `;
     return;
