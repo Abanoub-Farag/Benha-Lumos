@@ -2,14 +2,17 @@
  * Lumos Shared API Utility
  */
 
-const API_BASE_URL = (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_BASE_URL) || 'http://localhost:5000/api';
+const API_BASE_URL = (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_BASE_URL)
+  || (typeof window !== 'undefined' && window.location.protocol !== 'file:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+    ? `${window.location.protocol}//${window.location.hostname}:5000/api`
+    : 'http://localhost:5000/api');
 
 /**
  * Helper to determine the relative path to lumos-login.html
  */
 function getLoginUrl() {
   if (typeof window === 'undefined') return '/html/public pages/lumos-login.html';
-  const path = window.location.pathname;
+  const path = decodeURIComponent(window.location.pathname).toLowerCase();
   if (path.includes('/public pages/')) {
     return 'lumos-login.html';
   }
@@ -17,6 +20,29 @@ function getLoginUrl() {
     return '../public pages/lumos-login.html';
   }
   return 'html/public pages/lumos-login.html';
+}
+
+function getSafeNextUrl() {
+  if (typeof window === 'undefined') return '/html/requests/Browse-Requests.html';
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
+function redirectToLogin() {
+  if (typeof window === 'undefined') return;
+  if (isPublicAuthPage()) return;
+  const loginUrl = new URL(getLoginUrl(), window.location.href);
+  loginUrl.searchParams.set('next', getSafeNextUrl());
+  window.location.href = loginUrl.href;
+}
+
+function isPublicAuthPage() {
+  if (typeof window === 'undefined') return false;
+  const file = decodeURIComponent(window.location.pathname)
+    .toLowerCase()
+    .split('/')
+    .pop()
+    .replace(/\.html$/, '');
+  return ['lumos-login', 'lumos-signup', 'lumos-reset-password'].includes(file);
 }
 
 /**
@@ -45,6 +71,11 @@ async function apiFetch(path, options = {}) {
     headers
   };
 
+  // Do not let the browser send a stale header when a caller explicitly clears auth.
+  if (options.headers && Object.prototype.hasOwnProperty.call(options.headers, 'Authorization')) {
+    fetchOptions.headers.Authorization = options.headers.Authorization;
+  }
+
   if (fetchOptions.body && typeof fetchOptions.body === 'object' && !(fetchOptions.body instanceof FormData)) {
     fetchOptions.body = JSON.stringify(fetchOptions.body);
   }
@@ -69,17 +100,20 @@ async function apiFetch(path, options = {}) {
   }
 
   if (response.status === 401) {
+    const isAuthEndpoint = typeof path === 'string' && (path.includes('/auth/login') || path.includes('/auth/register'));
     if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
+      // Login requests may be retried while the user still has a prior session.
+      // Only discard that session after a protected endpoint rejects its token.
+      if (!isAuthEndpoint) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      }
     }
 
-    const isAuthEndpoint = typeof path === 'string' && (path.includes('/auth/login') || path.includes('/auth/register'));
-    const isAuthPage = typeof window !== 'undefined' &&
-      (window.location.pathname.includes('lumos-login.html') || window.location.pathname.includes('lumos-signup.html'));
+    const isAuthPage = isPublicAuthPage();
 
     if (!isAuthEndpoint && !isAuthPage && typeof window !== 'undefined') {
-      window.location.href = getLoginUrl();
+      redirectToLogin();
     }
   }
 
@@ -99,8 +133,9 @@ if (typeof window !== 'undefined') {
   window.API_BASE_URL = API_BASE_URL;
   window.apiFetch = apiFetch;
   window.getLoginUrl = getLoginUrl;
+  window.redirectToLogin = redirectToLogin;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { API_BASE_URL, apiFetch, getLoginUrl };
+  module.exports = { API_BASE_URL, apiFetch, getLoginUrl, redirectToLogin };
 }

@@ -132,6 +132,8 @@
 
             <!-- PAGE CONTENT -->
             <main class="page-content" id="admin-requests-container">
+                <!-- Notification container (also injected by JS, but placed here as fallback) -->
+                <div id="notification-container"></div>
                 <!-- Dynamically populated by requests.js -->
             </main>
 
@@ -143,8 +145,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Core App Scripts -->
-    <script src="../../js/api.js"></script>
-    <script src="../../js/auth.js"></script>
+    <script src="../../js/api.js?v=20261125-auth3"></script>
+    <script src="../../js/auth.js?v=20261125-auth3"></script>
     <script src="../../js/requests.js"></script>
+  <script src="../../js/app.js?v=20261125-auth3" defer></script>
 </body>
 </html>

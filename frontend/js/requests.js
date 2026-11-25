@@ -116,7 +116,7 @@ const updateRequestStatus = async (id, status) => {
 const createOffer = async (requestId, message) => {
   const result = await apiFetch(`/requests/${requestId}/offers`, {
     method: 'POST',
-    body: { message }
+    body: { message: message || null }
   });
   return result.data;
 };
@@ -135,12 +135,12 @@ const updateOfferStatus = async (offerId, status) => {
 
 const getStatusBadge = (status) => {
   const statusConfig = {
-    'pending': { icon: 'fa-regular fa-clock', label: 'Pending', className: 'pending' },
-    'approved': { icon: 'fa-solid fa-circle-check', label: 'Approved', className: 'approved' },
-    'in_progress': { icon: 'fa-solid fa-spinner', label: 'In Progress', className: 'in-progress' },
-    'completed': { icon: 'fa-solid fa-check-double', label: 'Completed', className: 'completed' },
-    'rejected': { icon: 'fa-solid fa-x', label: 'Rejected', className: 'rejected' },
-    'cancelled': { icon: 'fa-solid fa-ban', label: 'Cancelled', className: 'cancelled' }
+    'pending':     { icon: 'fa-regular fa-clock',        label: 'Pending',     className: 'pending' },
+    'approved':    { icon: 'fa-solid fa-circle-check',   label: 'Approved',    className: 'approved' },
+    'in_progress': { icon: 'fa-solid fa-spinner',        label: 'In Progress', className: 'in-progress' },
+    'completed':   { icon: 'fa-solid fa-check-double',   label: 'Completed',   className: 'completed' },
+    'rejected':    { icon: 'fa-solid fa-circle-xmark',   label: 'Rejected',    className: 'rejected' },
+    'cancelled':   { icon: 'fa-solid fa-ban',            label: 'Cancelled',   className: 'cancelled' }
   };
 
   const config = statusConfig[status] || statusConfig['pending'];
@@ -151,10 +151,10 @@ const getStatusBadge = (status) => {
 
 const getUrgencyBadge = (urgency) => {
   const urgencyConfig = {
-    'low': { icon: 'fa-solid fa-circle text-success', label: 'Low' },
-    'medium': { icon: 'fa-solid fa-circle text-warning', label: 'Medium' },
-    'high': { icon: 'fa-solid fa-circle text-danger', label: 'High' },
-    'critical': { icon: 'fa-solid fa-circle text-danger', label: 'Critical' }
+    'low':      { icon: 'fa-solid fa-circle text-success', label: 'Low' },
+    'medium':   { icon: 'fa-solid fa-circle text-warning', label: 'Medium' },
+    'high':     { icon: 'fa-solid fa-circle text-danger',  label: 'High' },
+    'critical': { icon: 'fa-solid fa-fire text-danger',    label: 'Critical' }
   };
 
   const config = urgencyConfig[urgency] || urgencyConfig['medium'];
@@ -193,6 +193,9 @@ const createRequestCard = (request) => {
   const createdDate = new Date(request.createdAt).toLocaleDateString();
   const userName = request.user?.name || 'Anonymous';
   const userInitials = userName.split(' ').filter(Boolean).map(n => n[0]).join('').toUpperCase() || 'U';
+  const shortDesc = request.description.length > 120
+    ? escapeHtml(request.description.substring(0, 120)) + '...'
+    : escapeHtml(request.description);
 
   return `
     <article class="request-card">
@@ -213,9 +216,7 @@ const createRequestCard = (request) => {
           <i class="fa-solid fa-location-dot"></i> ${escapeHtml(request.region)}, Egypt
         </p>
 
-        <p class="card-desc">
-          ${escapeHtml(request.description.substring(0, 100))}${request.description.length > 100 ? '...' : ''}
-        </p>
+        <p class="card-desc">${shortDesc}</p>
 
         <div class="card-meta">
           <small class="text-muted">
@@ -258,14 +259,14 @@ const renderRequestsGrid = (requests, containerId = 'requests-grid') => {
   container.innerHTML = requests.map(request => createRequestCard(request)).join('');
 };
 
-const renderPagination = (page, totalPages, onPageChange) => {
+const renderPagination = (page, totalPages, containerId, onPageChange) => {
   let paginationContainer = document.getElementById('requests-pagination');
   if (!paginationContainer) {
     paginationContainer = document.createElement('div');
     paginationContainer.id = 'requests-pagination';
     paginationContainer.className = 'd-flex justify-content-center my-4';
-    const grid = document.getElementById('requests-grid');
-    if (grid) grid.insertAdjacentElement('afterend', paginationContainer);
+    const refEl = document.getElementById(containerId);
+    if (refEl) refEl.insertAdjacentElement('afterend', paginationContainer);
   }
 
   if (totalPages <= 1) {
@@ -273,24 +274,42 @@ const renderPagination = (page, totalPages, onPageChange) => {
     return;
   }
 
+  // Clamp visible page buttons to avoid huge pagination bars
+  const maxVisible = 7;
+  let startPage = Math.max(1, page - Math.floor(maxVisible / 2));
+  let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+  if (endPage - startPage < maxVisible - 1) {
+    startPage = Math.max(1, endPage - maxVisible + 1);
+  }
+
   let html = `<nav aria-label="Page navigation"><ul class="pagination pagination-sm mb-0">`;
   html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}">
-    <button class="page-link" data-page="${page - 1}">&laquo; Previous</button>
+    <button class="page-link" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>&laquo; Prev</button>
   </li>`;
 
-  for (let i = 1; i <= totalPages; i++) {
+  if (startPage > 1) {
+    html += `<li class="page-item"><button class="page-link" data-page="1">1</button></li>`;
+    if (startPage > 2) html += `<li class="page-item disabled"><span class="page-link">&hellip;</span></li>`;
+  }
+
+  for (let i = startPage; i <= endPage; i++) {
     html += `<li class="page-item ${i === page ? 'active' : ''}">
       <button class="page-link" data-page="${i}">${i}</button>
     </li>`;
   }
 
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) html += `<li class="page-item disabled"><span class="page-link">&hellip;</span></li>`;
+    html += `<li class="page-item"><button class="page-link" data-page="${totalPages}">${totalPages}</button></li>`;
+  }
+
   html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}">
-    <button class="page-link" data-page="${page + 1}">Next &raquo;</button>
+    <button class="page-link" data-page="${page + 1}" ${page >= totalPages ? 'disabled' : ''}>Next &raquo;</button>
   </li></ul></nav>`;
 
   paginationContainer.innerHTML = html;
 
-  paginationContainer.querySelectorAll('.page-link').forEach(btn => {
+  paginationContainer.querySelectorAll('.page-link:not([disabled])').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const newPage = parseInt(btn.dataset.page, 10);
@@ -306,13 +325,25 @@ const loadBrowseRequests = async () => {
   try {
     const data = await fetchRequests(browseFilters);
     renderRequestsGrid(data.items);
-    renderPagination(data.page, data.totalPages, (newPage) => {
+    renderPagination(data.page, data.totalPages, 'requests-grid', (newPage) => {
       browseFilters.page = newPage;
       loadBrowseRequests();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   } catch (err) {
-    showNotification(err.message || 'Failed to load requests', 'danger');
+    const container = document.getElementById('requests-grid');
+    if (container) {
+      const needsLogin = err.status === 401;
+      container.innerHTML = `
+        <div class="col-12">
+          <div class="alert ${needsLogin ? 'alert-warning' : 'alert-danger'} d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <span><i class="fa-solid ${needsLogin ? 'fa-lock' : 'fa-triangle-exclamation'} me-2"></i>${escapeHtml(needsLogin ? 'Sign in to browse community requests.' : (err.message || 'Failed to load requests'))}</span>
+            ${needsLogin ? '<a class="btn btn-primary btn-sm" href="../public pages/lumos-login.html">Sign in</a>' : ''}
+          </div>
+        </div>
+      `;
+    }
+    if (err.status !== 401) showNotification(err.message || 'Failed to load requests', 'danger');
   }
 };
 
@@ -320,11 +351,12 @@ const initBrowseRequestsPage = async () => {
   const container = document.getElementById('requests-grid');
   if (!container) return;
 
-  const isAdmin = auth.getUser()?.role === 'admin';
+      const isAdmin = auth.getUser()?.role === 'admin';
   const statusFilter = document.getElementById('statusFilter');
 
   if (statusFilter) {
     if (isAdmin) {
+      // Admin can filter by all statuses
       statusFilter.innerHTML = `
         <option value="">All Statuses</option>
         <option value="pending">Pending</option>
@@ -335,14 +367,20 @@ const initBrowseRequestsPage = async () => {
         <option value="cancelled">Cancelled</option>
       `;
     } else {
-      statusFilter.innerHTML = `
-        <option value="approved">Approved</option>
-      `;
-      browseFilters.status = 'approved';
+      // Non-admins only see approved; remove the filter control — backend enforces this anyway
+      if (statusFilter.closest('.filter-controls')) statusFilter.closest('.filter-controls').style.display = 'none';
+      else statusFilter.style.display = 'none';
+      browseFilters.status = '';  // Let backend default to approved for non-admins
     }
   }
 
-  // Setup category filter chips
+  if (!auth.isAuthenticated()) {
+    const grid = document.getElementById('requests-grid');
+    if (grid) grid.innerHTML = '<div class="col-12"><div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-3"><span><i class="fa-solid fa-lock me-2"></i>Sign in to browse community requests and offer help.</span><a class="btn btn-primary btn-sm" href="../public pages/lumos-login.html">Sign in</a></div></div>';
+    return;
+  }
+
+  // Category filter chips
   document.querySelectorAll('.filter-chip').forEach(chip => {
     chip.addEventListener('click', (e) => {
       e.preventDefault();
@@ -354,7 +392,7 @@ const initBrowseRequestsPage = async () => {
     });
   });
 
-  // Setup urgency and status dropdowns
+  // Urgency filter
   const urgencyFilter = document.getElementById('urgencyFilter');
   if (urgencyFilter) {
     urgencyFilter.addEventListener('change', () => {
@@ -364,7 +402,8 @@ const initBrowseRequestsPage = async () => {
     });
   }
 
-  if (statusFilter) {
+  // Status filter (admin only shown)
+  if (statusFilter && isAdmin) {
     statusFilter.addEventListener('change', () => {
       browseFilters.status = statusFilter.value;
       browseFilters.page = 1;
@@ -404,27 +443,45 @@ const initCreateRequestPage = () => {
 
     const formData = new FormData(form);
     const requestData = {
-      title: formData.get('title'),
+      title: formData.get('title')?.trim(),
       category: formData.get('category'),
       region: formData.get('region'),
-      description: formData.get('description'),
+      description: formData.get('description')?.trim(),
       urgency: formData.get('urgency') || 'medium',
-      contactPhone: formData.get('contact_phone') || null
+      contactPhone: formData.get('contact_phone')?.trim() || null
     };
 
+    // Client-side validation
+    if (!requestData.title) {
+      showNotification('Title is required.', 'danger');
+      return;
+    }
+    if (!requestData.category) {
+      showNotification('Please select a category.', 'danger');
+      return;
+    }
+    if (!requestData.region) {
+      showNotification('Please select a region.', 'danger');
+      return;
+    }
+    if (!requestData.description) {
+      showNotification('Description is required.', 'danger');
+      return;
+    }
+
     const submitBtn = form.querySelector('.submit-btn') || form.querySelector('button[type="submit"]');
-    const originalContent = submitBtn ? submitBtn.innerHTML : 'Submit';
+    const originalContent = submitBtn ? submitBtn.innerHTML : '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating...';
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Creating...';
     }
 
     try {
       await createRequest(requestData);
-      showNotification('Request created successfully!', 'success');
+      showNotification('Request created successfully! Waiting for admin approval.', 'success');
       setTimeout(() => {
-        window.location.href = 'Browse-Requests.html';
-      }, 1200);
+        window.location.href = 'Manage-Help-Requests-Dynamic.html';
+      }, 1500);
     } catch (err) {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -451,9 +508,14 @@ const initRequestDetailsPage = async () => {
   const params = new URLSearchParams(window.location.search);
   const requestId = params.get('id');
 
-  // Handle missing ?id= by redirecting to Browse-Requests
+  // Handle missing ?id= gracefully
   if (!requestId || !requestId.trim()) {
-    window.location.replace('Browse-Requests.html');
+    detailContainer.innerHTML = `
+      <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+        <i class="fa-solid fa-exclamation-triangle"></i>
+        <div>No request ID specified. <a href="Browse-Requests.html" class="alert-link">Browse all requests</a>.</div>
+      </div>
+    `;
     return;
   }
 
@@ -463,15 +525,26 @@ const initRequestDetailsPage = async () => {
   try {
     request = await fetchRequestById(requestId);
   } catch (err) {
-    showNotification(err.message || 'Request not found', 'danger');
-    setTimeout(() => {
-      window.location.replace('Browse-Requests.html');
-    }, 1500);
+    detailContainer.innerHTML = `
+      <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+        <i class="fa-solid fa-circle-xmark"></i>
+        <div>
+          <strong>${escapeHtml(err.message || 'Failed to load request')}</strong>
+          <div class="mt-2"><a href="Browse-Requests.html" class="btn btn-sm btn-outline-danger">Back to Requests</a></div>
+        </div>
+      </div>
+    `;
     return;
   }
 
   if (!request) {
-    window.location.replace('Browse-Requests.html');
+    detailContainer.innerHTML = `
+      <div class="alert alert-warning" role="alert">
+        <i class="fa-solid fa-exclamation-triangle"></i>
+        Request not found or is no longer available.
+        <div class="mt-2"><a href="Browse-Requests.html" class="btn btn-sm btn-outline-warning">Browse Requests</a></div>
+      </div>
+    `;
     return;
   }
 
@@ -484,13 +557,16 @@ const initRequestDetailsPage = async () => {
     day: 'numeric'
   });
 
+  // Can user offer help? Must be approved, authenticated, not the owner
+  const canOffer = request.status === 'approved' && currentUser && !isOwner;
+
   detailContainer.innerHTML = `
     <div class="request-detail-hero">
-      <img src="${PLACEHOLDER_SVG}" alt="${escapeHtml(request.title)}" class="detail-image w-100" style="max-height: 350px; object-fit: cover; border-radius: 12px;">
+      <img src="${PLACEHOLDER_SVG}" alt="${escapeHtml(request.title)}" class="detail-image w-100" style="max-height: 320px; object-fit: cover; border-radius: 12px;">
     </div>
 
     <div class="request-detail-content mt-4">
-      <div class="detail-header d-flex justify-content-between align-items-start mb-3">
+      <div class="detail-header d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
         <div>
           <h1 class="detail-title mb-1">${escapeHtml(request.title)}</h1>
           <p class="detail-meta text-muted">
@@ -498,35 +574,35 @@ const initRequestDetailsPage = async () => {
             <span class="ms-3"><i class="fa-solid fa-calendar"></i> ${escapeHtml(createdDate)}</span>
           </p>
         </div>
-        <div class="detail-badges">
+        <div class="detail-badges d-flex gap-2 flex-wrap">
           ${getStatusBadge(request.status)}
           ${getUrgencyBadge(request.urgency)}
         </div>
       </div>
 
       <div class="detail-info-grid row g-3 mb-4">
-        <div class="col-md-3">
-          <div class="p-3 border rounded">
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded h-100">
             <span class="text-muted d-block small">Category</span>
             <strong>${escapeHtml(request.category)}</strong>
           </div>
         </div>
-        <div class="col-md-3">
-          <div class="p-3 border rounded">
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded h-100">
             <span class="text-muted d-block small">Location</span>
             <strong>${escapeHtml(request.region)}, Egypt</strong>
           </div>
         </div>
-        <div class="col-md-3">
-          <div class="p-3 border rounded">
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded h-100">
             <span class="text-muted d-block small">Contact</span>
-            <strong>${request.contactPhone ? escapeHtml(request.contactPhone) : '<span class="text-muted">Hidden</span>'}</strong>
+            <strong>${request.contactPhone ? escapeHtml(request.contactPhone) : '<span class="text-muted fst-italic">Hidden</span>'}</strong>
           </div>
         </div>
-        <div class="col-md-3">
-          <div class="p-3 border rounded">
-            <span class="text-muted d-block small">Status</span>
-            <strong>${escapeHtml(request.status)}</strong>
+        <div class="col-6 col-md-3">
+          <div class="p-3 border rounded h-100">
+            <span class="text-muted d-block small">Offers</span>
+            <strong>${(request.offers || []).length} offer${(request.offers || []).length !== 1 ? 's' : ''}</strong>
           </div>
         </div>
       </div>
@@ -536,16 +612,46 @@ const initRequestDetailsPage = async () => {
         <p class="detail-description text-secondary" style="white-space: pre-line;">${escapeHtml(request.description)}</p>
       </div>
 
+      <!-- Offers section (owner + admin only) -->
       <div id="offers-container"></div>
 
-      <div class="detail-actions d-flex gap-3 mt-4">
+      <!-- Admin status control -->
+      ${isAdmin && !['completed', 'rejected', 'cancelled'].includes(request.status) ? `
+        <div class="detail-section mb-4 p-3 border rounded bg-light">
+          <h5 class="mb-3"><i class="fa-solid fa-shield-halved text-primary"></i> Admin Actions</h5>
+          <div class="d-flex gap-2 flex-wrap">
+            ${request.status !== 'approved' ? `<button class="btn btn-sm btn-success admin-status-btn" data-status="approved"><i class="fa-solid fa-check"></i> Approve</button>` : ''}
+            ${request.status !== 'in_progress' ? `<button class="btn btn-sm btn-info text-white admin-status-btn" data-status="in_progress"><i class="fa-solid fa-spinner"></i> In Progress</button>` : ''}
+            ${request.status !== 'completed' ? `<button class="btn btn-sm btn-primary admin-status-btn" data-status="completed"><i class="fa-solid fa-check-double"></i> Complete</button>` : ''}
+            <button class="btn btn-sm btn-danger admin-status-btn" data-status="rejected"><i class="fa-solid fa-xmark"></i> Reject</button>
+            <button class="btn btn-sm btn-secondary admin-status-btn" data-status="cancelled"><i class="fa-solid fa-ban"></i> Cancel</button>
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="detail-actions d-flex gap-3 mt-4 flex-wrap">
         <a href="Browse-Requests.html" class="btn btn-outline-secondary">
           <i class="fa-solid fa-arrow-left"></i> Back to Requests
         </a>
-        ${request.status === 'approved' && (!currentUser || currentUser.id !== request.userId) ? `
-          <button class="btn btn-primary" id="open-offer-modal-btn">
-            <i class="fa-solid fa-hand"></i> I Can Help
+        ${isOwner && ['pending', 'approved'].includes(request.status) ? `
+          <button class="btn btn-outline-info" id="edit-own-request-btn">
+            <i class="fa-solid fa-pen-to-square"></i> Edit Request
           </button>
+        ` : ''}
+        ${isOwner && request.status === 'pending' ? `
+          <button class="btn btn-outline-danger" id="delete-own-request-btn">
+            <i class="fa-solid fa-trash"></i> Delete Request
+          </button>
+        ` : ''}
+        ${canOffer ? `
+          <button class="btn btn-primary" id="open-offer-modal-btn">
+            <i class="fa-solid fa-hand-holding-heart"></i> I Can Help
+          </button>
+        ` : ''}
+        ${!currentUser && request.status === 'approved' ? `
+          <a href="../public pages/lumos-login.html?next=${encodeURIComponent(window.location.href)}" class="btn btn-primary">
+            <i class="fa-solid fa-hand-holding-heart"></i> Login to Help
+          </a>
         ` : ''}
       </div>
     </div>
@@ -555,33 +661,109 @@ const initRequestDetailsPage = async () => {
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="offerModalLabel">Offer Assistance</h5>
+            <h5 class="modal-title" id="offerModalLabel"><i class="fa-solid fa-hand-holding-heart text-primary me-2"></i>Offer Assistance</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
             <p class="text-muted small">Let the requester know how you can help fulfill this request.</p>
             <div id="offer-modal-error" class="alert alert-danger d-none"></div>
             <div class="mb-3">
-              <label for="offerMessage" class="form-label">Message (optional)</label>
-              <textarea class="form-control" id="offerMessage" rows="3" placeholder="I have the requested items and can deliver them..."></textarea>
+              <label for="offerMessage" class="form-label">Message <span class="text-muted">(optional)</span></label>
+              <textarea class="form-control" id="offerMessage" rows="3" placeholder="I have the requested items and can deliver them..." maxlength="500"></textarea>
+              <div class="form-text">Max 500 characters.</div>
             </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-primary" id="submit-offer-btn">Send Offer</button>
+            <button type="button" class="btn btn-primary" id="submit-offer-btn">
+              <i class="fa-solid fa-paper-plane"></i> Send Offer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Request Modal (owner) -->
+    <div class="modal fade" id="editOwnRequestModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Help Request</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editOwnRequestForm">
+              <div class="mb-3">
+                <label class="form-label">Title <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="editOwnTitle" value="${escapeHtml(request.title)}" required>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Category <span class="text-danger">*</span></label>
+                  <select class="form-select" id="editOwnCategory" required>
+                    <option value="Education" ${request.category === 'Education' ? 'selected' : ''}>Education</option>
+                    <option value="Food &amp; Essentials" ${request.category === 'Food & Essentials' ? 'selected' : ''}>Food &amp; Essentials</option>
+                    <option value="Clothing" ${request.category === 'Clothing' ? 'selected' : ''}>Clothing</option>
+                    <option value="Medical &amp; Healthcare" ${request.category === 'Medical & Healthcare' ? 'selected' : ''}>Medical &amp; Healthcare</option>
+                    <option value="Shelter &amp; Bedding" ${request.category === 'Shelter & Bedding' ? 'selected' : ''}>Shelter &amp; Bedding</option>
+                    <option value="Other" ${request.category === 'Other' ? 'selected' : ''}>Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Region <span class="text-danger">*</span></label>
+                  <select class="form-select" id="editOwnRegion" required>
+                    <option value="Alexandria" ${request.region === 'Alexandria' ? 'selected' : ''}>Alexandria</option>
+                    <option value="Cairo" ${request.region === 'Cairo' ? 'selected' : ''}>Cairo</option>
+                    <option value="Giza" ${request.region === 'Giza' ? 'selected' : ''}>Giza</option>
+                    <option value="Fayoum" ${request.region === 'Fayoum' ? 'selected' : ''}>Fayoum</option>
+                    <option value="Aswan" ${request.region === 'Aswan' ? 'selected' : ''}>Aswan</option>
+                    <option value="Luxor" ${request.region === 'Luxor' ? 'selected' : ''}>Luxor</option>
+                    <option value="Port Said" ${request.region === 'Port Said' ? 'selected' : ''}>Port Said</option>
+                    <option value="Suez" ${request.region === 'Suez' ? 'selected' : ''}>Suez</option>
+                    <option value="Other Region" ${request.region === 'Other Region' ? 'selected' : ''}>Other Region</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Urgency</label>
+                  <select class="form-select" id="editOwnUrgency">
+                    <option value="low" ${request.urgency === 'low' ? 'selected' : ''}>Low</option>
+                    <option value="medium" ${request.urgency === 'medium' ? 'selected' : ''}>Medium</option>
+                    <option value="high" ${request.urgency === 'high' ? 'selected' : ''}>High</option>
+                    <option value="critical" ${request.urgency === 'critical' ? 'selected' : ''}>Critical</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Contact Phone</label>
+                  <input type="tel" class="form-control" id="editOwnPhone" value="${escapeHtml(request.contactPhone || '')}">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Description <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="editOwnDescription" rows="4" required>${escapeHtml(request.description)}</textarea>
+              </div>
+              <div id="edit-own-error" class="alert alert-danger d-none"></div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveOwnRequestBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
           </div>
         </div>
       </div>
     </div>
   `;
 
-  // Offers list shown ONLY to the request owner or admin
+  // ---- Offers section (owner + admin only) ----
   if (isOwner || isAdmin) {
     const offersContainer = document.getElementById('offers-container');
     const offers = request.offers || [];
     let offersHtml = `
-      <div class="detail-section border-top pt-4">
-        <h3>Help Offers (${offers.length})</h3>
+      <div class="detail-section border-top pt-4 mb-4">
+        <h3>Help Offers <span class="badge bg-secondary">${offers.length}</span></h3>
     `;
 
     if (offers.length === 0) {
@@ -590,21 +772,26 @@ const initRequestDetailsPage = async () => {
       offersHtml += `<div class="list-group mt-3">`;
       offers.forEach(offer => {
         const offerDate = new Date(offer.createdAt).toLocaleDateString();
+        const statusClass = offer.status === 'accepted' ? 'success' : offer.status === 'declined' ? 'danger' : 'warning';
         offersHtml += `
-          <div class="list-group-item d-flex justify-content-between align-items-center">
-            <div>
-              <div class="fw-bold">${escapeHtml(offer.user?.name || 'Community Member')}</div>
-              <p class="mb-1 text-muted">${offer.message ? `"${escapeHtml(offer.message)}"` : '<em>No message attached</em>'}</p>
-              <small class="text-secondary">${escapeHtml(offerDate)}</small>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-${offer.status === 'accepted' ? 'success' : offer.status === 'declined' ? 'danger' : 'warning'}">
-                ${escapeHtml(offer.status)}
-              </span>
-              ${offer.status === 'pending' ? `
-                <button class="btn btn-sm btn-success offer-action-btn" data-offer-id="${offer.id}" data-status="accepted">Accept</button>
-                <button class="btn btn-sm btn-outline-danger offer-action-btn" data-offer-id="${offer.id}" data-status="declined">Decline</button>
-              ` : ''}
+          <div class="list-group-item" id="offer-item-${offer.id}">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div class="flex-grow-1">
+                <div class="fw-bold">${escapeHtml(offer.user?.name || 'Community Member')}</div>
+                <p class="mb-1 text-muted">${offer.message ? `"${escapeHtml(offer.message)}"` : '<em>No message attached</em>'}</p>
+                <small class="text-secondary"><i class="fa-regular fa-clock"></i> ${escapeHtml(offerDate)}</small>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="badge bg-${statusClass}">${escapeHtml(offer.status)}</span>
+                ${isOwner && offer.status === 'pending' ? `
+                  <button class="btn btn-sm btn-success offer-action-btn" data-offer-id="${offer.id}" data-status="accepted">
+                    <i class="fa-solid fa-check"></i> Accept
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger offer-action-btn" data-offer-id="${offer.id}" data-status="declined">
+                    <i class="fa-solid fa-xmark"></i> Decline
+                  </button>
+                ` : ''}
+              </div>
             </div>
           </div>
         `;
@@ -614,23 +801,49 @@ const initRequestDetailsPage = async () => {
     offersHtml += `</div>`;
     offersContainer.innerHTML = offersHtml;
 
-    // Attach offer action listeners
+    // Offer accept/decline handlers
     offersContainer.querySelectorAll('.offer-action-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const offerId = btn.dataset.offerId;
         const newStatus = btn.dataset.status;
+        const item = document.getElementById(`offer-item-${offerId}`);
+        btn.disabled = true;
         try {
           await updateOfferStatus(offerId, newStatus);
-          showNotification(`Offer ${newStatus}`, 'success');
-          setTimeout(() => initRequestDetailsPage(), 800);
+          showNotification(`Offer ${newStatus} successfully`, 'success');
+          // Refresh the page section
+          setTimeout(() => initRequestDetailsPage(), 600);
         } catch (err) {
+          btn.disabled = false;
           showNotification(err.message || 'Failed to update offer', 'danger');
         }
       });
     });
   }
 
-  // Setup Offer Modal
+  // ---- Admin status buttons ----
+  detailContainer.querySelectorAll('.admin-status-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const newStatus = btn.dataset.status;
+      if (['rejected', 'cancelled'].includes(newStatus)) {
+        if (!confirm(`Are you sure you want to ${newStatus === 'rejected' ? 'reject' : 'cancel'} this request?`)) return;
+      }
+      btn.disabled = true;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+      try {
+        await updateRequestStatus(requestId, newStatus);
+        showNotification(`Request status updated to "${newStatus}"`, 'success');
+        setTimeout(() => initRequestDetailsPage(), 600);
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        showNotification(err.message || 'Failed to update status', 'danger');
+      }
+    });
+  });
+
+  // ---- Offer modal ----
   const openOfferBtn = document.getElementById('open-offer-modal-btn');
   if (openOfferBtn) {
     openOfferBtn.addEventListener('click', () => {
@@ -644,24 +857,86 @@ const initRequestDetailsPage = async () => {
   const submitOfferBtn = document.getElementById('submit-offer-btn');
   if (submitOfferBtn) {
     submitOfferBtn.addEventListener('click', async () => {
-      const message = document.getElementById('offerMessage')?.value;
+      const message = document.getElementById('offerMessage')?.value?.trim();
       const errBox = document.getElementById('offer-modal-error');
       errBox.classList.add('d-none');
       submitOfferBtn.disabled = true;
-      submitOfferBtn.textContent = 'Sending...';
+      submitOfferBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Sending...';
 
       try {
-        await createOffer(requestId, message);
-        showNotification('Offer submitted successfully! Thank you for helping.', 'success');
+        await createOffer(requestId, message || null);
+        showNotification('Offer submitted! Thank you for helping.', 'success');
         const modalEl = document.getElementById('offerModal');
         const bsModal = bootstrap.Modal.getInstance(modalEl);
         if (bsModal) bsModal.hide();
-        setTimeout(() => initRequestDetailsPage(), 800);
+        setTimeout(() => initRequestDetailsPage(), 600);
       } catch (err) {
         submitOfferBtn.disabled = false;
-        submitOfferBtn.textContent = 'Send Offer';
+        submitOfferBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Offer';
         errBox.textContent = err.message || 'Failed to submit offer';
         errBox.classList.remove('d-none');
+      }
+    });
+  }
+
+  // ---- Edit own request modal ----
+  const editOwnBtn = document.getElementById('edit-own-request-btn');
+  if (editOwnBtn) {
+    const editModalEl = document.getElementById('editOwnRequestModal');
+    const editModal = new bootstrap.Modal(editModalEl);
+    editOwnBtn.addEventListener('click', () => editModal.show());
+
+    const saveBtn = document.getElementById('saveOwnRequestBtn');
+    const errBox = document.getElementById('edit-own-error');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', async () => {
+        const payload = {
+          title: document.getElementById('editOwnTitle').value.trim(),
+          category: document.getElementById('editOwnCategory').value,
+          region: document.getElementById('editOwnRegion').value,
+          urgency: document.getElementById('editOwnUrgency').value,
+          contactPhone: document.getElementById('editOwnPhone').value.trim() || null,
+          description: document.getElementById('editOwnDescription').value.trim()
+        };
+
+        if (!payload.title || !payload.description) {
+          errBox.textContent = 'Title and Description are required.';
+          errBox.classList.remove('d-none');
+          return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving...';
+        errBox.classList.add('d-none');
+
+        try {
+          await updateRequest(requestId, payload);
+          showNotification('Request updated successfully', 'success');
+          editModal.hide();
+          setTimeout(() => initRequestDetailsPage(), 600);
+        } catch (err) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
+          errBox.textContent = err.message || 'Failed to update request';
+          errBox.classList.remove('d-none');
+        }
+      });
+    }
+  }
+
+  // ---- Delete own request button ----
+  const deleteOwnBtn = document.getElementById('delete-own-request-btn');
+  if (deleteOwnBtn) {
+    deleteOwnBtn.addEventListener('click', async () => {
+      if (!confirm('Are you sure you want to delete this request? This cannot be undone.')) return;
+      deleteOwnBtn.disabled = true;
+      try {
+        await deleteRequest(requestId);
+        showNotification('Request deleted.', 'success');
+        setTimeout(() => { window.location.href = 'Manage-Help-Requests-Dynamic.html'; }, 1000);
+      } catch (err) {
+        deleteOwnBtn.disabled = false;
+        showNotification(err.message || 'Failed to delete request', 'danger');
       }
     });
   }
@@ -671,16 +946,47 @@ const initRequestDetailsPage = async () => {
 // Manage Requests Page (My Requests)
 // ==========================================
 
+let manageFilters = {
+  page: 1,
+  limit: 10,
+  search: '',
+  status: ''
+};
+
 const initManageRequestsPage = async () => {
   const container = document.getElementById('my-requests-container');
   if (!container) return;
 
   if (!auth.requireAuth()) return;
 
+  const isAdmin = auth.getUser()?.role === 'admin';
+
+  // Setup search handler
+  const searchInput = document.querySelector('.donation-search input[type="search"]');
+  if (searchInput && !searchInput.dataset.listenerAttached) {
+    searchInput.dataset.listenerAttached = 'true';
+    let timeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        manageFilters.search = e.target.value.trim();
+        manageFilters.page = 1;
+        loadMyRequests();
+      }, 350);
+    });
+  }
+
+  loadMyRequests();
+};
+
+const loadMyRequests = async () => {
+  const container = document.getElementById('my-requests-container');
+  if (!container) return;
+
   showLoadingState('my-requests-container');
 
   try {
-    const data = await fetchMyRequests();
+    const data = await fetchMyRequests(manageFilters);
     const requests = data.items || [];
     const isAdmin = auth.getUser()?.role === 'admin';
 
@@ -691,7 +997,7 @@ const initManageRequestsPage = async () => {
           <h4 class="text-muted mt-3">You have no requests yet</h4>
           <p class="text-secondary">When you submit help requests, they will appear here.</p>
           <a href="Create-Request.html" class="btn btn-primary mt-2">
-            <i class="fa-solid fa-plus"></i> Create Request
+            <i class="fa-solid fa-plus"></i> Create a Request
           </a>
         </div>
       `;
@@ -707,12 +1013,18 @@ const initManageRequestsPage = async () => {
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                   <div class="flex-grow-1">
                     <h5 class="card-title mb-1">${escapeHtml(request.title)}</h5>
-                    <p class="card-text text-secondary mb-2">${escapeHtml(request.description.substring(0, 150))}${request.description.length > 150 ? '...' : ''}</p>
+                    <p class="card-text text-secondary mb-2">${escapeHtml(request.description.substring(0, 160))}${request.description.length > 160 ? '...' : ''}</p>
                     <small class="text-muted">
                       <i class="fa-solid fa-location-dot"></i> ${escapeHtml(request.region)} &bull;
                       <i class="fa-solid fa-tag"></i> ${escapeHtml(request.category)} &bull;
-                      ${getUrgencyBadge(request.urgency)}
+                      ${getUrgencyBadge(request.urgency)} &bull;
+                      <i class="fa-regular fa-clock"></i> ${new Date(request.createdAt).toLocaleDateString()}
                     </small>
+                    ${(request.offers && request.offers.length > 0) ? `
+                      <div class="mt-1">
+                        <small class="text-primary"><i class="fa-solid fa-hand-holding-heart"></i> ${request.offers.length} offer(s)</small>
+                      </div>
+                    ` : ''}
                   </div>
                   <div>
                     ${getStatusBadge(request.status)}
@@ -743,15 +1055,15 @@ const initManageRequestsPage = async () => {
                   ${isAdmin ? `
                     <div class="dropdown">
                       <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                        Status
+                        <i class="fa-solid fa-shield-halved"></i> Status
                       </button>
                       <ul class="dropdown-menu">
-                        <li><a class="dropdown-item admin-status-action" data-id="${request.id}" data-status="approved">Approve</a></li>
-                        <li><a class="dropdown-item admin-status-action" data-id="${request.id}" data-status="in_progress">In Progress</a></li>
-                        <li><a class="dropdown-item admin-status-action" data-id="${request.id}" data-status="completed">Complete</a></li>
+                        ${request.status !== 'approved' ? `<li><a class="dropdown-item admin-status-action text-success" data-id="${request.id}" data-status="approved" href="#"><i class="fa-solid fa-check"></i> Approve</a></li>` : ''}
+                        ${request.status !== 'in_progress' ? `<li><a class="dropdown-item admin-status-action text-info" data-id="${request.id}" data-status="in_progress" href="#"><i class="fa-solid fa-spinner"></i> In Progress</a></li>` : ''}
+                        ${request.status !== 'completed' ? `<li><a class="dropdown-item admin-status-action text-primary" data-id="${request.id}" data-status="completed" href="#"><i class="fa-solid fa-check-double"></i> Complete</a></li>` : ''}
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item admin-status-action text-danger" data-id="${request.id}" data-status="rejected">Reject</a></li>
-                        <li><a class="dropdown-item admin-status-action text-secondary" data-id="${request.id}" data-status="cancelled">Cancel</a></li>
+                        <li><a class="dropdown-item admin-status-action text-danger" data-id="${request.id}" data-status="rejected" href="#"><i class="fa-solid fa-xmark"></i> Reject</a></li>
+                        <li><a class="dropdown-item admin-status-action text-secondary" data-id="${request.id}" data-status="cancelled" href="#"><i class="fa-solid fa-ban"></i> Cancel</a></li>
                       </ul>
                     </div>
                   ` : ''}
@@ -762,36 +1074,46 @@ const initManageRequestsPage = async () => {
         `).join('')}
       </div>
 
-      <!-- Edit Modal -->
+      <!-- Edit Request Modal -->
       <div class="modal fade" id="editRequestModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title">Edit Help Request</h5>
+              <h5 class="modal-title"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Help Request</h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
               <form id="editRequestForm">
                 <input type="hidden" id="editRequestId">
                 <div class="mb-3">
-                  <label class="form-label">Title</label>
+                  <label class="form-label">Title <span class="text-danger">*</span></label>
                   <input type="text" class="form-control" id="editTitle" required>
                 </div>
                 <div class="row">
                   <div class="col-md-6 mb-3">
-                    <label class="form-label">Category</label>
+                    <label class="form-label">Category <span class="text-danger">*</span></label>
                     <select class="form-select" id="editCategory" required>
                       <option value="Education">Education</option>
-                      <option value="Food & Essentials">Food & Essentials</option>
+                      <option value="Food & Essentials">Food &amp; Essentials</option>
                       <option value="Clothing">Clothing</option>
-                      <option value="Medical & Healthcare">Medical & Healthcare</option>
-                      <option value="Shelter & Bedding">Shelter & Bedding</option>
+                      <option value="Medical & Healthcare">Medical &amp; Healthcare</option>
+                      <option value="Shelter & Bedding">Shelter &amp; Bedding</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
                   <div class="col-md-6 mb-3">
-                    <label class="form-label">Region</label>
-                    <input type="text" class="form-control" id="editRegion" required>
+                    <label class="form-label">Region <span class="text-danger">*</span></label>
+                    <select class="form-select" id="editRegion" required>
+                      <option value="Alexandria">Alexandria</option>
+                      <option value="Cairo">Cairo</option>
+                      <option value="Giza">Giza</option>
+                      <option value="Fayoum">Fayoum</option>
+                      <option value="Aswan">Aswan</option>
+                      <option value="Luxor">Luxor</option>
+                      <option value="Port Said">Port Said</option>
+                      <option value="Suez">Suez</option>
+                      <option value="Other Region">Other Region</option>
+                    </select>
                   </div>
                 </div>
                 <div class="row">
@@ -806,60 +1128,77 @@ const initManageRequestsPage = async () => {
                   </div>
                   <div class="col-md-6 mb-3">
                     <label class="form-label">Contact Phone</label>
-                    <input type="text" class="form-control" id="editPhone">
+                    <input type="tel" class="form-control" id="editPhone" placeholder="Optional">
                   </div>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label">Description</label>
+                  <label class="form-label">Description <span class="text-danger">*</span></label>
                   <textarea class="form-control" id="editDescription" rows="4" required></textarea>
                 </div>
+                <div id="editFormError" class="alert alert-danger d-none"></div>
               </form>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-              <button type="button" class="btn btn-primary" id="saveEditRequestBtn">Save Changes</button>
+              <button type="button" class="btn btn-primary" id="saveEditRequestBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
             </div>
           </div>
         </div>
       </div>
     `;
 
-    // Attach listeners
-    // Delete
+    // ---- Pagination ----
+    if (data.totalPages > 1) {
+      const paginationWrapper = document.createElement('div');
+      paginationWrapper.id = 'my-requests-pagination';
+      container.appendChild(paginationWrapper);
+      renderManagePagination(data.page, data.totalPages);
+    }
+
+    // ---- Delete handlers ----
     container.querySelectorAll('.delete-request-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.id;
-        if (confirm('Are you sure you want to delete this pending request?')) {
-          try {
-            await deleteRequest(id);
-            showNotification('Request deleted successfully', 'success');
-            initManageRequestsPage();
-          } catch (err) {
-            showNotification(err.message || 'Failed to delete request', 'danger');
-          }
+        if (!confirm('Delete this pending request? This cannot be undone.')) return;
+        btn.disabled = true;
+        try {
+          await deleteRequest(id);
+          showNotification('Request deleted successfully.', 'success');
+          loadMyRequests();
+        } catch (err) {
+          btn.disabled = false;
+          showNotification(err.message || 'Failed to delete request', 'danger');
         }
       });
     });
 
-    // Admin status action
+    // ---- Admin status handlers ----
     container.querySelectorAll('.admin-status-action').forEach(btn => {
-      btn.addEventListener('click', async () => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
         const id = btn.dataset.id;
         const status = btn.dataset.status;
+        if (['rejected', 'cancelled'].includes(status)) {
+          if (!confirm(`${status === 'rejected' ? 'Reject' : 'Cancel'} this request?`)) return;
+        }
         try {
           await updateRequestStatus(id, status);
-          showNotification(`Request status updated to ${status}`, 'success');
-          initManageRequestsPage();
+          showNotification(`Request status updated to "${status}"`, 'success');
+          loadMyRequests();
         } catch (err) {
           showNotification(err.message || 'Failed to update status', 'danger');
         }
       });
     });
 
-    // Edit Modal
+    // ---- Edit modal ----
     const editModalEl = document.getElementById('editRequestModal');
     let editBsModal = null;
-    if (editModalEl) editBsModal = new bootstrap.Modal(editModalEl);
+    if (editModalEl) {
+      editBsModal = bootstrap.Modal.getOrCreateInstance(editModalEl);
+    }
 
     container.querySelectorAll('.edit-request-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -870,41 +1209,86 @@ const initManageRequestsPage = async () => {
         document.getElementById('editUrgency').value = btn.dataset.urgency;
         document.getElementById('editPhone').value = btn.dataset.phone;
         document.getElementById('editDescription').value = btn.dataset.description;
+        document.getElementById('editFormError').classList.add('d-none');
         if (editBsModal) editBsModal.show();
       });
     });
 
     const saveEditBtn = document.getElementById('saveEditRequestBtn');
+    const editFormError = document.getElementById('editFormError');
     if (saveEditBtn) {
       saveEditBtn.addEventListener('click', async () => {
         const id = document.getElementById('editRequestId').value;
+        const title = document.getElementById('editTitle').value.trim();
+        const description = document.getElementById('editDescription').value.trim();
+
+        if (!title || !description) {
+          editFormError.textContent = 'Title and Description cannot be empty.';
+          editFormError.classList.remove('d-none');
+          return;
+        }
+
         const payload = {
-          title: document.getElementById('editTitle').value.trim(),
+          title,
           category: document.getElementById('editCategory').value,
-          region: document.getElementById('editRegion').value.trim(),
+          region: document.getElementById('editRegion').value,
           urgency: document.getElementById('editUrgency').value,
           contactPhone: document.getElementById('editPhone').value.trim() || null,
-          description: document.getElementById('editDescription').value.trim()
+          description
         };
 
         saveEditBtn.disabled = true;
-        saveEditBtn.textContent = 'Saving...';
+        saveEditBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving...';
+        editFormError.classList.add('d-none');
+
         try {
           await updateRequest(id, payload);
-          showNotification('Request updated successfully', 'success');
+          showNotification('Request updated successfully.', 'success');
           if (editBsModal) editBsModal.hide();
-          initManageRequestsPage();
+          loadMyRequests();
         } catch (err) {
           saveEditBtn.disabled = false;
-          saveEditBtn.textContent = 'Save Changes';
-          showNotification(err.message || 'Failed to update request', 'danger');
+          saveEditBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
+          editFormError.textContent = err.message || 'Failed to update request';
+          editFormError.classList.remove('d-none');
         }
       });
     }
 
   } catch (err) {
-    showNotification(err.message || 'Failed to load your requests', 'danger');
+    container.innerHTML = `
+      <div class="alert alert-danger">
+        <i class="fa-solid fa-exclamation-triangle"></i>
+        ${escapeHtml(err.message || 'Failed to load your requests')}
+      </div>
+    `;
   }
+};
+
+const renderManagePagination = (page, totalPages) => {
+  const wrapper = document.getElementById('my-requests-pagination');
+  if (!wrapper) return;
+
+  let html = `<nav class="d-flex justify-content-center mt-3" aria-label="My requests navigation"><ul class="pagination pagination-sm mb-0">`;
+  html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}"><button class="page-link" data-page="${page - 1}">« Prev</button></li>`;
+  for (let i = 1; i <= totalPages; i++) {
+    html += `<li class="page-item ${i === page ? 'active' : ''}"><button class="page-link" data-page="${i}">${i}</button></li>`;
+  }
+  html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}"><button class="page-link" data-page="${page + 1}">Next »</button></li>`;
+  html += `</ul></nav>`;
+  wrapper.innerHTML = html;
+
+  wrapper.querySelectorAll('.page-link').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const newPage = parseInt(btn.dataset.page, 10);
+      if (newPage && newPage !== page && newPage >= 1 && newPage <= totalPages) {
+        manageFilters.page = newPage;
+        loadMyRequests();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
 };
 
 // ==========================================
@@ -914,31 +1298,37 @@ const initManageRequestsPage = async () => {
 let adminFilters = {
   page: 1,
   limit: 20,
-  status: '',
+  status: 'pending',
   search: ''
 };
 
 const initAdminManagePage = async () => {
   const container = document.getElementById('admin-requests-container') || document.querySelector('.page-content');
-  if (!container || !window.location.pathname.includes('admin-manage')) return;
+  if (!container) return;
+  if (!window.location.pathname.includes('admin-manage')) return;
 
   if (!auth.requireRole('admin')) return;
 
   container.innerHTML = `
     <div id="notification-container"></div>
+
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
       <div>
-        <h2>Admin - Manage Help Requests</h2>
-        <p class="text-muted">Review, approve, reject, and monitor all platform help requests.</p>
+        <h2><i class="fa-solid fa-shield-halved text-primary me-2"></i>Admin — Manage Help Requests</h2>
+        <p class="text-muted mb-0">Review, approve, reject, and monitor all platform help requests.</p>
       </div>
+      <span class="text-muted small" id="adminTotalCount"></span>
     </div>
 
     <!-- Filters -->
     <div class="card mb-4 shadow-sm">
       <div class="card-body">
         <div class="row g-2 align-items-center">
-          <div class="col-md-4">
-            <input type="text" id="adminSearchInput" class="form-control" placeholder="Search requests...">
+          <div class="col-md-5">
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input type="text" id="adminSearchInput" class="form-control" placeholder="Search by title, description, category...">
+            </div>
           </div>
           <div class="col-md-4">
             <select id="adminStatusSelect" class="form-select">
@@ -951,8 +1341,14 @@ const initAdminManagePage = async () => {
               <option value="cancelled">Cancelled</option>
             </select>
           </div>
-          <div class="col-md-4 text-end">
-            <span class="text-muted small" id="adminTotalCount"></span>
+          <div class="col-md-3">
+            <select id="adminUrgencySelect" class="form-select">
+              <option value="">All Urgencies</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
           </div>
         </div>
       </div>
@@ -960,33 +1356,36 @@ const initAdminManagePage = async () => {
 
     <div id="admin-table-container">
       <div class="text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
       </div>
     </div>
-  `;
 
-  adminFilters.status = 'pending';
+    <div id="admin-pagination-container" class="d-flex justify-content-center mt-3"></div>
+  `;
 
   const loadAdminRequests = async () => {
     const tableContainer = document.getElementById('admin-table-container');
     tableContainer.innerHTML = `
       <div class="text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
       </div>
     `;
 
     try {
       const data = await fetchRequests(adminFilters);
       const requests = data.items || [];
-      document.getElementById('adminTotalCount').textContent = `Total: ${data.total || 0} requests`;
+      const totalEl = document.getElementById('adminTotalCount');
+      if (totalEl) totalEl.textContent = `${data.total || 0} request${data.total !== 1 ? 's' : ''} found`;
 
       if (requests.length === 0) {
         tableContainer.innerHTML = `
-          <div class="card p-5 text-center text-muted">
+          <div class="card p-5 text-center text-muted shadow-sm">
             <i class="fa-solid fa-circle-check fs-1 text-success mb-3"></i>
-            <h5>No requests matching filters</h5>
+            <h5>No requests match the current filters</h5>
+            <p class="mb-0 small">Try a different status or clear the search.</p>
           </div>
         `;
+        document.getElementById('admin-pagination-container').innerHTML = '';
         return;
       }
 
@@ -995,9 +1394,8 @@ const initAdminManagePage = async () => {
           <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
               <tr>
-                <th>ID</th>
-                <th>Title</th>
-                <th>User</th>
+                <th style="width:50px">ID</th>
+                <th>Title / User</th>
                 <th>Category</th>
                 <th>Region</th>
                 <th>Urgency</th>
@@ -1009,15 +1407,17 @@ const initAdminManagePage = async () => {
             <tbody>
               ${requests.map(req => `
                 <tr>
-                  <td><strong>#${req.id}</strong></td>
+                  <td><strong class="text-muted">#${req.id}</strong></td>
                   <td>
-                    <a href="Request-Details.html?id=${req.id}" class="fw-bold text-decoration-none">
-                      ${escapeHtml(req.title)}
-                    </a>
+                    <div class="fw-semibold">
+                      <a href="Request-Details.html?id=${req.id}" class="text-decoration-none text-dark">
+                        ${escapeHtml(req.title)}
+                      </a>
+                    </div>
+                    <small class="text-muted"><i class="fa-solid fa-user"></i> ${escapeHtml(req.user?.name || 'Anonymous')}</small>
                   </td>
-                  <td>${escapeHtml(req.user?.name || 'Anonymous')}</td>
                   <td><span class="badge bg-light text-dark border">${escapeHtml(req.category)}</span></td>
-                  <td>${escapeHtml(req.region)}</td>
+                  <td><small>${escapeHtml(req.region)}</small></td>
                   <td>${getUrgencyBadge(req.urgency)}</td>
                   <td>${getStatusBadge(req.status)}</td>
                   <td><small class="text-muted">${new Date(req.createdAt).toLocaleDateString()}</small></td>
@@ -1026,13 +1426,13 @@ const initAdminManagePage = async () => {
                       <a href="Request-Details.html?id=${req.id}" class="btn btn-outline-secondary" title="View Details">
                         <i class="fa-solid fa-eye"></i>
                       </a>
-                      ${req.status !== 'approved' ? `
-                        <button class="btn btn-outline-success admin-quick-approve" data-id="${req.id}" title="Approve Request">
-                          <i class="fa-solid fa-check"></i>
-                        </button>
-                      ` : ''}
-                      ${req.status !== 'rejected' ? `
-                        <button class="btn btn-outline-danger admin-quick-reject" data-id="${req.id}" title="Reject Request">
+                      ${!['completed', 'rejected', 'cancelled'].includes(req.status) ? `
+                        ${req.status !== 'approved' ? `
+                          <button class="btn btn-outline-success admin-quick-approve" data-id="${req.id}" title="Approve">
+                            <i class="fa-solid fa-check"></i>
+                          </button>
+                        ` : ''}
+                        <button class="btn btn-outline-danger admin-quick-reject" data-id="${req.id}" title="Reject">
                           <i class="fa-solid fa-xmark"></i>
                         </button>
                       ` : ''}
@@ -1045,42 +1445,87 @@ const initAdminManagePage = async () => {
         </div>
       `;
 
-      // Attach action handlers
+      // Pagination
+      const paginationContainer = document.getElementById('admin-pagination-container');
+      if (data.totalPages > 1) {
+        let pHtml = `<nav aria-label="Admin requests navigation"><ul class="pagination pagination-sm mb-0">`;
+        pHtml += `<li class="page-item ${data.page <= 1 ? 'disabled' : ''}"><button class="page-link" data-page="${data.page - 1}">« Prev</button></li>`;
+        for (let i = 1; i <= data.totalPages; i++) {
+          pHtml += `<li class="page-item ${i === data.page ? 'active' : ''}"><button class="page-link" data-page="${i}">${i}</button></li>`;
+        }
+        pHtml += `<li class="page-item ${data.page >= data.totalPages ? 'disabled' : ''}"><button class="page-link" data-page="${data.page + 1}">Next »</button></li>`;
+        pHtml += `</ul></nav>`;
+        paginationContainer.innerHTML = pHtml;
+        paginationContainer.querySelectorAll('.page-link').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const newPage = parseInt(btn.dataset.page, 10);
+            if (newPage && newPage !== data.page && newPage >= 1 && newPage <= data.totalPages) {
+              adminFilters.page = newPage;
+              loadAdminRequests();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      } else {
+        paginationContainer.innerHTML = '';
+      }
+
+      // Approve handlers
       tableContainer.querySelectorAll('.admin-quick-approve').forEach(btn => {
         btn.addEventListener('click', async () => {
+          btn.disabled = true;
           try {
             await updateRequestStatus(btn.dataset.id, 'approved');
             showNotification(`Request #${btn.dataset.id} approved`, 'success');
             loadAdminRequests();
           } catch (err) {
+            btn.disabled = false;
             showNotification(err.message || 'Failed to approve', 'danger');
           }
         });
       });
 
+      // Reject handlers
       tableContainer.querySelectorAll('.admin-quick-reject').forEach(btn => {
         btn.addEventListener('click', async () => {
-          if (confirm(`Are you sure you want to reject request #${btn.dataset.id}?`)) {
-            try {
-              await updateRequestStatus(btn.dataset.id, 'rejected');
-              showNotification(`Request #${btn.dataset.id} rejected`, 'success');
-              loadAdminRequests();
-            } catch (err) {
-              showNotification(err.message || 'Failed to reject', 'danger');
-            }
+          if (!confirm(`Reject request #${btn.dataset.id}?`)) return;
+          btn.disabled = true;
+          try {
+            await updateRequestStatus(btn.dataset.id, 'rejected');
+            showNotification(`Request #${btn.dataset.id} rejected`, 'success');
+            loadAdminRequests();
+          } catch (err) {
+            btn.disabled = false;
+            showNotification(err.message || 'Failed to reject', 'danger');
           }
         });
       });
 
     } catch (err) {
-      tableContainer.innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message || 'Error loading requests')}</div>`;
+      tableContainer.innerHTML = `
+        <div class="alert alert-danger">
+          <i class="fa-solid fa-exclamation-triangle me-2"></i>
+          ${escapeHtml(err.message || 'Error loading requests')}
+        </div>
+      `;
     }
   };
 
+  // Wire up filters
   const statusSelect = document.getElementById('adminStatusSelect');
   if (statusSelect) {
     statusSelect.addEventListener('change', () => {
       adminFilters.status = statusSelect.value;
+      adminFilters.page = 1;
+      loadAdminRequests();
+    });
+  }
+
+  const urgencySelect = document.getElementById('adminUrgencySelect');
+  if (urgencySelect) {
+    urgencySelect.addEventListener('change', () => {
+      adminFilters.urgency = urgencySelect.value;
       adminFilters.page = 1;
       loadAdminRequests();
     });
@@ -1125,12 +1570,6 @@ const updateTopNav = () => {
     `;
   }
 
-  if (currentPath.includes('Request-Details')) {
-    navHtml += `
-      <a href="#" class="active" onclick="return false;">Request Details</a>
-    `;
-  }
-
   topNav.innerHTML = navHtml;
 };
 
@@ -1155,6 +1594,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Expose public API
 window.RequestsAPI = {
   fetchRequests,
   fetchMyRequests,

@@ -153,3 +153,5 @@ generated/
 
 .kiro/
 .cursor/
+.claude/
+.vscode/

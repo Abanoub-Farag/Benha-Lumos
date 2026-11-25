@@ -446,24 +446,49 @@
     </aside>
   </main>
 
-  <script src="../../js/api.js"></script>
-  <script src="../../js/auth.js"></script>
   <script>
     (function () {
       var $ = function (id) { return document.getElementById(id) };
       var f = $("f"), emailEl = $("email"), pwEl = $("pw"), btn = $("submit"), banner = $("banner");
       var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-      // Check if already logged in
-      if (auth.isAuthenticated()) {
-        $("formView").classList.add("hidden");
-        $("doneView").classList.remove("hidden");
-      }
+      var API_BASE_URL = (window.LUMOS_CONFIG && window.LUMOS_CONFIG.API_BASE_URL)
+        || (location.hostname !== "localhost" && location.hostname !== "127.0.0.1"
+          ? location.protocol + "//" + location.hostname + ":5000/api"
+          : "http://localhost:5000/api");
 
       function redirectTarget() {
         var n = new URLSearchParams(location.search).get("next");
-        return (n && /^\/(?!\/)[^\s\\]*$/.test(n)) ? n : "../requests/Browse-Requests.html";
+        if (!n || /[\\\r\n]/.test(n)) return new URL("../requests/Browse-Requests.html", location.href).href;
+        var target;
+        try { target = new URL(n, location.href); }
+        catch (error) { return new URL("../requests/Browse-Requests.html", location.href).href; }
+        if (target.origin !== location.origin || !target.pathname.startsWith("/html/")) {
+          return new URL("../requests/Browse-Requests.html", location.href).href;
+        }
+        return target.href;
       }
+
+      function hasValidStoredSession() {
+        var token = localStorage.getItem("token");
+        if (!token) return false;
+        try {
+          var payloadPart = token.split(".")[1];
+          if (!payloadPart) return true;
+          var payload = JSON.parse(atob(payloadPart.replace(/-/g, "+").replace(/_/g, "/")));
+          if (payload.exp && payload.exp * 1000 <= Date.now()) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            return false;
+          }
+        } catch (error) {
+          // The backend remains the authority for token validation.
+        }
+        return true;
+      }
+
+      // Clear expired JWTs, but don't redirect based only on a saved token. A revoked
+      // or stale token can otherwise bounce between this page and a protected page.
+      hasValidStoredSession();
 
       $("eye").addEventListener("click", function () {
         var show = pwEl.type === "password";
@@ -492,14 +517,31 @@
         btn.textContent = "Logging in…";
 
         try {
-          await auth.login(emailEl.value.trim(), pwEl.value);
+          var response = await fetch(API_BASE_URL + "/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: emailEl.value.trim(), password: pwEl.value })
+          });
+          var result;
+          try { result = await response.json(); }
+          catch (parseError) { result = null; }
+          if (!response.ok) throw new Error((result && result.message) || "Email or password is incorrect.");
+
+          var data = result && result.data;
+          if (!data || !data.token || !data.user) throw new Error("The server returned an incomplete login response.");
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("user", JSON.stringify({
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            role: data.user.role
+          }));
           btn.disabled = false;
           btn.textContent = "Log in";
           pwEl.value = "";
 
-          var next = new URLSearchParams(location.search).get("next");
-          if (next) {
-            window.location.href = next;
+          if (new URLSearchParams(location.search).has("next")) {
+            window.location.href = redirectTarget();
             return;
           }
 
@@ -508,7 +550,9 @@
         } catch (err) {
           btn.disabled = false;
           btn.textContent = "Log in";
-          banner.textContent = err.message || "Email or password is incorrect.";
+          banner.textContent = err instanceof TypeError
+            ? "Could not reach the Lumos server. Check that the backend is running and try again."
+            : (err.message || "Email or password is incorrect.");
           banner.classList.remove("hidden");
           pwEl.value = "";
           pwEl.focus();
@@ -517,7 +561,17 @@
 
       $("logout").addEventListener("click", async function (e) {
         e.preventDefault();
-        await auth.logout();
+        var token = localStorage.getItem("token");
+        try {
+          if (token) await fetch(API_BASE_URL + "/auth/logout", {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token }
+          });
+        } catch (error) {
+          // Clear local session even if the API is unavailable.
+        }
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
         $("doneView").classList.add("hidden");
         $("formView").classList.remove("hidden");
         emailEl.value = "";
@@ -525,6 +579,9 @@
       });
     })();
   </script>
+  <script src="../../js/api.js?v=20261125-auth3"></script>
+  <script src="../../js/auth.js?v=20261125-auth3"></script>
+  <script src="../../js/app.js?v=20261125-auth3" defer></script>
 </body>
 
 </html>

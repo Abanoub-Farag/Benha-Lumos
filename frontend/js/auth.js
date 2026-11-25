@@ -21,7 +21,7 @@ const auth = {
    * @returns {string | null}
    */
   getToken() {
-    return localStorage.getItem('token');
+    return typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
   },
 
   /**
@@ -29,7 +29,21 @@ const auth = {
    * @returns {boolean}
    */
   isAuthenticated() {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) return false;
+    try {
+      const payload = token.split('.')[1];
+      if (!payload) return true; // Let the API validate opaque/non-JWT tokens.
+      const claims = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+      if (claims.exp && claims.exp * 1000 <= Date.now()) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        return false;
+      }
+    } catch (error) {
+      // Leave server-side token validation authoritative if token decoding fails.
+    }
+    return true;
   },
 
   /**
@@ -105,10 +119,20 @@ const auth = {
    * Redirects to login page if unauthenticated
    */
   requireAuth() {
+    if (typeof window !== 'undefined') {
+      const page = decodeURIComponent(window.location.pathname).toLowerCase().split('/').pop().replace(/\.html$/, '');
+      if (['lumos-login', 'lumos-signup', 'lumos-reset-password'].includes(page)) return false;
+    }
     if (!this.isAuthenticated()) {
-      const loginUrl = typeof getLoginUrl === 'function' ? getLoginUrl() : '../public pages/lumos-login.html';
-      const next = encodeURIComponent(window.location.pathname + window.location.search);
-      window.location.href = `${loginUrl}?next=${next}`;
+      const next = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (typeof window.redirectToLogin === 'function') {
+        window.redirectToLogin();
+      } else {
+        const loginUrl = typeof getLoginUrl === 'function' ? getLoginUrl() : '../public pages/lumos-login.html';
+        const target = new URL(loginUrl, window.location.href);
+        target.searchParams.set('next', next);
+        window.location.href = target.href;
+      }
       return false;
     }
     return true;
@@ -122,7 +146,10 @@ const auth = {
     const user = this.getUser();
     if (!user || user.role !== role) {
       alert(`Access denied. ${role} privileges required.`);
-      window.location.href = 'Browse-Requests.html';
+      const target = window.location.pathname.includes('/requests/')
+        ? 'Browse-Requests.html'
+        : '../requests/Browse-Requests.html';
+      window.location.href = target;
       return false;
     }
     return true;
