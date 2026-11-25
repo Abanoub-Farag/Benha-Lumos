@@ -33,7 +33,10 @@ const handleError = (error, res, next) => {
 // Get all donations
 export const getDonations = async (req, res, next) => {
   try {
-    const donations = await donationsService.getAllDonations(req.query);
+    const filters = req.user.role === 'admin'
+      ? req.query
+      : { ...req.query, userId: req.user.id };
+    const donations = await donationsService.getAllDonations(filters);
 
     res.status(200).json({
       success: true,
@@ -53,7 +56,10 @@ export const getDonations = async (req, res, next) => {
 // Create a new donation
 export const createDonation = async (req, res, next) => {
   try {
-    const donation = await donationsService.createNewDonation(req.body);
+    const donation = await donationsService.createNewDonation({
+      ...req.body,
+      userId: req.user.id
+    });
 
     res.status(201).json({
       success: true,
@@ -76,6 +82,10 @@ export const getDonationById = async (req, res, next) => {
         success: false,
         message: 'Donation not found'
       });
+    }
+
+    if (req.user.role !== 'admin' && donation.userId !== req.user.id) {
+      return res.status(404).json({ success: false, message: 'Donation not found' });
     }
 
     res.status(200).json({

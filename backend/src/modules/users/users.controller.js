@@ -2,8 +2,8 @@ import * as usersService from './users.service.js';
 
 export const getUsers = async (req, res, next) => {
   try {
-    // Get users controller stub
-    res.status(200).json({ message: 'Get users endpoint stub' });
+    const users = await usersService.getAllUsers();
+    res.status(200).json({ success: true, data: users });
   } catch (error) {
     next(error);
   }
@@ -11,8 +11,8 @@ export const getUsers = async (req, res, next) => {
 
 export const getUserById = async (req, res, next) => {
   try {
-    // Get user by id controller stub
-    res.status(200).json({ message: 'Get user by id endpoint stub' });
+    const user = await usersService.getUser(req.params.id);
+    res.status(200).json({ success: true, data: user });
   } catch (error) {
     next(error);
   }
@@ -20,8 +20,8 @@ export const getUserById = async (req, res, next) => {
 
 export const updateUserRole = async (req, res, next) => {
   try {
-    // Update user role controller stub
-    res.status(200).json({ message: 'Update user role endpoint stub' });
+    const user = await usersService.changeUserRole(req.params.id, req.body.role);
+    res.status(200).json({ success: true, data: user });
   } catch (error) {
     next(error);
   }
@@ -29,8 +29,8 @@ export const updateUserRole = async (req, res, next) => {
 
 export const updateUserStatus = async (req, res, next) => {
   try {
-    // Update user status controller stub
-    res.status(200).json({ message: 'Update user status endpoint stub' });
+    const user = await usersService.changeUserStatus(req.params.id, req.body.isActive);
+    res.status(200).json({ success: true, data: user });
   } catch (error) {
     next(error);
   }

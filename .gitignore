@@ -150,3 +150,8 @@ docker-compose.override.yml
 .agents
 
 generated/
+
+.kiro/
+.cursor/
+.claude/
+.vscode/

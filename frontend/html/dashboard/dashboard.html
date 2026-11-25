@@ -50,7 +50,7 @@
                     <span>Dashboard</span>
                 </a>
 
-                <a href="../requests/Browse-Requests.html" class="nav-link">
+                <a href="../requests/Browse-Requests.html" class="nav-link" data-auth-next>
                     <span class="nav-icon">
                         <i class="fa-solid fa-inbox"></i>
                     </span>
@@ -162,7 +162,7 @@
                             </div>
                             <p class="stat-label">Help Requests</p>
                             <p class="stat-number">1</p>
-                            <a href="../requests/Browse-Requests.html" class="stat-link">
+                            <a href="../requests/Browse-Requests.html" class="stat-link" data-auth-next>
                                 <span>View details</span>
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
@@ -293,5 +293,20 @@
 
     </div>
 
+    <script src="../../js/api.js?v=20261125-auth3"></script>
+    <script src="../../js/auth.js?v=20261125-auth3"></script>
+    <script>
+        document.querySelectorAll('a[data-auth-next]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                if (window.auth && !window.auth.isAuthenticated()) {
+                    event.preventDefault();
+                    var login = new URL('../public pages/lumos-login.html', window.location.href);
+                    login.searchParams.set('next', new URL(link.href, window.location.href).pathname);
+                    window.location.href = login.href;
+                }
+            });
+        });
+    </script>
+  <script src="../../js/app.js?v=20261125-auth3" defer></script>
 </body>
 </html>

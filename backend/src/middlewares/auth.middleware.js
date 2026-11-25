@@ -47,6 +47,13 @@ export const authenticate = async (req, res, next) => {
       });
     }
 
+    if (!user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: 'Account is inactive. Please contact support.'
+      });
+    }
+
     req.user = user;
     req.token = token;
     next();
