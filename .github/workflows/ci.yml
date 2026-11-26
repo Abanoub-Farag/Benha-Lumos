@@ -1,0 +1,30 @@
+
+name: Docker Compose CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build:
+    name: Build Application Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: docker compose -f compose.yml config --quiet
+
+      - name: Build Backend and Frontend
+        run: |
+          docker compose -f compose.yml build --pull backend frontend
