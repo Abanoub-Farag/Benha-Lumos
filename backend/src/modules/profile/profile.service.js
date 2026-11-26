@@ -98,6 +98,7 @@ export const getUserProfile = async (userId) => {
       take: 5,
     }),
   ]);
+  const preferenceRows = await prisma.$queryRaw`SELECT preferences FROM users WHERE id = ${userId}`;
 
   const recentActivity = [
     ...recentDonations.map((item) => ({
@@ -127,6 +128,7 @@ export const getUserProfile = async (userId) => {
 
   return {
     ...user,
+    preferences: preferenceRows?.[0]?.preferences || {},
     stats: {
       totalDonations: Number(donations._sum.amount || 0),
       donationsCount: donations._count.id,
@@ -172,8 +174,11 @@ export const updateUserProfile = async (userId, data) => {
 };
 
 export const updateNotificationPreferences = async (userId, preferences) => {
-  // Preferences will be implemented after adding their database model.
-  return {};
+  const rows = await prisma.$queryRaw`SELECT preferences FROM users WHERE id = ${userId}`;
+  if (!rows.length) { const error = new Error('User not found'); error.statusCode = 404; throw error; }
+  const updatedPreferences = { ...(rows[0].preferences || {}), ...preferences };
+  await prisma.$executeRaw`UPDATE users SET preferences = ${JSON.stringify(updatedPreferences)}::jsonb, updated_at = NOW() WHERE id = ${userId}`;
+  return updatedPreferences;
 };
 
 export default {

@@ -12,6 +12,15 @@ export const updateProfileSchema = z.object({
   ),
 });
 
+export const updatePreferencesSchema = z.object({
+  body: z.object({
+    emailNotifications: z.boolean().optional(),
+    campaignReminders: z.boolean().optional(),
+    isPublic: z.boolean().optional(),
+  }).strict().refine(data => Object.keys(data).length > 0, { message: 'At least one preference must be provided' }),
+});
+
 export default {
   updateProfileSchema,
+  updatePreferencesSchema,
 };
