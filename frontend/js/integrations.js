@@ -19,7 +19,7 @@
     el.className = isError ? 'text-danger small' : 'text-success small'; el.textContent = message;
   };
 
-  document.querySelectorAll('.header-welcome h2').forEach(el => { if (user) el.textContent = `Welcome, ${user.name || user.email}`; });
+  document.querySelectorAll('.section-heading h2').forEach(el => { if (user) el.textContent = `Welcome, ${user.name || user.email}`; });
   document.querySelectorAll('[data-lumos-user]').forEach(el => { if (user) el.textContent = user.name || user.email; });
   document.querySelectorAll('.btn-logout, [data-lumos-logout]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); window.auth.logout(); }));
 
@@ -31,23 +31,256 @@
   if (page === 'manage-help-requests') initAdminRequests();
   if (page === 'users-manage') initMyRequests();
 
-  async function initDashboard() {
-    const admin = user?.role === 'admin';
-    const main = document.querySelector('main');
-    try {
-      const result = data(await api(`/dashboard/${admin ? 'admin' : 'user'}`));
-      const stats = result.stats || result;
-      const cards = [...document.querySelectorAll('.stat-card')];
-      let values = admin
-        ? [stats.pendingRequests, stats.totalUsers, `${Number(stats.totalDonations || 0).toLocaleString()} EGP`, stats.activeCampaigns ?? 0]
-        : [stats.donations?.total ?? 0, stats.helpRequests?.total ?? 0, stats.volunteerApplications ?? 0, stats.ongoingCampaigns ?? 0];
-      cards.forEach((card, i) => { const val = card.querySelector('.stat-number'); if (val && values[i] !== undefined) val.textContent = values[i]; });
-      const activities = admin ? (result.pendingRequestsList || result.recentActivity || []) : (result.recentActivities || result.recentActivity || []);
-      const targets = [...document.querySelectorAll('.activity-list, .activity-feed, .recent-activity')];
-      const host = targets[0] || document.querySelector('.page-content');
-      if (host && activities.length) host.innerHTML = activities.map(item => `<article class="activity-item"><strong>${esc(item.title || item.name || 'Activity')}</strong><p>${esc(item.status || '')}</p><small>${esc(item.date ? new Date(item.date).toLocaleDateString() : '')}</small></article>`).join('');
-    } catch (error) { notice(main, `Dashboard could not be loaded: ${error.message}`, true); }
+
+async function initDashboard() {
+  const admin = adminPage;
+  const main = document.querySelector('main');
+
+  // Find a panel by its visible heading.
+  const findPanel = (title) =>
+    [...document.querySelectorAll('.panel-title')]
+      .find(el => el.textContent.trim().toLowerCase() === title.toLowerCase())
+      ?.closest('.panel-card');
+
+  // Format dates safely.
+  const formatDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '—';
+
+    return date.toLocaleDateString(undefined, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
+
+  const formatTimeAgo = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+
+    const seconds = Math.round((date.getTime() - Date.now()) / 1000);
+    const abs = Math.abs(seconds);
+
+    if (abs < 60) return 'Just now';
+
+    const units = [
+      ['day', 86400],
+      ['hour', 3600],
+      ['minute', 60]
+    ];
+
+    const [unit, divisor] = units.find(([, size]) => abs >= size);
+    const amount = Math.round(seconds / divisor);
+
+    if (Math.abs(amount) >= 7 && unit === 'day') {
+      return formatDate(value);
+    }
+
+    return new Intl.RelativeTimeFormat(undefined, {
+      numeric: 'auto'
+    }).format(amount, unit);
+  };
+
+  const renderActivities = (panel, activities) => {
+    if (!panel) return;
+
+    // Remove only the existing activity items.
+    [...panel.children]
+      .filter(el => el.classList.contains('panel-item'))
+      .forEach(el => el.remove());
+
+    const link = panel.querySelector('.stat-link');
+
+    if (!activities.length) {
+      const empty = document.createElement('p');
+      empty.className = 'text-muted small';
+      empty.textContent = 'No recent activities.';
+      link
+        ? panel.insertBefore(empty, link)
+        : panel.appendChild(empty);
+      return;
+    }
+
+    const icons = {
+      donation: ['fa-gift', 'green'],
+      help_request: ['fa-shield-halved', 'yellow'],
+      volunteer: ['fa-user-check', 'blue']
+    };
+
+    const html = activities.map(item => {
+      const [icon, color] = icons[item.type] || ['fa-clock', 'blue'];
+
+      return `
+        <div class="panel-item">
+          <div class="icon-box small ${color}">
+            <i class="fa-solid ${icon}"></i>
+          </div>
+          <div>
+            <p class="item-title">${esc(item.title || 'Activity')}</p>
+            <p class="item-time">
+              ${esc(item.status ? item.status.replace(/_/g, ' ') : '')}
+              ${item.date ? ` · ${esc(formatTimeAgo(item.date))}` : ''}
+            </p>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    link
+      ? link.insertAdjacentHTML('beforebegin', html)
+      : panel.insertAdjacentHTML('beforeend', html);
+  };
+
+  try {
+    const response = await api(`/dashboard/${admin ? 'admin' : 'user'}`);
+    const result = data(response) || {};
+    const stats = result.stats || result;
+
+    // 1. Statistics cards.
+    const cards = [...document.querySelectorAll('.stat-card')];
+
+    const values = admin
+      ? [
+          stats.pendingRequests ?? 0,
+          stats.totalUsers ?? 0,
+          `${Number(stats.totalDonations || 0).toLocaleString()} EGP`,
+          stats.activeCampaigns ?? 0
+        ]
+      : [
+          stats.donations?.total ?? 0,
+          stats.helpRequests?.total ?? 0,
+          stats.volunteerApplications ?? 0,
+          stats.ongoingCampaigns ?? 0
+        ];
+
+    cards.forEach((card, index) => {
+      const value = card.querySelector('.stat-number');
+      if (value && values[index] !== undefined) {
+        value.textContent = values[index];
+      }
+    });
+
+    // 2. Recent activities.
+    const activities = admin
+      ? (Array.isArray(result.recentActivity) ? result.recentActivity : [])
+      : (Array.isArray(result.recentActivities) ? result.recentActivities : []);
+
+    renderActivities(
+      findPanel(admin ? 'Recent Activity' : 'Recent Activities'),
+      activities
+    );
+
+    // 3. Admin pending requests.
+    if (admin) {
+      const tbody = document.querySelector('.admin-table tbody');
+
+      if (tbody) {
+        const requests = Array.isArray(result.pendingRequestsList)
+          ? result.pendingRequestsList
+          : [];
+
+        const statusClasses = [
+          'pending',
+          'approved',
+          'in-progress',
+          'completed',
+          'rejected',
+          'cancelled'
+        ];
+
+        tbody.innerHTML = requests.length
+          ? requests.map(request => {
+              const status = String(request.status || 'pending')
+                .toLowerCase()
+                .replace(/_/g, '-');
+
+              const safeStatus = statusClasses.includes(status)
+                ? status
+                : 'pending';
+
+              return `
+                <tr>
+                  <td><strong>${esc(request.title)}</strong></td>
+                  <td>
+                    <span class="category-tag">
+                      ${esc(request.category)}
+                    </span>
+                  </td>
+                  <td>${esc(request.region)}</td>
+                  <td>${esc(formatDate(request.createdAt))}</td>
+                  <td>
+                    <span class="status-badge ${safeStatus}">
+                      <i class="fa-regular fa-clock"></i>
+                      ${esc(status.replace(/-/g, ' '))}
+                    </span>
+                  </td>
+                  <td class="text-end">—</td>
+                </tr>
+              `;
+            }).join('')
+          : `
+              <tr>
+                <td colspan="6" class="text-center text-muted">
+                  No pending requests.
+                </td>
+              </tr>
+            `;
+      }
+
+      // 4. Campaign progress.
+      const campaignPanel = findPanel('Campaign Progress');
+
+      if (campaignPanel) {
+        [...campaignPanel.children]
+          .filter(el => el.classList.contains('progress-item'))
+          .forEach(el => el.remove());
+
+        const campaigns = Array.isArray(result.campaignProgress)
+          ? result.campaignProgress
+          : [];
+
+        if (!campaigns.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-muted small';
+          empty.textContent = 'No active campaigns.';
+          campaignPanel.appendChild(empty);
+        } else {
+          const html = campaigns.map(campaign => {
+            const rawPercentage = Number(campaign.percentage);
+            const percentage = Number.isFinite(rawPercentage)
+              ? Math.max(0, rawPercentage)
+              : 0;
+            const barWidth = Math.min(percentage, 100);
+
+            return `
+              <div class="progress-item">
+                <div class="progress-top">
+                  <span>${esc(campaign.title)}</span>
+                  <strong>${Math.round(percentage)}%</strong>
+                </div>
+                <div class="progress goal-progress">
+                  <div
+                    class="progress-bar"
+                    style="width: ${barWidth}%"
+                  ></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          campaignPanel.insertAdjacentHTML('beforeend', html);
+        }
+      }
+    }
+  } catch (error) {
+    notice(
+      main,
+      `Dashboard could not be loaded: ${error.message}`,
+      true
+    );
   }
+}
+
 
   async function initProfile() {
     const main = document.querySelector('#about');
