@@ -10,6 +10,7 @@ if (!JWT_SECRET) {
 export const authenticate = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
+    console.log('[AUTH MIDDLEWARE] Request received:', req.method, req.originalUrl);
     
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ 
@@ -58,11 +59,16 @@ export const authenticate = async (req, res, next) => {
     req.token = token;
     next();
   } catch (error) {
-    return res.status(401).json({ 
-      success: false, 
-      message: 'Invalid or expired token' 
-    });
-  }
+      console.error('JWT verification failed:', {
+        name: error.name,
+        message: error.message
+      });
+
+      return res.status(401).json({ 
+        success: false, 
+        message: 'Invalid or expired token' 
+      });
+    }
 };
 
 export const authorize = (...roles) => {
@@ -146,5 +152,7 @@ export const revokeToken = async (req, res, next) => {
     next(error);
   }
 };
+
+
 
 export default authenticate;
