@@ -6,6 +6,7 @@ const API_BASE_URL = (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_
   || (typeof window !== 'undefined' && window.location.protocol !== 'file:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
     ? `${window.location.protocol}//${window.location.hostname}:5000/api`
     : 'http://localhost:5000/api');
+let authRedirectStarted = false;
 
 /**
  * Helper to determine the relative path to lumos-login.html
@@ -30,8 +31,11 @@ function getSafeNextUrl() {
 function redirectToLogin() {
   if (typeof window === 'undefined') return;
   if (isPublicAuthPage()) return;
+  if (authRedirectStarted) return;
+  authRedirectStarted = true;
   const loginUrl = new URL(getLoginUrl(), window.location.href);
   loginUrl.searchParams.set('next', getSafeNextUrl());
+  loginUrl.searchParams.set('reason', 'session-expired');
   window.location.href = loginUrl.href;
 }
 
