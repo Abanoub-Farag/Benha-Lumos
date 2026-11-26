@@ -10,10 +10,24 @@
   // the reliable identifier, and these four pages are the only public pages.
   const isPublic = publicFiles.includes(page);
   if (!isPublic && !window.auth?.requireAuth()) return;
-  const adminPage = page.includes('admin-dashboard') || page.includes('admin_dashboard') || page.includes('admin-manage') || page.includes('manage-users') || page.includes('manage-donations') || page.includes('manage-campaigns') || page.includes('manage-volunteer') || (page === 'manage-help-requests');
+  const adminPage = page.includes('admin-dashboard') ||
+    page.includes('admin_dashboard') ||
+    page.includes('admin-manage') ||
+    page.includes('manage-users') ||
+    page.includes('manage-donations') ||
+    page.includes('manage-campaigns') ||
+    page.includes('manage-volunteer') ||
+    (page === 'manage-help-requests');
+
   if (adminPage && !window.auth?.requireRole('admin')) return;
 
   const user = window.auth?.getUser();
+
+  // Prevent admins from accessing regular user pages.
+  if (user?.role === 'admin' && !isPublic && !adminPage) {
+    window.location.replace('../dashboard/admin-dashboard.html');
+    return;
+  }
   if (user) {
     document.querySelectorAll('.header-welcome h2').forEach(el => el.textContent = `Welcome, ${user.name || user.email}`);
     document.querySelectorAll('[data-lumos-user]').forEach(el => el.textContent = user.name || user.email);
@@ -26,7 +40,7 @@
   const panel = document.createElement('section');
   panel.className = 'lumos-api-panel';
   panel.innerHTML = `<style>.lumos-api-panel{margin:24px auto;max-width:1100px;padding:22px;background:#fff;border:1px solid #e4ece9;border-radius:16px;color:#18332d}.lumos-api-panel h2{margin:0 0 14px;font-size:22px}.lumos-api-panel form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.lumos-api-panel input,.lumos-api-panel select,.lumos-api-panel textarea{padding:10px;border:1px solid #d7e2de;border-radius:8px;min-width:150px;flex:1}.lumos-api-panel button{border:0;border-radius:8px;padding:10px 15px;background:#147b69;color:white;cursor:pointer}.lumos-api-panel article{padding:14px 0;border-top:1px solid #edf1ef}.lumos-api-panel small{color:#65756f}.lumos-api-panel .notice{padding:10px;background:#f0f8f5;border-radius:8px}</style><h2>Connected Lumos services</h2><div class="lumos-api-content"><p class="notice">Loading live information…</p></div>`;
- if (
+  if (
     !isPublic &&
     !isCampaignsPage &&
     !isCampaignDetailsPage &&
@@ -35,20 +49,67 @@
     page !== 'donations' &&
     page !== 'clothes-donation' &&
     page !== 'my-donations' &&
-    page !== 'create-campaign'
-) {
+    page !== 'create-campaign' &&
+    page !== 'manage-donations'
+  ) {
     host.append(panel);
-}
+  }
   const content = panel.querySelector('.lumos-api-content');
   const show = html => content.innerHTML = html;
-  const cards = (rows, fields) => rows.length ? rows.map(row => `<article><strong>${safe(row.title || row.name || row.itemDescription || row.type || 'Record')}</strong><p>${safe(row.description || row.message || row.region || row.location || row.amount || '')}</p><small>${safe(row.status || row.category || row.email || '')}</small></article>`).join('') : '<p class="notice">No records to show yet.</p>';
-  const form = (title, fields, submitText, onSubmit) => {
+  const cards = (rows, title = '') => {
+    if (!rows.length) {
+      return '<p class="notice">No records to show yet.</p>';
+    }
+
+    return rows.map(row => {
+      if (title === 'Donations') {
+        const amount = Number(row.amount);
+        const displayAmount = Number.isFinite(amount)
+          ? `EGP ${amount.toLocaleString('en-US')}`
+          : 'Amount not specified';
+
+        const donor = row.donor?.name || row.donorName || row.user?.name || row.userName || '';
+        const campaign = row.campaign?.title || row.campaignTitle || '';
+        const date = row.createdAt
+          ? new Date(row.createdAt).toLocaleDateString('en-GB')
+          : '';
+
+        return `
+                <article>
+                    <strong>${safe(displayAmount)}</strong>
+                    <p>${safe(
+          [donor && `Donor: ${donor}`, campaign && `Campaign: ${campaign}`]
+            .filter(Boolean).join(' · ') || 'Donation details'
+        )}</p>
+                    <small>
+                        Status: ${safe(row.status || 'Unknown')}
+                        ${date ? ` · Date: ${safe(date)}` : ''}
+                    </small>
+                </article>
+            `;
+      }
+
+      return `
+            <article>
+                <strong>${safe(row.title || row.name || row.itemDescription || row.type || 'Record')}</strong>
+                <p>${safe(row.description || row.message || row.region || row.location || row.amount || '')}</p>
+                <small>${safe(row.status || row.category || row.email || '')}</small>
+            </article>
+        `;
+    }).join('');
+  }; const form = (title, fields, submitText, onSubmit) => {
     show(`<h2>${title}</h2><form>${fields.map(f => f.type === 'textarea' ? `<textarea name="${f.name}" placeholder="${f.label}" ${f.required ? 'required' : ''}></textarea>` : `<input name="${f.name}" type="${f.type || 'text'}" placeholder="${f.label}" ${f.required ? 'required' : ''}>`).join('')}<button>${submitText}</button></form><div class="lumos-results"></div>`);
     const target = content.querySelector('.lumos-results');
     content.querySelector('form').addEventListener('submit', async e => { e.preventDefault(); const payload = Object.fromEntries(new FormData(e.currentTarget)); try { await onSubmit(payload); e.currentTarget.reset(); target.innerHTML = '<p class="notice">Saved successfully.</p>'; } catch (err) { target.innerHTML = `<p role="alert">${safe(err.message)}</p>`; } });
   };
-  const load = async (title, endpoint) => { try { const result = await api(endpoint); show(`<h2>${title}</h2>${cards(list(result))}`); } catch (err) { show(`<h2>${title}</h2><p role="alert">${safe(err.message)}</p>`); } };
-
+  const load = async (title, endpoint) => {
+    try {
+      const result = await api(endpoint);
+      show(`<h2>${title}</h2>${cards(list(result), title)}`);
+    } catch (err) {
+      show(`<h2>${title}</h2><p role="alert">${safe(err.message)}</p>`);
+    }
+  };
   if (file.includes('dashboard')) load(user?.role === 'admin' ? 'Admin overview' : 'Your overview', `/dashboard/${user?.role === 'admin' ? 'admin' : 'user'}`);
   else if (file.includes('browse-requests') || file.includes('manage-help-requests')) load('Help requests', '/requests');
   else if (file.includes('create-request')) form('Create a help request', [{ name: 'title', label: 'Title', required: true }, { name: 'category', label: 'Category', required: true }, { name: 'region', label: 'Region', required: true }, { name: 'urgency', label: 'Urgency (low, medium, high, critical)' }, { name: 'contactPhone', label: 'Contact phone' }, { name: 'description', label: 'Description', type: 'textarea', required: true }], 'Publish request', data => api('/requests', { method: 'POST', body: data }));
@@ -74,8 +135,8 @@
   }
 
   else if (file.includes('donation')) {
-    if (page === 'donations') {
-      // Main donations page is handled by donations.html.
+    if (page === 'donations' || page === 'manage-donations') {
+      // Donations pages are handled by their own page scripts.
     }
     else if (file.includes('my-donations')) {
       // My Donations page is handled by my-donations.html.

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap"
     rel="stylesheet">
-    <link rel="stylesheet" href="../../css/public pages/login.css">
+  <link rel="stylesheet" href="../../css/public pages/login.css">
   <style>
     :root {
       box-sizing: border-box;
@@ -524,13 +524,15 @@
           btn.textContent = "Log in";
           pwEl.value = "";
 
-          if (new URLSearchParams(location.search).has("next")) {
-            window.location.href = redirectTarget();
-            return;
+          const user = data.user;
+
+          if (user.role === "admin") {
+            window.location.href = "../dashboard/admin-dashboard.html";
+          } else {
+            window.location.href = "lumos-home.html";
           }
 
-          $("formView").classList.add("hidden");
-          $("doneView").classList.remove("hidden");
+          return;
         } catch (err) {
           btn.disabled = false;
           btn.textContent = "Log in";
