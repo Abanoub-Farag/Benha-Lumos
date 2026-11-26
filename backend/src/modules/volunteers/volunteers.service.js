@@ -262,6 +262,19 @@ export const createNewOpportunity = async (opportunityData, actor) => {
   return toOpportunityDto(opportunity);
 };
 
+export const changeOpportunityStatus = async (id, status, actor) => {
+  if (!actor) throw httpError(401, 'Authentication required');
+  if (actor.role !== 'admin') throw httpError(403, 'Access denied');
+  const opportunityId = parseId(id, 'opportunity id');
+  if (!VALID_OPP_STATUSES.includes(status)) throw httpError(400, 'Status must be open, closed, or paused');
+  const opportunity = await prisma.volunteerOpportunity.update({
+    where: { id: opportunityId },
+    data: { status },
+    include: { creator: { select: { id: true, name: true } }, _count: { select: { applications: true } } },
+  });
+  return toOpportunityDto(opportunity);
+};
+
 // GET /volunteers/opportunities/:id
 // Public: only returns open opportunities. Admin sees all statuses.
 export const findOpportunityById = async (id, actor = null) => {
@@ -373,6 +386,25 @@ export const getUserApplications = async (userId) => {
     applications: applications.map(toApplicationDto),
     summary,
   };
+};
+
+// Admin application queue, with applicant and opportunity details for moderation.
+export const getAllApplications = async (filters = {}) => {
+  const allowed = ['pending', 'accepted', 'rejected'];
+  const where = {};
+  if (filters.status && filters.status !== 'all') {
+    if (!allowed.includes(filters.status)) throw httpError(400, 'Invalid application status filter');
+    where.status = filters.status;
+  }
+  const applications = await prisma.volunteerApplication.findMany({
+    where,
+    include: {
+      opportunity: { include: { creator: { select: { id: true, name: true } }, _count: { select: { applications: true } } } },
+      user: { select: { id: true, name: true, email: true } },
+    },
+    orderBy: { appliedAt: 'desc' },
+  });
+  return applications.map(toApplicationDto);
 };
 
 // PATCH /volunteers/applications/:id/status  (admin only)
@@ -524,8 +556,10 @@ export const changeApplicationStatus = async (applicationId, newStatus, actor) =
 export default {
   getAllOpportunities,
   createNewOpportunity,
+  changeOpportunityStatus,
   findOpportunityById,
   submitApplication,
   getUserApplications,
+  getAllApplications,
   changeApplicationStatus,
 };
