@@ -30,7 +30,16 @@ export const refreshAccessTokenSchema = z.object({
 // Reset password schema
 export const resetPasswordSchema = z.object({
   body: z.object({
-    email: z.string().email()
+    email: z.string().email().optional(),
+    token: z.string().min(16).optional(),
+    password: z.string().min(8).optional()
+  }).superRefine((body, ctx) => {
+    const isRequest = Boolean(body.email) && !body.token && !body.password;
+    const isReset = Boolean(body.token) && Boolean(body.password) && !body.email;
+    if (!isRequest && !isReset) ctx.addIssue({ code: 'custom', message: 'Provide an email to request a reset or a token and new password to complete it' });
+    if (body.password && (!/[A-Z]/.test(body.password) || !/[a-z]/.test(body.password) || !/\d/.test(body.password))) {
+      ctx.addIssue({ code: 'custom', message: 'Password must include an uppercase letter, a lowercase letter, and a number' });
+    }
   })
 });
 
