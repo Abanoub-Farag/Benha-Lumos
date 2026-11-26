@@ -23,7 +23,7 @@
         <a href="../public pages/lumos-home.html" class="logo">
 
             <div class="logo-img">
-                <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                <img src="../../assets/images/lumos-logo.jpeg" alt="Lumos Logo">
             </div>
 
             <div class="logo_text">
@@ -361,360 +361,359 @@
 
 
     <!--JavaScript -->
-   <script>
-    const API_URL = 'http://localhost:5000/api';
-
-    // Campaign information
-    const campaigns = {
-        1: {
-            name: "Winter Clothes for Families",
-            category: "Clothing",
-            description: "Help families get warm clothes during the winter season.",
-            image: "../../images/photo-1488521787991-ed7bbaae773c.avif"
-        },
-
-        2: {
-            name: "Medical Supplies for Clinics",
-            category: "Medical Aid",
-            description: "Help provide essential medical supplies to clinics.",
-            image: "../../images/63935c71333bf49b433a442364d2a635.jpg"
-        },
-
-        3: {
-            name: "School Supplies for Children",
-            category: "Education",
-            description: "Help children access the school supplies they need.",
-            image: "../../images/32570ba08d550fd265997e1f2a04a131.jpg"
-        },
-
-        4: {
-            name: "Food Packages for Families",
-            category: "Food",
-            description: "Help families receive essential food supplies.",
-            image: "../../images/3e93feb0777eb984125202906e922840.jpg"
-        },
-
-        5: {
-            name: "Clean Water Initiative",
-            category: "Community",
-            description: "Support access to clean and safe drinking water.",
-            image: "../../images/2254ecd8e6633e3272216c5436744f14.jpg"
-        },
-
-        6: {
-            name: "Healthcare for Children",
-            category: "Healthcare",
-            description: "Help children access essential healthcare services.",
-            image: "../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
-        }
-    };
-
-
-    // Read URL parameters
-    const params = new URLSearchParams(window.location.search);
-
-    const campaignId = Number(params.get("campaign"));
-    const selectedCampaign = campaigns[campaignId];
-
-    const amountParam =
-        params.get("donationAmount") ||
-        params.get("amount") ||
-        params.get("customAmount");
-
-    const amount = Number(amountParam);
-
-    const validAmount =
-        amountParam !== null &&
-        amountParam.trim() !== "" &&
-        Number.isFinite(amount) &&
-        amount > 0;
-
-
-    // Campaign elements
-    const campaignImage = document.getElementById("campaignImage");
-    const campaignName = document.getElementById("campaignName");
-    const campaignCategory = document.getElementById("campaignCategory");
-    const campaignDescription = document.getElementById("campaignDescription");
-
-    const summaryCampaign = document.getElementById("summaryCampaign");
-    const summaryAmount = document.getElementById("summaryAmount");
-    const summaryPaymentMethod = document.getElementById("summaryPaymentMethod");
-
-
-    // Display selected campaign
-    if (selectedCampaign) {
-
-        campaignName.textContent = selectedCampaign.name;
-        campaignCategory.textContent = selectedCampaign.category;
-        campaignDescription.textContent = selectedCampaign.description;
-
-        campaignImage.src = selectedCampaign.image;
-        campaignImage.alt = selectedCampaign.name;
-
-        summaryCampaign.textContent = selectedCampaign.name;
-
-    } else {
-
-        campaignName.textContent = "Campaign not selected";
-        campaignCategory.textContent = "";
-
-        campaignDescription.textContent =
-            "Please return to the donation page and select a campaign.";
-
-        summaryCampaign.textContent = "Campaign not selected";
-        campaignImage.style.display = "none";
-    }
-
-
-    // Display donation amount
-    if (validAmount) {
-
-        summaryAmount.textContent =
-            amount.toLocaleString("en-US") + " EGP";
-
-    } else {
-
-        summaryAmount.textContent = "Amount not selected";
-    }
-
-
-    // Payment methods
-    const paymentRadios = document.querySelectorAll(
-        'input[name="payment_method"]'
-    );
-
-    const incomingPaymentMethod =
-        params.get("paymentMethod") ||
-        params.get("payment_method");
-
-
-    // Select payment method from previous page
-    if (incomingPaymentMethod) {
-
-        const matchedRadio = Array.from(paymentRadios).find(
-            radio =>
-                radio.value.toLowerCase() ===
-                incomingPaymentMethod.trim().toLowerCase()
-        );
-
-        if (matchedRadio) {
-            matchedRadio.checked = true;
-        }
-    }
-
-
-    // Update payment summary
-    function updatePaymentSummary() {
-
-        const selectedPayment = document.querySelector(
-            'input[name="payment_method"]:checked'
-        );
-
-        summaryPaymentMethod.textContent = selectedPayment
-            ? selectedPayment.value
-            : "Not selected";
-    }
-
-
-    paymentRadios.forEach(radio => {
-        radio.addEventListener("change", updatePaymentSummary);
-    });
-
-    updatePaymentSummary();
-
-
-    // Checkout form
-    const checkoutForm = document.getElementById("checkoutForm");
-    const termsCheck = document.getElementById("termsCheck");
-    const checkoutMessage = document.getElementById("checkoutMessage");
-
-    const donateButton = checkoutForm.querySelector(".donate-button");
-
-    let isSubmitting = false;
-
-
-    // Display messages
-    function showMessage(message, success) {
-
-        checkoutMessage.textContent = message;
-
-        checkoutMessage.style.color = success
-            ? "#198754"
-            : "#d9534f";
-
-        checkoutMessage.hidden = false;
-    }
-
-
-    // Submit donation
-    checkoutForm.addEventListener("submit", async function (event) {
-
-        event.preventDefault();
-
-        if (isSubmitting) {
-            return;
-        }
-
-        checkoutMessage.hidden = true;
-
-
-        // Validate campaign
-        if (!selectedCampaign || !Number.isInteger(campaignId)) {
-
-            showMessage(
-                "Please return to the donation page and select a valid campaign.",
-                false
-            );
-
-            return;
-        }
-
-
-        // Validate amount
-        if (!validAmount) {
-
-            showMessage(
-                "Please return to the donation page and select a valid amount.",
-                false
-            );
-
-            return;
-        }
-
-
-        // Validate payment method
-        const selectedPayment = document.querySelector(
-            'input[name="payment_method"]:checked'
-        );
-
-        if (!selectedPayment) {
-
-            showMessage(
-                "Please select a payment method.",
-                false
-            );
-
-            return;
-        }
-
-
-        // Validate terms
-        if (!termsCheck.checked) {
-
-            showMessage(
-                "Please agree to the Terms and Conditions.",
-                false
-            );
-
-            return;
-        }
-
-
-        // Prepare donation data
-        const donationData = {
-
-            donationType: "money",
-
-            campaignId: campaignId,
-
-            amount: amount,
-
-            paymentMethod: selectedPayment.value
-
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Campaign information
+        const campaigns = {
+            1: {
+                name: "Winter Clothes for Families",
+                category: "Clothing",
+                description: "Help families get warm clothes during the winter season.",
+                image: "../../images/photo-1488521787991-ed7bbaae773c.avif"
+            },
+
+            2: {
+                name: "Medical Supplies for Clinics",
+                category: "Medical Aid",
+                description: "Help provide essential medical supplies to clinics.",
+                image: "../../images/63935c71333bf49b433a442364d2a635.jpg"
+            },
+
+            3: {
+                name: "School Supplies for Children",
+                category: "Education",
+                description: "Help children access the school supplies they need.",
+                image: "../../images/32570ba08d550fd265997e1f2a04a131.jpg"
+            },
+
+            4: {
+                name: "Food Packages for Families",
+                category: "Food",
+                description: "Help families receive essential food supplies.",
+                image: "../../images/3e93feb0777eb984125202906e922840.jpg"
+            },
+
+            5: {
+                name: "Clean Water Initiative",
+                category: "Community",
+                description: "Support access to clean and safe drinking water.",
+                image: "../../images/2254ecd8e6633e3272216c5436744f14.jpg"
+            },
+
+            6: {
+                name: "Healthcare for Children",
+                category: "Healthcare",
+                description: "Help children access essential healthcare services.",
+                image: "../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+            }
         };
 
 
-        try {
+        // Read URL parameters
+        // Read saved donation details
+        const params = new URLSearchParams(window.location.search);
 
-            // Prevent duplicate submissions
-            isSubmitting = true;
+        const savedData = JSON.parse(
+            sessionStorage.getItem('donationReviewData') || 'null'
+        );
 
-            donateButton.disabled = true;
+        const campaignId = Number(
+            params.get("campaign") || savedData?.campaignId
+        );
 
-            donateButton.querySelector("span").textContent =
-                "Processing...";
+        const selectedCampaign =
+            savedData && String(savedData.campaignId) === String(campaignId)
+                ? savedData
+                : campaigns[campaignId];
+
+        const amountParam =
+            params.get("donationAmount") ||
+            params.get("amount") ||
+            params.get("customAmount") ||
+            (savedData ? String(savedData.amount) : null);
+
+        const amount = Number(amountParam);
+
+        const validAmount =
+            amountParam !== null &&
+            amountParam.trim() !== "" &&
+            Number.isFinite(amount) &&
+            amount > 0;
 
 
-            // Send donation to backend
-            const response = await fetch(`${API_URL}/donations`, {
+        // Campaign elements
+        const campaignImage = document.getElementById("campaignImage");
+        const campaignName = document.getElementById("campaignName");
+        const campaignCategory = document.getElementById("campaignCategory");
+        const campaignDescription = document.getElementById("campaignDescription");
 
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify(donationData)
-
-            });
+        const summaryCampaign = document.getElementById("summaryCampaign");
+        const summaryAmount = document.getElementById("summaryAmount");
+        const summaryPaymentMethod = document.getElementById("summaryPaymentMethod");
 
 
-            // Read backend response
-            const result = await response.json();
+        // Display selected campaign
+        if (selectedCampaign) {
+
+            campaignName.textContent = selectedCampaign.name;
+            campaignCategory.textContent = selectedCampaign.category;
+            campaignDescription.textContent = selectedCampaign.description;
+
+            campaignImage.src = selectedCampaign.image;
+            campaignImage.alt = selectedCampaign.name;
+
+            summaryCampaign.textContent = selectedCampaign.name;
+
+        } else {
+
+            campaignName.textContent = "Campaign not selected";
+            campaignCategory.textContent = "";
+
+            campaignDescription.textContent =
+                "Please return to the donation page and select a campaign.";
+
+            summaryCampaign.textContent = "Campaign not selected";
+            campaignImage.style.display = "none";
+        }
 
 
-            // Handle backend errors
-            if (!response.ok || result.success === false) {
+        // Display donation amount
+        if (validAmount) {
 
-                throw new Error(
-                    result.message || "Failed to submit donation."
+            summaryAmount.textContent =
+                amount.toLocaleString("en-US") + " EGP";
+
+        } else {
+
+            summaryAmount.textContent = "Amount not selected";
+        }
+
+
+        // Payment methods
+        const paymentRadios = document.querySelectorAll(
+            'input[name="payment_method"]'
+        );
+
+        const incomingPaymentMethod =
+            params.get("paymentMethod") ||
+            params.get("payment_method") ||
+            savedData?.paymentMethod;
+
+
+        // Select payment method from previous page
+        if (incomingPaymentMethod) {
+
+            const matchedRadio = Array.from(paymentRadios).find(
+                radio =>
+                    radio.value.toLowerCase() ===
+                    incomingPaymentMethod.trim().toLowerCase()
+            );
+
+            if (matchedRadio) {
+                matchedRadio.checked = true;
+            }
+        }
+
+
+        // Update payment summary
+        function updatePaymentSummary() {
+
+            const selectedPayment = document.querySelector(
+                'input[name="payment_method"]:checked'
+            );
+
+            summaryPaymentMethod.textContent = selectedPayment
+                ? selectedPayment.value
+                : "Not selected";
+        }
+
+
+        paymentRadios.forEach(radio => {
+            radio.addEventListener("change", updatePaymentSummary);
+        });
+
+        updatePaymentSummary();
+
+
+        // Checkout form
+        const checkoutForm = document.getElementById("checkoutForm");
+        const termsCheck = document.getElementById("termsCheck");
+        const checkoutMessage = document.getElementById("checkoutMessage");
+
+        const donateButton = checkoutForm.querySelector(".donate-button");
+
+        let isSubmitting = false;
+
+
+        // Display messages
+        function showMessage(message, success) {
+
+            checkoutMessage.textContent = message;
+
+            checkoutMessage.style.color = success
+                ? "#198754"
+                : "#d9534f";
+
+            checkoutMessage.hidden = false;
+        }
+
+
+        // Submit donation
+        checkoutForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            if (isSubmitting) {
+                return;
+            }
+
+            checkoutMessage.hidden = true;
+
+
+            // Validate campaign
+            if (!selectedCampaign || !Number.isInteger(campaignId)) {
+
+                showMessage(
+                    "Please return to the donation page and select a valid campaign.",
+                    false
                 );
+
+                return;
             }
 
 
-            // Get saved donation ID
-            const donationId = result.data?.id;
+            // Validate amount
+            if (!validAmount) {
+
+                showMessage(
+                    "Please return to the donation page and select a valid amount.",
+                    false
+                );
+
+                return;
+            }
 
 
-            // Display success message
-            showMessage(
-
-                donationId
-                    ? `Your donation has been saved successfully! Donation ID: ${donationId}. Payment status: Pending.`
-                    : "Your donation has been saved successfully! Payment status: Pending.",
-
-                true
-
+            // Validate payment method
+            const selectedPayment = document.querySelector(
+                'input[name="payment_method"]:checked'
             );
 
+            if (!selectedPayment) {
 
-            // Update button
-            donateButton.querySelector("span").textContent =
-                "Donation Saved";
+                showMessage(
+                    "Please select a payment method.",
+                    false
+                );
 
-
-        } catch (error) {
-
-            console.error("Donation submission error:", error);
-
-
-            showMessage(
-
-                error.message ||
-                "Something went wrong. Please try again.",
-
-                false
-
-            );
+                return;
+            }
 
 
-            // Allow retry if request failed
-            isSubmitting = false;
+            // Validate terms
+            if (!termsCheck.checked) {
 
-            donateButton.disabled = false;
+                showMessage(
+                    "Please agree to the Terms and Conditions.",
+                    false
+                );
 
-            donateButton.querySelector("span").textContent =
-                "Donate Now";
+                return;
+            }
 
-        }
 
-    });
+            // Prepare donation data
+            const donationData = {
 
-</script>
+                donationType: "money",
 
-  <script src="../../js/api.js?v=20261125-auth3"></script>
-  <script src="../../js/auth.js?v=20261125-auth3"></script>
-  <script src="../../js/app.js?v=20261125-auth3" defer></script>
+                campaignId: campaignId,
+
+                amount: amount,
+
+                paymentMethod: selectedPayment.value
+
+            };
+
+
+            try {
+
+                // Prevent duplicate submissions
+                isSubmitting = true;
+
+                donateButton.disabled = true;
+
+                donateButton.querySelector("span").textContent =
+                    "Processing...";
+
+
+                // Send donation to backend with authentication
+                const result = await window.apiFetch('/donations', {
+                    method: 'POST',
+                    body: donationData
+                });
+
+                // Handle backend errors
+                if (result.success === false) {
+                    throw new Error(
+                        result.message || "Failed to submit donation."
+                    );
+                }
+
+                // Get saved donation ID
+                const donationId = result.data?.id;
+
+
+                // Display success message
+                showMessage(
+
+                    donationId
+                        ? `Your donation has been saved successfully! Donation ID: ${donationId}. Payment status: Pending.`
+                        : "Your donation has been saved successfully! Payment status: Pending.",
+
+                    true
+
+                );
+
+
+                // Update button
+                donateButton.querySelector("span").textContent =
+                    "Donation Saved";
+
+
+            } catch (error) {
+
+                console.error("Donation submission error:", error);
+
+
+                showMessage(
+
+                    error.message ||
+                    "Something went wrong. Please try again.",
+
+                    false
+
+                );
+
+
+                // Allow retry if request failed
+                isSubmitting = false;
+
+                donateButton.disabled = false;
+
+                donateButton.querySelector("span").textContent =
+                    "Donate Now";
+
+            }
+
+        });
+
+    </script>
+
+    <script src="../../js/api.js?v=20261125-auth3"></script>
+    <script src="../../js/auth.js?v=20261125-auth3"></script>
+    <script src="../../js/app.js?v=20261125-auth3" defer></script>
 </body>
 
 </html>

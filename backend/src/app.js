@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import routes from './routes/index.js';
@@ -5,6 +7,10 @@ import errorHandler from './middlewares/error.middleware.js';
 import createCorsOriginValidator from './config/cors.js';
 
 const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 
 const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
 app.use(cors({

@@ -60,10 +60,16 @@ async function apiFetch(path, options = {}) {
     ? path
     : `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 
+  const isFormData =
+    typeof FormData !== 'undefined' && options.body instanceof FormData;
+
   const headers = {
-    'Content-Type': 'application/json',
     ...(options.headers || {})
   };
+
+  if (!isFormData && !headers['Content-Type'] && !headers['content-type']) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
   if (token && !headers['Authorization']) {
@@ -80,7 +86,11 @@ async function apiFetch(path, options = {}) {
     fetchOptions.headers.Authorization = options.headers.Authorization;
   }
 
-  if (fetchOptions.body && typeof fetchOptions.body === 'object' && !(fetchOptions.body instanceof FormData)) {
+  if (
+    fetchOptions.body &&
+    typeof fetchOptions.body === 'object' &&
+    !isFormData
+  ) {
     fetchOptions.body = JSON.stringify(fetchOptions.body);
   }
 
