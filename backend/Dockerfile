@@ -9,7 +9,7 @@ RUN npm install
 COPY . .
 
 # Generate Prisma client
-RUN npm run db:generate
+RUN DATABASE_URL="postgresql://postgres:postgres@localhost:5432/lumos_db" npm run db:generate
 
 RUN chmod +x /app/docker-entrypoint.sh
 
