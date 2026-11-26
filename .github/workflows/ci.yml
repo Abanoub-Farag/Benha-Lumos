@@ -27,4 +27,4 @@ jobs:
 
       - name: Build Backend and Frontend
         run: |
-          docker compose -f compose.yml build --pull backend frontend
+          docker compose -f docker-compose.yml build --pull backend frontend
