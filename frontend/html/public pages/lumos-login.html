@@ -451,10 +451,11 @@
       var $ = function (id) { return document.getElementById(id) };
       var f = $("f"), emailEl = $("email"), pwEl = $("pw"), btn = $("submit"), banner = $("banner");
       var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      var API_BASE_URL = (window.LUMOS_CONFIG && window.LUMOS_CONFIG.API_BASE_URL)
-        || (location.hostname !== "localhost" && location.hostname !== "127.0.0.1"
-          ? location.protocol + "//" + location.hostname + ":5000/api"
-          : "http://localhost:5000/api");
+
+      if (new URLSearchParams(location.search).get("reason") === "session-expired") {
+        banner.textContent = "Your session expired. Please log in again to continue.";
+        banner.classList.remove("hidden");
+      }
 
       function redirectTarget() {
         var n = new URLSearchParams(location.search).get("next");
@@ -517,25 +518,8 @@
         btn.textContent = "Logging in…";
 
         try {
-          var response = await fetch(API_BASE_URL + "/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: emailEl.value.trim(), password: pwEl.value })
-          });
-          var result;
-          try { result = await response.json(); }
-          catch (parseError) { result = null; }
-          if (!response.ok) throw new Error((result && result.message) || "Email or password is incorrect.");
-
-          var data = result && result.data;
+          var data = await window.auth.login(emailEl.value.trim(), pwEl.value);
           if (!data || !data.token || !data.user) throw new Error("The server returned an incomplete login response.");
-          localStorage.setItem("token", data.token);
-          localStorage.setItem("user", JSON.stringify({
-            id: data.user.id,
-            name: data.user.name,
-            email: data.user.email,
-            role: data.user.role
-          }));
           btn.disabled = false;
           btn.textContent = "Log in";
           pwEl.value = "";
@@ -559,29 +543,15 @@
         }
       });
 
-      $("logout").addEventListener("click", async function (e) {
+      $("logout").addEventListener("click", function (e) {
         e.preventDefault();
-        var token = localStorage.getItem("token");
-        try {
-          if (token) await fetch(API_BASE_URL + "/auth/logout", {
-            method: "POST",
-            headers: { "Authorization": "Bearer " + token }
-          });
-        } catch (error) {
-          // Clear local session even if the API is unavailable.
-        }
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        $("doneView").classList.add("hidden");
-        $("formView").classList.remove("hidden");
-        emailEl.value = "";
-        emailEl.focus();
+        window.auth.logout();
       });
     })();
   </script>
   <script src="../../js/api.js?v=20261125-auth3"></script>
   <script src="../../js/auth.js?v=20261125-auth3"></script>
-  <script src="../../js/app.js?v=20261125-auth3" defer></script>
+  <script src="../../js/integrations.js?v=20261126-integration1" defer></script>
 </body>
 
 </html>

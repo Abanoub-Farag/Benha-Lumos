@@ -109,6 +109,14 @@ export const createOpportunity = async (req, res, next) => {
   }
 };
 
+export const updateOpportunityStatus = async (req, res, next) => {
+  try {
+    const actor = getActor(req);
+    const opportunity = await volunteersService.changeOpportunityStatus(req.params.id, req.body.status, actor);
+    res.status(200).json({ success: true, message: 'Opportunity status updated successfully', data: opportunity });
+  } catch (error) { handleError(error, res, next); }
+};
+
 // GET /volunteers/opportunities/:id
 // Public: only open opportunities. Admin sees all statuses.
 export const getOpportunityById = async (req, res, next) => {
@@ -164,6 +172,16 @@ export const getMyApplications = async (req, res, next) => {
   }
 };
 
+export const getAllApplications = async (req, res, next) => {
+  try {
+    requireAdmin(req);
+    const applications = await volunteersService.getAllApplications(req.query);
+    res.status(200).json({ success: true, message: 'Applications retrieved successfully', data: applications });
+  } catch (error) {
+    handleError(error, res, next);
+  }
+};
+
 // PATCH /volunteers/applications/:id/status
 // Admin only. Changes an application to 'accepted' or 'rejected'.
 // Automatically adjusts spotsTaken on the opportunity inside a transaction.
@@ -198,8 +216,10 @@ export const updateApplicationStatus = async (req, res, next) => {
 export default {
   getOpportunities,
   createOpportunity,
+  updateOpportunityStatus,
   getOpportunityById,
   applyForOpportunity,
   getMyApplications,
+  getAllApplications,
   updateApplicationStatus,
 };

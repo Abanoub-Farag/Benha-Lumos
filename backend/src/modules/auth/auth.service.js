@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import prisma from '../../config/prisma.js';
 import AppError from '../../utils/AppError.js';
 
@@ -51,7 +52,7 @@ export const register = async (userData) => {
   const token = jwt.sign(
     { userId: user.id, role: user.role },
     JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
+    { jwtid: randomUUID(), expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
   );
 
   return {
@@ -84,7 +85,7 @@ export const login = async (credentials) => {
   const token = jwt.sign(
     { userId: user.id, role: user.role },
     JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
+    { jwtid: randomUUID(), expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
   );
 
   return {
@@ -119,8 +120,35 @@ export const logout = async (token) => {
   return true;
 };
 
+const resetTokens = new Map();
+const RESET_TTL_MS = 30 * 60 * 1000;
+const hashResetToken = (token) => createHash('sha256').update(token).digest('hex');
+
 export const resetPassword = async (data) => {
-  return { message: 'Password reset link sent if account exists' };
+  if (data.email) {
+    const email = data.email.trim().toLowerCase();
+    const user = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+    const result = { message: 'Password reset link sent if account exists' };
+    if (!user) return result;
+
+    const token = randomBytes(32).toString('base64url');
+    resetTokens.set(hashResetToken(token), { userId: user.id, expiresAt: Date.now() + RESET_TTL_MS });
+    // Email delivery is intentionally not configured yet. Make the link available only in dev.
+    if (process.env.NODE_ENV !== 'production') result.resetToken = token;
+    return result;
+  }
+
+  const tokenHash = hashResetToken(data.token);
+  const entry = resetTokens.get(tokenHash);
+  if (!entry || entry.expiresAt <= Date.now()) {
+    resetTokens.delete(tokenHash);
+    throw new AppError('Reset link is invalid or expired', 400);
+  }
+
+  const passwordHash = await bcrypt.hash(data.password, 10);
+  await prisma.user.update({ where: { id: entry.userId }, data: { passwordHash } });
+  resetTokens.delete(tokenHash);
+  return { message: 'Password updated successfully' };
 };
 
 export default {

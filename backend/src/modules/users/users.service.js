@@ -20,14 +20,30 @@ export const getUser = async (id) => {
   return user;
 };
 
-export const changeUserRole = async (id, role) => {
+export const changeUserRole = async (id, role, actor) => {
   if (!['user', 'admin'].includes(role)) throw new AppError('Role must be user or admin', 400);
-  return prisma.user.update({ where: { id: parseId(id) }, data: { role }, select: userFields });
+  const userId = parseId(id);
+  const existing = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, role: true, isActive: true } });
+  if (!existing) throw new AppError('User not found', 404);
+  if (actor?.id === userId && role !== 'admin') throw new AppError('You cannot change your own administrator role', 400);
+  if (existing.role === 'admin' && existing.isActive && role !== 'admin') {
+    const activeAdmins = await prisma.user.count({ where: { role: 'admin', isActive: true } });
+    if (activeAdmins <= 1) throw new AppError('Assign another active administrator before changing this role', 409);
+  }
+  return prisma.user.update({ where: { id: userId }, data: { role }, select: userFields });
 };
 
-export const changeUserStatus = async (id, isActive) => {
+export const changeUserStatus = async (id, isActive, actor) => {
   if (typeof isActive !== 'boolean') throw new AppError('isActive must be a boolean', 400);
-  return prisma.user.update({ where: { id: parseId(id) }, data: { isActive }, select: userFields });
+  const userId = parseId(id);
+  const existing = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, role: true, isActive: true } });
+  if (!existing) throw new AppError('User not found', 404);
+  if (actor?.id === userId && !isActive) throw new AppError('You cannot deactivate your own account', 400);
+  if (existing.role === 'admin' && existing.isActive && !isActive) {
+    const activeAdmins = await prisma.user.count({ where: { role: 'admin', isActive: true } });
+    if (activeAdmins <= 1) throw new AppError('Assign another active administrator before deactivating this account', 409);
+  }
+  return prisma.user.update({ where: { id: userId }, data: { isActive }, select: userFields });
 };
 
 export default { getAllUsers, getUser, changeUserRole, changeUserStatus };
