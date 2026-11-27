@@ -22,7 +22,7 @@
 
         <a href="../public pages/lumos-home.html" class="logo">
             <div class="logo-img">
-                <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                <img src="../../assets/images/lumos-logo.jpeg" alt="Lumos Logo">
             </div>
 
             <div class="logo_text">
@@ -278,7 +278,6 @@
 
 
     <script>
-        const API_URL = "http://localhost:5000/api/donations";
 
         const donationForm = document.getElementById("clothesDonationForm");
         const successMessage = document.getElementById("successMessage");
@@ -320,17 +319,12 @@
 
             try {
 
-                const response = await fetch(API_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(donationData)
+                const result = await window.apiFetch('/donations', {
+                    method: 'POST',
+                    body: donationData
                 });
 
-                const result = await response.json();
-
-                if (!response.ok || !result.success) {
+                if (result.success === false) {
                     throw new Error(result.message || "Failed to submit donation request.");
                 }
 
@@ -353,9 +347,9 @@
 
         });
     </script>
-  <script src="../../js/api.js?v=20261125-auth3"></script>
-  <script src="../../js/auth.js?v=20261125-auth3"></script>
-  <script src="../../js/app.js?v=20261125-auth3" defer></script>
+    <script src="../../js/api.js?v=20261125-auth3"></script>
+    <script src="../../js/auth.js?v=20261125-auth3"></script>
+    <script src="../../js/app.js?v=20261125-auth3" defer></script>
 </body>
 
 </html>

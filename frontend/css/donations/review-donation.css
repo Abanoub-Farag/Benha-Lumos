@@ -51,6 +51,26 @@
     gap: 25px;
     min-width: 0;
 }
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: #198754;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.back-link:hover {
+    color: #146c43;
+}
+
+.back-link i {
+    color: inherit;
+}
 
 /* ========================================
    Selected Campaign

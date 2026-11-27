@@ -26,7 +26,7 @@
 
             <a href="../public pages/lumos-home.html" class="logo">
                 <div class="logo-img">
-                    <img src="../../../Design/Lumus Logo.jpeg" alt="Lumos Logo">
+                    <img src="../../assets/images/lumos-logo.jpeg" alt="Lumos Logo">
                 </div>
 
                 <div class="logo_text">
@@ -343,10 +343,11 @@
         </div>
 
     </div>
+    <script src="../../js/api.js?v=20261125-auth3"></script>
+    <script src="../../js/auth.js?v=20261125-auth3"></script>
 
     <script>
-        const API_URL = "http://localhost:5000/api/donations";
-
+        const API_URL = "/donations";
         let allDonations = [];
 
         const historyList = document.getElementById("donationHistoryList");
@@ -417,31 +418,31 @@
             return "../../images/32570ba08d550fd265997e1f2a04a131.jpg";
         }
         // Update statistics
-function updateStats(donations) {
+        function updateStats(donations) {
 
-    // Total number of donations
-    const totalDonations = donations.length;
+            // Total number of donations
+            const totalDonations = donations.length;
 
-    // Total money contributed
-    const totalContributed = donations
-        .filter(d => d.donationType === "money")
-        .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+            // Total money contributed
+            const totalContributed = donations
+                .filter(d => d.donationType === "money")
+                .reduce((sum, d) => sum + Number(d.amount || 0), 0);
 
-    // Pending in-kind donations
-    const pendingItems = donations.filter(d =>
-        ["clothes", "items"].includes(d.donationType) &&
-        d.status === "pending"
-    ).length;
+            // Pending in-kind donations
+            const pendingItems = donations.filter(d =>
+                ["clothes", "items"].includes(d.donationType) &&
+                d.status === "pending"
+            ).length;
 
-    document.getElementById("totalDonations").textContent =
-        totalDonations;
+            document.getElementById("totalDonations").textContent =
+                totalDonations;
 
-    document.getElementById("totalContributed").textContent =
-        `EGP ${totalContributed.toLocaleString("en-US")}`;
+            document.getElementById("totalContributed").textContent =
+                `EGP ${totalContributed.toLocaleString("en-US")}`;
 
-    document.getElementById("pendingItems").textContent =
-        pendingItems;
-}
+            document.getElementById("pendingItems").textContent =
+                pendingItems;
+        }
         // Create financial donation card
         function createDonationCard(donation) {
 
@@ -517,32 +518,32 @@ function updateStats(donations) {
         }
 
         // Create in-kind donation request card
-       // Create in-kind donation request card
-function createRequestCard(donation) {
+        // Create in-kind donation request card
+        function createRequestCard(donation) {
 
-    const title = donation.itemCategory || "Item Donation";
+            const title = donation.itemCategory || "Item Donation";
 
-    // Get item condition from notes
-    let condition = "Not specified";
+            // Get item condition from notes
+            let condition = "Not specified";
 
-    if (donation.notes) {
-        const conditionMatch = donation.notes.match(/Item condition:\s*([^.]+)/i);
+            if (donation.notes) {
+                const conditionMatch = donation.notes.match(/Item condition:\s*([^.]+)/i);
 
-        if (conditionMatch) {
-            condition = conditionMatch[1].trim();
-        }
-    }
+                if (conditionMatch) {
+                    condition = conditionMatch[1].trim();
+                }
+            }
 
-    let statusClass = "in-progress";
+            let statusClass = "in-progress";
 
-    if (donation.status === "completed" ||
-        donation.status === "collected") {
-        statusClass = "completed";
-    } else if (donation.status === "rejected") {
-        statusClass = "rejected";
-    }
+            if (donation.status === "completed" ||
+                donation.status === "collected") {
+                statusClass = "completed";
+            } else if (donation.status === "rejected") {
+                statusClass = "rejected";
+            }
 
-    return `
+            return `
         <article class="donation-request-item">
 
             <div class="donation-item-image">
@@ -583,7 +584,7 @@ function createRequestCard(donation) {
 
         </article>
     `;
-}
+        }
         // Display financial donations
         function displayHistory(donations) {
 
@@ -654,13 +655,15 @@ function createRequestCard(donation) {
                 historyList.innerHTML = "<p>Loading donations...</p>";
                 requestsList.innerHTML = "<p>Loading requests...</p>";
 
-                const response = await fetch(API_URL);
+                const user = window.auth.getUser();
 
-                if (!response.ok) {
-                    throw new Error("Failed to retrieve donations.");
+                if (!user?.id) {
+                    throw new Error("Unable to identify the current user.");
                 }
 
-                const result = await response.json();
+                const result = await window.apiFetch(
+                    `${API_URL}?userId=${encodeURIComponent(user.id)}`
+                );
 
                 if (!result.success || !Array.isArray(result.data)) {
                     throw new Error("Invalid API response.");
@@ -691,9 +694,6 @@ function createRequestCard(donation) {
 
     </script>
 
-  <script src="../../js/api.js?v=20261125-auth3"></script>
-  <script src="../../js/auth.js?v=20261125-auth3"></script>
-  <script src="../../js/app.js?v=20261125-auth3" defer></script>
-</body>
+    <script src="../../js/app.js?v=20261125-auth3" defer></script>
 
 </html>

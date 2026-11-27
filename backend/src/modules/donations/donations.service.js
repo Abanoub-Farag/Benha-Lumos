@@ -103,6 +103,7 @@ export const createNewDonation = async (donationData) => {
   }
 
   const data = {
+    userId: parseId(userId, 'userId'),
     donationType,
     amount: null,
     paymentMethod: paymentMethod ?? null,
@@ -126,25 +127,25 @@ export const createNewDonation = async (donationData) => {
     data.quantity = parsePositiveInteger(quantity, 'Quantity');
   }
 
-if (campaignId !== undefined && campaignId !== null) {
-  const parsedCampaignId = parseId(campaignId, 'campaignId');
+  if (campaignId !== undefined && campaignId !== null) {
+    const parsedCampaignId = parseId(campaignId, 'campaignId');
 
-  // Check if campaign exists
-  const campaign = await prisma.campaign.findUnique({
-    where: { id: parsedCampaignId }
-  });
+    // Check if campaign exists
+    const campaign = await prisma.campaign.findUnique({
+      where: { id: parsedCampaignId }
+    });
 
-  if (!campaign) {
-    throw new Error('Campaign not found');
+    if (!campaign) {
+      throw new Error('Campaign not found');
+    }
+
+    // Only active campaigns can receive donations
+    if (campaign.status !== 'active') {
+      throw new Error('Campaign is not active');
+    }
+
+    data.campaignId = parsedCampaignId;
   }
-
-  // Only active campaigns can receive donations
-  if (campaign.status !== 'active') {
-    throw new Error('Campaign is not active');
-  }
-
-  data.campaignId = parsedCampaignId;
-}
 
   if (campaignId !== undefined && campaignId !== null) {
     data.campaignId = parseId(campaignId, 'campaignId');

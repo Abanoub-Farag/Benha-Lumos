@@ -60,10 +60,16 @@ async function apiFetch(path, options = {}) {
     ? path
     : `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 
+  const isFormData =
+    typeof FormData !== 'undefined' && options.body instanceof FormData;
+
   const headers = {
-    'Content-Type': 'application/json',
     ...(options.headers || {})
   };
+
+  if (!isFormData && !headers['Content-Type'] && !headers['content-type']) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
   if (token && !headers['Authorization']) {
@@ -80,11 +86,34 @@ async function apiFetch(path, options = {}) {
     fetchOptions.headers.Authorization = options.headers.Authorization;
   }
 
-  if (fetchOptions.body && typeof fetchOptions.body === 'object' && !(fetchOptions.body instanceof FormData)) {
+  if (
+    fetchOptions.body &&
+    typeof fetchOptions.body === 'object' &&
+    !isFormData
+  ) {
     fetchOptions.body = JSON.stringify(fetchOptions.body);
   }
 
-  const response = await fetch(url, fetchOptions);
+  let response;
+
+try {
+    response = await fetch(url, {
+        ...fetchOptions,
+        signal: fetchOptions.signal || AbortSignal.timeout(15000)
+    });
+} catch (error) {
+    if (error.name === 'TimeoutError') {
+        throw new Error('API request timed out. Check if the backend is running.');
+    }
+
+    if (error.name === 'AbortError') {
+        throw new Error('API request was cancelled.');
+    }
+
+    throw new Error(
+        `Cannot connect to the API (${url}). Check the backend and network connection.`
+    );
+}
 
   let data = null;
   const contentType = response.headers.get('content-type');

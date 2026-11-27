@@ -76,7 +76,7 @@ const seedCampaigns = async () => {
 const seedUsers = async () => {
   const users = [
     {
-      name: 'Sara Admin',
+      name: 'Admin',
       email: 'admin@lumos.org',
       password: 'Admin1234!',
       role: 'admin',

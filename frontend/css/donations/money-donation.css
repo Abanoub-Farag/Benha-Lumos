@@ -6,6 +6,50 @@
     width: 100%;
     max-width: 1050px;
     margin: 0 auto;
+    padding: 10px 0 40px;
+    box-sizing: border-box;
+}
+
+.donation-page *,
+.donation-page *::before,
+.donation-page *::after {
+    box-sizing: border-box;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 600px;
 }
 
 .page-heading {

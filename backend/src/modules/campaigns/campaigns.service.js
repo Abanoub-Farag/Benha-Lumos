@@ -54,6 +54,9 @@ const normalizeStatus = (status) => {
 // Validation schemas
 const createCampaignSchema = z.object({
   title: z.string().trim().min(5, 'Title must be at least 5 characters').max(100, 'Title must not exceed 100 characters'),
+  category: z.string().trim().max(100).optional(),
+  summary: z.string().trim().max(150).optional(),
+  imageUrl: z.string().trim().max(500).optional(),
   region: z.string().trim().min(1, 'Region is required').max(100, 'Region must not exceed 100 characters'),
   description: z.string().trim().min(30, 'Description must be at least 30 characters').max(2000, 'Description must not exceed 2000 characters'),
   goalAmount: z.union([z.number(), z.string()]).pipe(z.coerce.number().min(100, 'Goal amount must be at least 100').finite()),
@@ -65,6 +68,9 @@ const createCampaignSchema = z.object({
 
 const updateCampaignSchema = z.object({
   title: z.string().trim().min(5).max(100).optional(),
+  category: z.string().trim().max(100).optional(),
+  summary: z.string().trim().max(150).optional(),
+  imageUrl: z.string().trim().max(500).optional(),
   region: z.string().trim().min(1).max(100).optional(),
   description: z.string().trim().min(30).max(2000).optional(),
   goalAmount: z.union([z.number(), z.string()]).pipe(z.coerce.number().min(100).finite()).optional(),
@@ -79,7 +85,7 @@ const rejectReasonSchema = z.string().trim().min(5, 'Rejection reason must be at
 const validateCampaignData = (data, isUpdate = false) => {
   const schema = isUpdate ? updateCampaignSchema : createCampaignSchema;
   const result = schema.safeParse(data);
-  
+
   if (!result.success) {
     const issues = result.error.issues.map(issue => ({
       field: issue.path.join('.'),
@@ -98,7 +104,7 @@ const validateCampaignData = (data, isUpdate = false) => {
   // Date validation
   if (validated.startDate || validated.endDate) {
     const today = new Date().toISOString().split('T')[0];
-    
+
     if (validated.startDate && validated.startDate < today) {
       throw httpError(400, 'Start date cannot be in the past');
     }
@@ -141,6 +147,9 @@ const toCampaignDto = (campaign, options = {}) => {
     id: campaign.id,
     code,
     title: campaign.title,
+    category: campaign.category,
+    summary: campaign.summary,
+    imageUrl: campaign.imageUrl,
     description: campaign.description,
     region: campaign.region,
     goalAmount,
@@ -396,9 +405,12 @@ export const createCampaign = async (data, actor) => {
   const campaign = await prisma.campaign.create({
     data: {
       title: validated.title,
+      category: validated.category,
+      summary: validated.summary,
+      imageUrl: validated.imageUrl,
       region: validated.region,
       description: validated.description,
-      goalAmount: new Prisma.Decimal(validated.goalAmount),
+      goalAmount: validated.goalAmount,
       startDate: new Date(validated.startDate),
       endDate: new Date(validated.endDate),
       status,
@@ -430,6 +442,7 @@ export const updateCampaign = async (id, data, actor) => {
     throw httpError(404, 'Campaign not found');
   }
 
+
   const isAdmin = actor.role === 'admin';
   const isOwner = actor.id === campaign.createdBy;
 
@@ -459,9 +472,12 @@ export const updateCampaign = async (id, data, actor) => {
   if (validated.title !== undefined) updateData.title = validated.title;
   if (validated.region !== undefined) updateData.region = validated.region;
   if (validated.description !== undefined) updateData.description = validated.description;
-  if (validated.goalAmount !== undefined) updateData.goalAmount = new Prisma.Decimal(validated.goalAmount);
+  if (validated.goalAmount !== undefined) updateData.goalAmount = validated.goalAmount;
   if (validated.startDate !== undefined) updateData.startDate = new Date(validated.startDate);
   if (validated.endDate !== undefined) updateData.endDate = new Date(validated.endDate);
+  if (validated.category !== undefined) updateData.category = validated.category;
+  if (validated.summary !== undefined) updateData.summary = validated.summary;
+  if (validated.imageUrl !== undefined) updateData.imageUrl = validated.imageUrl;
 
   const updated = await prisma.campaign.update({
     where: { id: campaignId },
@@ -646,8 +662,7 @@ export const recalculateRaisedAmount = async (campaignId) => {
       }
     });
 
-    const newRaised = aggregate._sum.amount || new Prisma.Decimal(0);
-
+    const newRaised = aggregate._sum.amount || 0;
     const updated = await tx.campaign.update({
       where: { id },
       data: { raisedAmount: newRaised }
