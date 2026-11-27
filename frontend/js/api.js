@@ -2,10 +2,14 @@
  * Lumos Shared API Utility
  */
 
-const API_BASE_URL = (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_BASE_URL)
-  || (typeof window !== 'undefined' && window.location.protocol !== 'file:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
-    ? `${window.location.protocol}//${window.location.hostname}:5000/api`
-    : 'http://localhost:5000/api');
+const API_BASE_URL =
+  (typeof window !== 'undefined' && window.LUMOS_CONFIG?.API_BASE_URL)
+  || (
+    typeof window !== 'undefined' && window.location.protocol !== 'file:'
+      ? '/api'
+      : 'http://localhost:5000/api'
+  );
+
 let authRedirectStarted = false;
 
 /**
