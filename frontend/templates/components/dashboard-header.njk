@@ -1,0 +1,40 @@
+<header class="header">
+    <div class="header-actions">
+        <nav class="top-nav" aria-label="Dashboard Navigation">
+            <a
+                href="dashboard.html"
+                {% if role == "user" %}class="active"{% endif %}
+            >
+                User Dashboard
+            </a>
+
+            <a
+                href="admin-dashboard.html"
+                {% if role == "admin" %}class="active"{% endif %}
+            >
+                Admin Dashboard
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <div class="donation-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="search"
+                    placeholder="Search..."
+                    aria-label="Search"
+                >
+            </div>
+
+            {% if role == "user" %}
+                <a
+                    href="../requests/Create-Request.html"
+                    class="my-donations-link"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Request</span>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</header>
