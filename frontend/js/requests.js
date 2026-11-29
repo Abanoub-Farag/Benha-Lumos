@@ -135,12 +135,12 @@ const updateOfferStatus = async (offerId, status) => {
 
 const getStatusBadge = (status) => {
   const statusConfig = {
-    'pending':     { icon: 'fa-regular fa-clock',        label: 'Pending',     className: 'pending' },
-    'approved':    { icon: 'fa-solid fa-circle-check',   label: 'Approved',    className: 'approved' },
-    'in_progress': { icon: 'fa-solid fa-spinner',        label: 'In Progress', className: 'in-progress' },
-    'completed':   { icon: 'fa-solid fa-check-double',   label: 'Completed',   className: 'completed' },
-    'rejected':    { icon: 'fa-solid fa-circle-xmark',   label: 'Rejected',    className: 'rejected' },
-    'cancelled':   { icon: 'fa-solid fa-ban',            label: 'Cancelled',   className: 'cancelled' }
+    'pending': { icon: 'fa-regular fa-clock', label: 'Pending', className: 'pending' },
+    'approved': { icon: 'fa-solid fa-circle-check', label: 'Approved', className: 'approved' },
+    'in_progress': { icon: 'fa-solid fa-spinner', label: 'In Progress', className: 'in-progress' },
+    'completed': { icon: 'fa-solid fa-check-double', label: 'Completed', className: 'completed' },
+    'rejected': { icon: 'fa-solid fa-circle-xmark', label: 'Rejected', className: 'rejected' },
+    'cancelled': { icon: 'fa-solid fa-ban', label: 'Cancelled', className: 'cancelled' }
   };
 
   const config = statusConfig[status] || statusConfig['pending'];
@@ -151,10 +151,10 @@ const getStatusBadge = (status) => {
 
 const getUrgencyBadge = (urgency) => {
   const urgencyConfig = {
-    'low':      { icon: 'fa-solid fa-circle text-success', label: 'Low' },
-    'medium':   { icon: 'fa-solid fa-circle text-warning', label: 'Medium' },
-    'high':     { icon: 'fa-solid fa-circle text-danger',  label: 'High' },
-    'critical': { icon: 'fa-solid fa-fire text-danger',    label: 'Critical' }
+    'low': { icon: 'fa-solid fa-circle text-success', label: 'Low' },
+    'medium': { icon: 'fa-solid fa-circle text-warning', label: 'Medium' },
+    'high': { icon: 'fa-solid fa-circle text-danger', label: 'High' },
+    'critical': { icon: 'fa-solid fa-fire text-danger', label: 'Critical' }
   };
 
   const config = urgencyConfig[urgency] || urgencyConfig['medium'];
@@ -351,7 +351,7 @@ const initBrowseRequestsPage = async () => {
   const container = document.getElementById('requests-grid');
   if (!container) return;
 
-      const isAdmin = auth.getUser()?.role === 'admin';
+  const isAdmin = auth.getUser()?.role === 'admin';
   const statusFilter = document.getElementById('statusFilter');
 
   if (statusFilter) {
@@ -480,7 +480,7 @@ const initCreateRequestPage = () => {
       await createRequest(requestData);
       showNotification('Request created successfully! Waiting for admin approval.', 'success');
       setTimeout(() => {
-        window.location.href = 'Manage-Help-Requests-Dynamic.html';
+        window.location.href = 'users-manage.html';
       }, 1500);
     } catch (err) {
       if (submitBtn) {
@@ -933,7 +933,9 @@ const initRequestDetailsPage = async () => {
       try {
         await deleteRequest(requestId);
         showNotification('Request deleted.', 'success');
-        setTimeout(() => { window.location.href = 'Manage-Help-Requests-Dynamic.html'; }, 1000);
+        setTimeout(() => {
+          window.location.href = 'users-manage.html';
+        }, 1000);
       } catch (err) {
         deleteOwnBtn.disabled = false;
         showNotification(err.message || 'Failed to delete request', 'danger');
@@ -1305,7 +1307,12 @@ let adminFilters = {
 const initAdminManagePage = async () => {
   const container = document.getElementById('admin-requests-container') || document.querySelector('.page-content');
   if (!container) return;
-  if (!window.location.pathname.includes('admin-manage')) return;
+  const path = window.location.pathname;
+
+  if (
+    !path.includes('Manage-Help-Requests-Dynamic') &&
+    !path.includes('admin-manage')
+  ) return;
 
   if (!auth.requireRole('admin')) return;
 
@@ -1547,49 +1554,31 @@ const initAdminManagePage = async () => {
   loadAdminRequests();
 };
 
-// ==========================================
-// Global Navigation / Links Setup
-// ==========================================
-
-const updateTopNav = () => {
-  const topNav = document.querySelector('.top-nav');
-  if (!topNav) return;
-
-  const currentPath = window.location.pathname;
-  const isAdmin = auth.getUser()?.role === 'admin';
-
-  let navHtml = `
-    <a href="Browse-Requests.html" class="${currentPath.includes('Browse-Requests') ? 'active' : ''}">Browse Requests</a>
-    <a href="Create-Request.html" class="${currentPath.includes('Create-Request') ? 'active' : ''}">Create Request</a>
-    <a href="Manage-Help-Requests-Dynamic.html" class="${currentPath.includes('Manage-Help-Requests-Dynamic') ? 'active' : ''}">My Requests</a>
-  `;
-
-  if (isAdmin) {
-    navHtml += `
-      <a href="admin-manage.html" class="${currentPath.includes('admin-manage') ? 'active' : ''}">Admin Manage</a>
-    `;
-  }
-
-  topNav.innerHTML = navHtml;
-};
 
 // ==========================================
 // Initialization on DOMContentLoaded
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  updateTopNav();
 
   const path = window.location.pathname;
+
   if (path.includes('Browse-Requests')) {
     initBrowseRequestsPage();
+
   } else if (path.includes('Create-Request')) {
     initCreateRequestPage();
+
   } else if (path.includes('Request-Details')) {
     initRequestDetailsPage();
-  } else if (path.includes('Manage-Help-Requests-Dynamic')) {
+
+  } else if (path.includes('users-manage')) {
     initManageRequestsPage();
-  } else if (path.includes('admin-manage')) {
+
+  } else if (
+    path.includes('Manage-Help-Requests-Dynamic') ||
+    path.includes('admin-manage')
+  ) {
     initAdminManagePage();
   }
 });

@@ -1,0 +1,517 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - My Donations{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/global.css">
+<link rel="stylesheet" href="../../css/donations/my-donations.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<div class="page-content my-donations-page">
+
+    <section class="my-donations-header">
+        <div>
+            <h1>My Donations</h1>
+            <p>Keep track of your contributions and manage your donation requests.</p>
+        </div>
+
+        <a href="donations.html" class="donation-btn primary">
+            <i class="fa-solid fa-plus"></i>
+            Make a Donation
+        </a>
+    </section>
+
+    <!-- Donation Statistics -->
+    <section class="donation-stats">
+
+        <article class="donation-stat-card">
+            <div class="donation-stat-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+
+            <div>
+                <h3>Total Donations</h3>
+                <p class="stat-value" id="totalDonations">0</p>
+            </div>
+        </article>
+
+        <article class="donation-stat-card">
+            <div class="donation-stat-icon">
+                <i class="fa-solid fa-coins"></i>
+            </div>
+
+            <div>
+                <h3>Total Contributed</h3>
+                <p class="stat-value" id="totalContributed">EGP 0</p>
+            </div>
+        </article>
+
+        <article class="donation-stat-card">
+            <div class="donation-stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <h3>Pending Items</h3>
+                <p class="stat-value" id="pendingItems">0</p>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- Donations Content -->
+    <section class="donations-content">
+
+        <div class="donations-content-header">
+            <div>
+                <h2>Your Activity</h2>
+                <p>View your financial contributions and in-kind donation requests.</p>
+            </div>
+        </div>
+
+        <div class="donations-tabs">
+            <a href="#donation-history" class="donations-tab active">
+                Donation History
+            </a>
+
+            <a href="#donation-requests" class="donations-tab">
+                Requests
+            </a>
+        </div>
+
+        <!-- Donation History -->
+        <section id="donation-history">
+
+            <div class="donations-toolbar">
+                <div>
+                    <h2>Donation History</h2>
+                    <p>Review the donations you have made.</p>
+                </div>
+
+                <label class="donations-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="donationSearch"
+                        placeholder="Search donations..."
+                        aria-label="Search donations"
+                    >
+                </label>
+            </div>
+
+            <div class="donation-list" id="donationHistoryList">
+                <p>Loading donations...</p>
+            </div>
+
+        </section>
+
+        <!-- Donation Requests -->
+        <section id="donation-requests">
+
+            <div class="donations-toolbar">
+                <div>
+                    <h2>Help Requests</h2>
+                    <p>Track the status of your in-kind donation requests.</p>
+                </div>
+            </div>
+
+            <div class="donation-list" id="donationRequestsList">
+                <p>Loading requests...</p>
+            </div>
+
+        </section>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block pageScripts %}
+
+<script src="../../js/api.js?v=20261128-my-donations"></script>
+<script src="../../js/auth.js?v=20261128-my-donations"></script>
+
+<script>
+    const API_URL = "/donations";
+
+    let allDonations = [];
+
+    const historyList = document.getElementById("donationHistoryList");
+    const requestsList = document.getElementById("donationRequestsList");
+
+
+    // Prevent HTML injection
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+
+    // Format date
+    function formatDate(date) {
+
+        if (!date) {
+            return "Date unavailable";
+        }
+
+        const parsedDate = new Date(date);
+
+        if (isNaN(parsedDate.getTime())) {
+            return "Date unavailable";
+        }
+
+        return parsedDate.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+
+    // Format status text
+    function formatStatus(status) {
+
+        return String(status || "pending")
+            .replace(/_/g, " ")
+            .replace(/\b\w/g, char => char.toUpperCase());
+    }
+
+
+    // Get campaign or donation image
+    function getImage(donation) {
+
+        if (donation.campaignId) {
+
+            const images = {
+                1: "../../images/photo-1488521787991-ed7bbaae773c.avif",
+                2: "../../images/63935c71333bf49b433a442364d2a635.jpg",
+                3: "../../images/32570ba08d550fd265997e1f2a04a131.jpg",
+                4: "../../images/3e93feb0777eb984125202906e922840.jpg",
+                5: "../../images/2254ecd8e6633e3272216c5436744f14.jpg",
+                6: "../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg"
+            };
+
+            return images[donation.campaignId] ||
+                "../../images/Tumblr Transparents.jpg";
+        }
+
+        if (donation.donationType === "clothes") {
+            return "../../images/photo-1488521787991-ed7bbaae773c.avif";
+        }
+
+        if (donation.itemCategory?.toLowerCase().includes("food")) {
+            return "../../images/3e93feb0777eb984125202906e922840.jpg";
+        }
+
+        return "../../images/32570ba08d550fd265997e1f2a04a131.jpg";
+    }
+
+
+    // Update statistics
+    function updateStats(donations) {
+
+        const totalDonations = donations.length;
+
+        const totalContributed = donations
+            .filter(d => d.donationType === "money")
+            .reduce((sum, d) => sum + Number(d.amount || 0), 0);
+
+        const pendingItems = donations.filter(d =>
+            ["clothes", "items"].includes(d.donationType) &&
+            d.status === "pending"
+        ).length;
+
+        document.getElementById("totalDonations").textContent =
+            totalDonations;
+
+        document.getElementById("totalContributed").textContent =
+            `EGP ${totalContributed.toLocaleString("en-US")}`;
+
+        document.getElementById("pendingItems").textContent =
+            pendingItems;
+    }
+
+
+    // Create financial donation card
+    function createDonationCard(donation) {
+
+        const title = donation.campaign?.title ||
+            "General Donation";
+
+        const amount =
+            `EGP ${Number(donation.amount || 0).toLocaleString("en-US")}`;
+
+        const paymentMethod = donation.paymentMethod
+            ? `Payment method: ${escapeHTML(donation.paymentMethod)}`
+            : "Payment method: Not specified";
+
+        const status = donation.status || "pending";
+
+        const statusClass = [
+            "pending",
+            "approved",
+            "collected",
+            "completed",
+            "rejected"
+        ].includes(status) ? status : "pending";
+
+        const campaignLink = donation.campaignId
+            ? `
+                <a href="campaign-details.html?id=${donation.campaignId}"
+                   class="donation-btn">
+                    <i class="fa-regular fa-eye"></i>
+                    View Details
+                </a>
+            `
+            : "";
+
+        return `
+            <article class="donation-item">
+
+                <div class="donation-item-image">
+                    <img src="${getImage(donation)}"
+                         alt="${escapeHTML(title)}">
+                </div>
+
+                <div class="donation-item-info">
+
+                    <h3>${escapeHTML(title)}</h3>
+
+                    <p>Donation ID: DON-${donation.id}</p>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        ${formatDate(donation.createdAt)}
+                    </p>
+
+                    <p>${paymentMethod}</p>
+
+                    <div class="donation-item-amount">
+                        ${amount}
+                    </div>
+
+                </div>
+
+                <div class="donation-item-status">
+                    <span class="donation-status ${statusClass}">
+                        ${formatStatus(status)}
+                    </span>
+                </div>
+
+                <div class="donation-actions">
+                    ${campaignLink}
+                </div>
+
+            </article>
+        `;
+    }
+
+
+    // Create in-kind donation request card
+    function createRequestCard(donation) {
+
+        const title = donation.itemCategory || "Item Donation";
+
+        let condition = "Not specified";
+
+        if (donation.notes) {
+
+            const conditionMatch = donation.notes.match(
+                /Item condition:\s*([^.]+)/i
+            );
+
+            if (conditionMatch) {
+                condition = conditionMatch[1].trim();
+            }
+        }
+
+        let statusClass = "in-progress";
+
+        if (
+            donation.status === "completed" ||
+            donation.status === "collected"
+        ) {
+            statusClass = "completed";
+
+        } else if (donation.status === "rejected") {
+            statusClass = "rejected";
+        }
+
+        return `
+            <article class="donation-request-item">
+
+                <div class="donation-item-image">
+                    <img src="${getImage(donation)}"
+                         alt="${escapeHTML(title)}">
+                </div>
+
+                <div class="donation-request-info">
+
+                    <h3>${escapeHTML(title)}</h3>
+
+                    <p>Request ID: REQ-${donation.id}</p>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Submitted ${formatDate(donation.createdAt)}
+                    </p>
+
+                    <p>
+                        Item Condition: ${escapeHTML(condition)}
+                    </p>
+
+                    <p>
+                        Quantity: ${escapeHTML(donation.quantity)}
+                    </p>
+
+                    <p>
+                        Pickup address:
+                        ${escapeHTML(donation.pickupAddress || "Not specified")}
+                    </p>
+
+                </div>
+
+                <div class="donation-item-status">
+                    <span class="donation-status ${statusClass}">
+                        ${formatStatus(donation.status)}
+                    </span>
+                </div>
+
+            </article>
+        `;
+    }
+
+
+    // Display financial donations
+    function displayHistory(donations) {
+
+        const moneyDonations = donations.filter(d =>
+            d.donationType === "money"
+        );
+
+        if (moneyDonations.length === 0) {
+
+            historyList.innerHTML =
+                "<p>No donations found.</p>";
+
+            return;
+        }
+
+        historyList.innerHTML = moneyDonations
+            .map(createDonationCard)
+            .join("");
+    }
+
+
+    // Display in-kind donation requests
+    function displayRequests(donations) {
+
+        const requests = donations.filter(d =>
+            ["clothes", "items"].includes(d.donationType)
+        );
+
+        if (requests.length === 0) {
+
+            requestsList.innerHTML =
+                "<p>No donation requests found.</p>";
+
+            return;
+        }
+
+        requestsList.innerHTML = requests
+            .map(createRequestCard)
+            .join("");
+    }
+
+
+    // Search financial donations
+    document.getElementById("donationSearch")
+        .addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+
+            const filteredDonations = allDonations.filter(d => {
+
+                if (d.donationType !== "money") {
+                    return false;
+                }
+
+                const title = d.campaign?.title ||
+                    "General Donation";
+
+                return (
+                    title.toLowerCase().includes(searchValue) ||
+                    String(d.id).includes(searchValue) ||
+                    String(d.status).toLowerCase().includes(searchValue) ||
+                    String(d.paymentMethod || "").toLowerCase().includes(searchValue)
+                );
+            });
+
+            displayHistory(filteredDonations);
+        });
+
+
+    // Fetch donations from backend
+    async function loadDonations() {
+
+        try {
+
+            historyList.innerHTML =
+                "<p>Loading donations...</p>";
+
+            requestsList.innerHTML =
+                "<p>Loading requests...</p>";
+
+            const user = window.auth.getUser();
+
+            if (!user?.id) {
+                throw new Error("Unable to identify the current user.");
+            }
+
+            const result = await window.apiFetch(
+                `${API_URL}?userId=${encodeURIComponent(user.id)}`
+            );
+
+            if (!result.success || !Array.isArray(result.data)) {
+                throw new Error("Invalid API response.");
+            }
+
+            allDonations = result.data;
+
+            updateStats(allDonations);
+
+            displayHistory(allDonations);
+
+            displayRequests(allDonations);
+
+        } catch (error) {
+
+            console.error("Error loading donations:", error);
+
+            historyList.innerHTML =
+                "<p>Unable to load donation history. Please try again.</p>";
+
+            requestsList.innerHTML =
+                "<p>Unable to load donation requests. Please try again.</p>";
+        }
+    }
+
+
+    // Initialize page
+    loadDonations();
+
+</script>
+
+<script src="../../js/app.js?v=20261128-my-donations" defer></script>
+
+{% endblock %}

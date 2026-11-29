@@ -1,0 +1,56 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - All Campaigns{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/campaigns.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<main class="page-content">
+
+    <!-- SEARCH -->
+    <div class="campaign-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="search"
+            placeholder="Search campaigns..."
+            aria-label="Search campaigns"
+        >
+    </div>
+
+    <!-- ALL CAMPAIGNS -->
+    <section class="featured-campaigns">
+
+        <div class="section-heading">
+            <div>
+                <h2>All Campaigns</h2>
+                <p>Discover campaigns that need your support.</p>
+            </div>
+
+            <a href="create-campaign.html" class="create-campaign-btn">
+                <i class="fa-solid fa-plus"></i>
+                Create Campaign
+            </a>
+        </div>
+
+        <div
+            class="campaign-grid"
+            id="campaignGrid"
+            aria-live="polite"
+        >
+            <p>Loading campaigns...</p>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/app.js?v=20261125-auth3" defer></script>
+<script src="../../js/campaigns-page.js?v=20261126-campaigns1" defer></script>
+{% endblock %}

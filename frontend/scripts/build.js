@@ -12,6 +12,10 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// ==========================================
+// PATHS
+// ==========================================
+
 const FRONTEND_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   ".."
@@ -20,17 +24,87 @@ const FRONTEND_ROOT = path.resolve(
 const HTML_ROOT = path.join(FRONTEND_ROOT, "html");
 const TEMPLATES_ROOT = path.join(FRONTEND_ROOT, "templates");
 const DIST_ROOT = path.join(FRONTEND_ROOT, "dist");
+// ==========================================
+// PAGE CONTEXTS
+// ==========================================
 
 const PAGE_CONTEXTS = {
+  // USER DASHBOARD
   "dashboard/dashboard.njk": {
     role: "user",
     activePage: "dashboard"
   },
+
+  // ADMIN DASHBOARD
   "dashboard/admin-dashboard.njk": {
     role: "admin",
     activePage: "dashboard"
+  },
+
+  // ADMIN MANAGE USERS
+  "dashboard/manage-users.njk": {
+    role: "admin",
+    activePage: "users"
+  },
+
+  // USER CAMPAIGNS
+  "donations/campaigns.njk": {
+    role: "user",
+    activePage: "campaigns"
+  },
+
+  "donations/campaign-details.njk": {
+    role: "user",
+    activePage: "campaigns"
+  },
+
+  // ADMIN CAMPAIGNS
+  "donations/manage-campaigns.njk": {
+    role: "admin",
+    activePage: "campaigns"
+  },
+
+  "donations/create-campaign.njk": {
+    role: "admin",
+    activePage: "campaigns"
+  },
+
+  // USER DONATIONS
+  "donations/donations.njk": {
+    role: "user",
+    activePage: "donations"
+  },
+
+  "donations/money-donation.njk": {
+    role: "user",
+    activePage: "donations"
+  },
+
+  "donations/review-donation.njk": {
+    role: "user",
+    activePage: "donations"
+  },
+
+  "donations/my-donations.njk": {
+    role: "user",
+    activePage: "donations"
+  },
+
+  "donations/clothes-donation.njk": {
+    role: "user",
+    activePage: "donations"
+  },
+
+  // ADMIN DONATIONS
+  "donations/manage-donations.njk": {
+    role: "admin",
+    activePage: "donations"
   }
 };
+
+// ==========================================
+// STATIC DIRECTORIES
+// ==========================================
 
 const STATIC_DIRECTORIES = [
   "css",
@@ -39,6 +113,10 @@ const STATIC_DIRECTORIES = [
   "assets"
 ];
 
+// ==========================================
+// NUNJUCKS
+// ==========================================
+
 const env = nunjucks.configure(
   [TEMPLATES_ROOT, FRONTEND_ROOT],
   {
@@ -46,6 +124,10 @@ const env = nunjucks.configure(
     noCache: true
   }
 );
+
+// ==========================================
+// HELPERS
+// ==========================================
 
 function toPosixPath(value) {
   return value.split(path.sep).join("/");
@@ -59,6 +141,10 @@ async function exists(target) {
     return false;
   }
 }
+
+// ==========================================
+// COPY STATIC FILES
+// ==========================================
 
 async function copyStaticFiles() {
   for (const directory of STATIC_DIRECTORIES) {
@@ -78,11 +164,13 @@ async function copyStaticFiles() {
   const indexFile = path.join(FRONTEND_ROOT, "index.html");
 
   if (await exists(indexFile)) {
-    await copyFile(indexFile, path.join(DIST_ROOT, "index.html"));
+    await copyFile(
+      indexFile,
+      path.join(DIST_ROOT, "index.html")
+    );
   }
 
-  // Transitional compatibility for existing pages that reference
-  // frontend/node_modules/bootstrap directly.
+  // Bootstrap compatibility
   const bootstrapDist = path.join(
     FRONTEND_ROOT,
     "node_modules",
@@ -99,6 +187,30 @@ async function copyStaticFiles() {
   }
 }
 
+// ==========================================
+// GET PAGE CONTEXT
+// ==========================================
+
+function getPageContext(pageKey) {
+  const context = PAGE_CONTEXTS[pageKey];
+
+  if (context) {
+    return context;
+  }
+
+  // Do not silently assign an unknown page to user/admin.
+  console.warn(`WARNING: No PAGE_CONTEXT configured for: ${pageKey}`);
+
+  return {
+    role: "user",
+    activePage: ""
+  };
+}
+
+// ==========================================
+// PROCESS HTML DIRECTORY
+// ==========================================
+
 async function processHtmlDirectory(sourceDirectory) {
   const entries = await readdir(sourceDirectory, {
     withFileTypes: true
@@ -112,9 +224,20 @@ async function processHtmlDirectory(sourceDirectory) {
       continue;
     }
 
-    const relativePath = path.relative(FRONTEND_ROOT, sourcePath);
-    const relativeOutputPath = relativePath.replace(/\.njk$/, ".html");
-    const outputPath = path.join(DIST_ROOT, relativeOutputPath);
+    const relativePath = path.relative(
+      FRONTEND_ROOT,
+      sourcePath
+    );
+
+    const relativeOutputPath = relativePath.replace(
+      /\.njk$/,
+      ".html"
+    );
+
+    const outputPath = path.join(
+      DIST_ROOT,
+      relativeOutputPath
+    );
 
     await mkdir(path.dirname(outputPath), {
       recursive: true
@@ -122,22 +245,38 @@ async function processHtmlDirectory(sourceDirectory) {
 
     if (entry.name.endsWith(".njk")) {
       const templateName = toPosixPath(relativePath);
+
       const pageKey = toPosixPath(
         path.relative(HTML_ROOT, sourcePath)
       );
 
-      const context = PAGE_CONTEXTS[pageKey] || {};
-      const rendered = env.render(templateName, context);
+      const context = getPageContext(pageKey);
 
-      await writeFile(outputPath, rendered, "utf-8");
+      const rendered = env.render(
+        templateName,
+        context
+      );
 
-      console.log(`Rendered: ${relativeOutputPath}`);
+      await writeFile(
+        outputPath,
+        rendered,
+        "utf-8"
+      );
+
+      console.log(
+        `Rendered: ${relativeOutputPath} [${context.role}]`
+      );
+
       continue;
     }
 
     await copyFile(sourcePath, outputPath);
   }
 }
+
+// ==========================================
+// BUILD
+// ==========================================
 
 async function build() {
   try {
@@ -151,13 +290,16 @@ async function build() {
     });
 
     await copyStaticFiles();
+
     await processHtmlDirectory(HTML_ROOT);
 
     console.log("\nFrontend build completed successfully.");
     console.log(`Output: ${DIST_ROOT}`);
+
   } catch (error) {
     console.error("\nFrontend build failed:");
     console.error(error);
+
     process.exitCode = 1;
   }
 }

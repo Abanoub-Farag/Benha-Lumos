@@ -44,6 +44,7 @@
     !isPublic &&
     !isCampaignsPage &&
     !isCampaignDetailsPage &&
+    page !== 'manage-campaigns' &&
     page !== 'money-donation' &&
     page !== 'review-donation' &&
     page !== 'donations' &&
@@ -113,27 +114,17 @@
   if (file.includes('dashboard')) load(user?.role === 'admin' ? 'Admin overview' : 'Your overview', `/dashboard/${user?.role === 'admin' ? 'admin' : 'user'}`);
   else if (file.includes('browse-requests') || file.includes('manage-help-requests')) load('Help requests', '/requests');
   else if (file.includes('create-request')) form('Create a help request', [{ name: 'title', label: 'Title', required: true }, { name: 'category', label: 'Category', required: true }, { name: 'region', label: 'Region', required: true }, { name: 'urgency', label: 'Urgency (low, medium, high, critical)' }, { name: 'contactPhone', label: 'Contact phone' }, { name: 'description', label: 'Description', type: 'textarea', required: true }], 'Publish request', data => api('/requests', { method: 'POST', body: data }));
-  else if (file.includes('campaign')) {
-    if (isCampaignDetailsPage) {
-      // Campaign details are handled by campaign-details-page.js.
-    } else if (file.includes('create-campaign')) {
-      // Create Campaign page is handled by its own form.
-    } else if (file.includes('manage-campaigns')) {
-      try {
-        const rows = list(await api('/campaigns?status=all'));
-        show(`<h2>Manage campaigns</h2>${rows.map(campaign => `<article><strong>${safe(campaign.title)}</strong><p>${safe(campaign.region)} · EGP ${safe(campaign.raisedAmount)} of ${safe(campaign.goalAmount)}</p><small>${safe(campaign.displayStatus || campaign.status)}</small><form data-id="${safe(campaign.id)}"><select name="action"><option value="submit">Submit for review</option><option value="approve">Approve</option><option value="reject">Reject</option><option value="publish">Publish</option><option value="unpublish">Unpublish</option><option value="archive">Archive</option></select><button>Apply</button></form></article>`).join('') || '<p>No campaigns yet.</p>'}`);
-        content.querySelectorAll('form').forEach(formElement => formElement.addEventListener('submit', async event => {
-          event.preventDefault();
-          try {
-            await api(`/campaigns/${encodeURIComponent(formElement.dataset.id)}/status`, { method: 'PATCH', body: { action: new FormData(formElement).get('action') } });
-            formElement.closest('article').querySelector('small').textContent = 'Campaign updated';
-          } catch (error) { alert(error.message); }
-        }));
-      } catch (error) { show(`<h2>Manage campaigns</h2><p role="alert">${safe(error.message)}</p>`); }
-    }
-    else if (!isCampaignsPage) load('Campaigns', '/campaigns');
+else if (file.includes('campaign')) {
+  if (isCampaignDetailsPage) {
+    // Campaign details are handled by campaign-details-page.js.
+  } else if (file.includes('create-campaign')) {
+    // Create Campaign page is handled by its own form.
+  } else if (file.includes('manage-campaigns')) {
+    // Manage Campaigns is handled by manage-campaigns.js.
+  } else if (!isCampaignsPage) {
+    load('Campaigns', '/campaigns');
   }
-
+}
   else if (file.includes('donation')) {
     if (page === 'donations' || page === 'manage-donations') {
       // Donations pages are handled by their own page scripts.

@@ -1,0 +1,375 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Donations{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/donations.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-actions">
+
+        <a href="my-donations.html" class="my-donations-link">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <span>My Donations</span>
+        </a>
+
+        <div class="donation-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                id="donationSearch"
+                placeholder="Search donation opportunities..."
+                aria-label="Search donation opportunities"
+            >
+        </div>
+
+    </div>
+</header>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                <span class="badge-dot"></span>
+                MAKE A DIFFERENCE
+            </span>
+
+            <h1>
+                Your Donation<br>
+                Can Change a Life
+            </h1>
+
+            <p class="hero-description">
+                Give what you can. Help someone get what they need.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="money-donation.html" class="btn btn-primary">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    Donate Money
+                </a>
+
+                <a href="clothes-donation.html" class="btn btn-outline">
+                    <i class="fa-solid fa-shirt"></i>
+                    Donate Clothes
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="../../images/donation.jpeg"
+                alt="Hands supporting a donation box"
+            >
+        </div>
+
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+
+    </section>
+
+    <!-- DONATION CATEGORIES -->
+    <section class="categories">
+
+        <a href="money-donation.html?campaign=winter-clothes" class="category-card">
+
+            <div class="category-icon icon-green">
+                <i class="fa-solid fa-heart-circle-bolt"></i>
+            </div>
+
+            <h2>Support Families</h2>
+
+            <p>
+                Provide essential needs and care.
+            </p>
+
+        </a>
+
+        <a href="money-donation.html?campaign=school-kits" class="category-card">
+
+            <div class="category-icon icon-orange">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <h2>Education</h2>
+
+            <p>
+                Help children get access to education.
+            </p>
+
+        </a>
+
+        <a href="money-donation.html?campaign=medical-supplies" class="category-card">
+
+            <div class="category-icon icon-blue">
+                <i class="fa-solid fa-briefcase-medical"></i>
+            </div>
+
+            <h2>Healthcare</h2>
+
+            <p>
+                Support medical care and treatment.
+            </p>
+
+        </a>
+
+        <a href="campaigns.html" class="category-card">
+
+            <div class="category-icon icon-yellow">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <h2>Build Communities</h2>
+
+            <p>
+                Create a stronger, brighter future.
+            </p>
+
+        </a>
+
+    </section>
+
+    <!-- FEATURED CAMPAIGNS -->
+    <section class="featured-campaigns">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Featured Campaigns</h2>
+
+                <p>
+                    Discover campaigns that need your support.
+                </p>
+            </div>
+
+            <a href="campaigns.html" class="view-all">
+                View All <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="campaign-grid" id="featuredCampaigns">
+            <p>Loading campaigns...</p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+
+<script>
+    const campaignImages = {
+        1: '../../images/photo-1488521787991-ed7bbaae773c.avif',
+        2: '../../images/63935c71333bf49b433a442364d2a635.jpg',
+        3: '../../images/32570ba08d550fd265997e1f2a04a131.jpg',
+        4: '../../images/3e93feb0777eb984125202906e922840.jpg',
+        5: '../../images/2254ecd8e6633e3272216c5436744f14.jpg',
+        6: '../../images/5c0cfce1ce978631ced2a5f9f8e82f1e.jpg'
+    };
+
+    const campaignCategories = {
+        1: 'Children',
+        2: 'Medical',
+        3: 'Education',
+        4: 'Food',
+        5: 'Community',
+        6: 'Healthcare'
+    };
+
+    let allCampaigns = [];
+
+    const campaignsContainer = document.getElementById('featuredCampaigns');
+    const donationSearch = document.getElementById('donationSearch');
+
+    // Prevent campaign data from being interpreted as HTML.
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => {
+            const entities = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+
+            return entities[character];
+        });
+    }
+
+    function renderCampaigns(campaigns, isSearching = false) {
+        campaignsContainer.innerHTML = '';
+
+        if (!campaigns.length) {
+            campaignsContainer.textContent = isSearching
+                ? 'No campaigns match your search.'
+                : 'No campaigns available.';
+
+            return;
+        }
+
+        // Show 3 featured campaigns by default.
+        // When searching, show all matching campaigns.
+        const campaignsToDisplay = isSearching
+            ? campaigns
+            : campaigns.slice(0, 3);
+
+        campaignsToDisplay.forEach(campaign => {
+            const goal = Number(campaign.goalAmount) || 0;
+            const raised = Number(campaign.raisedAmount) || 0;
+
+            const percentage = goal > 0
+                ? Math.min((raised / goal) * 100, 100)
+                : 0;
+
+            const image = campaignImages[campaign.id]
+                || '../../images/donation.jpeg';
+
+            const category = campaignCategories[campaign.id]
+                || campaign.category
+                || 'Community';
+
+            const campaignId = encodeURIComponent(campaign.id);
+            const campaignTitle = escapeHTML(campaign.title);
+            const campaignDescription = escapeHTML(campaign.description);
+            const safeCategory = escapeHTML(category);
+
+            const card = document.createElement('article');
+            card.className = 'campaign-card';
+
+            card.innerHTML = `
+                <a
+                    href="money-donation.html?campaign=${campaignId}"
+                    class="campaign-image"
+                >
+                    <img src="${image}" alt="${safeCategory}">
+
+                    <span class="campaign-category">
+                        ${safeCategory}
+                    </span>
+                </a>
+
+                <div class="campaign-body">
+
+                    <h3>
+                        <a href="money-donation.html?campaign=${campaignId}">
+                            ${campaignTitle}
+                        </a>
+                    </h3>
+
+                    <p>${campaignDescription}</p>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style="width: ${percentage}%;">
+                        </div>
+                    </div>
+
+                    <div class="campaign-stats">
+                        <strong>
+                            EGP ${raised.toLocaleString('en-US')}
+                            <span>raised</span>
+                        </strong>
+
+                        <span>${percentage.toFixed(0)}%</span>
+                    </div>
+
+                    <div class="campaign-footer">
+                        <span>
+                            Goal: EGP ${goal.toLocaleString('en-US')}
+                        </span>
+
+                        <a href="money-donation.html?campaign=${campaignId}">
+                            Donate →
+                        </a>
+                    </div>
+
+                </div>
+            `;
+
+            campaignsContainer.appendChild(card);
+
+            // Save the selected campaign before navigating.
+            card.querySelector('.campaign-footer a').addEventListener('click', () => {
+                sessionStorage.setItem(
+                    'donationCampaignId',
+                    String(campaign.id)
+                );
+            });
+        });
+    }
+
+    async function loadFeaturedCampaigns() {
+        try {
+            const result = await window.apiFetch('/campaigns');
+
+            allCampaigns = Array.isArray(result)
+                ? result
+                : Array.isArray(result?.data)
+                    ? result.data
+                    : Array.isArray(result?.data?.data)
+                        ? result.data.data
+                        : [];
+
+            allCampaigns.sort((a, b) => a.id - b.id);
+
+            renderCampaigns(allCampaigns);
+
+        } catch (error) {
+            console.error('Campaign loading error:', error);
+
+            campaignsContainer.textContent =
+                'Unable to load campaigns. Please try again later.';
+        }
+    }
+
+    // Search campaigns by title, description, category, or location.
+    donationSearch.addEventListener('input', event => {
+        const searchText = event.target.value.trim().toLowerCase();
+
+        if (!searchText) {
+            renderCampaigns(allCampaigns);
+            return;
+        }
+
+        const filteredCampaigns = allCampaigns.filter(campaign => {
+            const category = campaignCategories[campaign.id]
+                || campaign.category
+                || '';
+
+            const searchableText = [
+                campaign.title,
+                campaign.description,
+                category,
+                campaign.location,
+                campaign.summary
+            ].join(' ').toLowerCase();
+
+            return searchableText.includes(searchText);
+        });
+
+        renderCampaigns(filteredCampaigns, true);
+    });
+
+    loadFeaturedCampaigns();
+</script>
+
+<script src="../../js/app.js?v=20261125-auth3" defer></script>
+
+{% endblock %}

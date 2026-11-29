@@ -1,0 +1,292 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Home{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/public pages/lumos-home.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<div class="dashboard-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="page-content">
+
+        <div class="home-page">
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+                    <span class="welcome-badge">
+                        <span class="badge-dot"></span>
+                        MAKE AN IMPACT
+                    </span>
+
+                    <h1>Bringing Light Into People's Lives</h1>
+
+                    <p>
+                        Every contribution matters. Join us in creating a brighter future
+                        for those who need it most.
+                    </p>
+
+                    <div class="welcome-buttons">
+                        <a href="../donations/donations.html" class="btn btn-primary">
+                            <i class="fa-solid fa-heart"></i>
+                            Donate Now
+                        </a>
+
+                        <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="btn btn-outline">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                            Become a Volunteer
+                        </a>
+                    </div>
+                </div>
+
+                <div class="welcome-image">
+                    <img src="../../images/photo_2026-10-23_02-18-37.jpg"
+                         alt="Helping people through donations">
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-actions-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Choose how you want to make a difference.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a href="../donations/donations.html" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="quick-action-info">
+                            <h3>Make a Donation</h3>
+                            <p>Support people and families in need.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                    <a href="../requests/Browse-Requests.html" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fa-solid fa-inbox"></i>
+                        </div>
+                        <div class="quick-action-info">
+                            <h3>Browse Help Requests</h3>
+                            <p>Find people who need your support.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                    <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="quick-action-card">
+                        <div class="quick-action-icon">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                        </div>
+                        <div class="quick-action-info">
+                            <h3>Volunteer</h3>
+                            <p>Give your time and share your skills.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right action-arrow"></i>
+                    </a>
+
+                </div>
+            </section>
+
+
+            <!-- YOUR IMPACT -->
+            <section class="impact-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Impact</h2>
+                        <p>See the difference you're making.</p>
+                    </div>
+                </div>
+
+                <div class="impact-grid">
+
+                    <article class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="impact-info">
+                            <p>Total Donations</p>
+                            <h3 id="homeTotalDonations">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div class="impact-info">
+                            <p>Total Contributed</p>
+                            <h3 id="homeTotalContributed">—</h3>
+                        </div>
+                    </article>
+
+                    <article class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div class="impact-info">
+                            <p>Volunteer Activities</p>
+                            <h3 id="homeVolunteerActivities">0</h3>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+
+            <!-- RECENT ACTIVITY -->
+            <section class="recent-activity-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Keep track of your latest activities.</p>
+                    </div>
+
+                    <a href="../notifications.html" class="view-all">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="activity-list" id="homeRecentActivity">
+                    <p class="item-time">Loading your recent activities...</p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+
+        <!-- UPCOMING VOLUNTEER OPPORTUNITIES -->
+        <section class="widget-card">
+
+            <div class="widget-header">
+                <h3>Upcoming Volunteer Opportunities</h3>
+                <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="view-all">
+                    View All <i class="fa-solid fa-angle-right"></i>
+                </a>
+            </div>
+
+            <div class="widget-list">
+
+                <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="volunteer-item">
+                    <div class="volunteer-icon thumb-education">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="volunteer-info">
+                        <h4>Teach Children English</h4>
+                        <p><i class="fa-regular fa-calendar"></i> Oct 28, 2026</p>
+                        <p><i class="fa-solid fa-location-dot"></i> Cairo</p>
+                    </div>
+                    <i class="fa-solid fa-angle-right item-arrow"></i>
+                </a>
+
+                <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="volunteer-item">
+                    <div class="volunteer-icon thumb-community">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <div class="volunteer-info">
+                        <h4>Food Distribution Support</h4>
+                        <p><i class="fa-regular fa-calendar"></i> Nov 2, 2026</p>
+                        <p><i class="fa-solid fa-location-dot"></i> Giza</p>
+                    </div>
+                    <i class="fa-solid fa-angle-right item-arrow"></i>
+                </a>
+
+                <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="volunteer-item">
+                    <div class="volunteer-icon thumb-health">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="volunteer-info">
+                        <h4>Medical Camp Assistance</h4>
+                        <p><i class="fa-regular fa-calendar"></i> Nov 10, 2026</p>
+                        <p><i class="fa-solid fa-location-dot"></i> Alexandria</p>
+                    </div>
+                    <i class="fa-solid fa-angle-right item-arrow"></i>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- PROMO -->
+        <section class="widget-card promo-banner-card">
+
+            <div class="promo-icon">
+                <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+
+            <h3>Small actions make a big difference</h3>
+
+            <p>
+                Your support helps families, children and communities
+                build a better tomorrow.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURED CAMPAIGN -->
+        <section class="widget-card featured-campaign-widget">
+
+            <div class="widget-header">
+                <h3>Featured Campaign</h3>
+                <a href="../donations/campaigns.html" class="view-all">
+                    View All <i class="fa-solid fa-angle-right"></i>
+                </a>
+            </div>
+
+            <article class="featured-card">
+
+                <div class="featured-img-wrap">
+                    <img src="../../images/photo-1488521787991-ed7bbaae773c.avif"
+                         alt="Winter Clothes for Families">
+
+                    <span class="badge-tag">Featured</span>
+                </div>
+
+                <div class="featured-body">
+                    <h4>Winter Clothes for Families</h4>
+
+                    <p>
+                        Help families stay warm this winter by providing essential
+                        clothing to those who need it most.
+                    </p>
+
+                    <a href="../donations/campaigns.html" class="btn btn-primary btn-sm">
+                        Donate Now <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </article>
+
+        </section>
+
+    </aside>
+
+</div>
+
+{% endblock %}
+
+
+{% block pageScripts %}
+<script src="../../js/home-dashboard.js"></script>
+{% endblock %}

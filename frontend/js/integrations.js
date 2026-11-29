@@ -9,7 +9,7 @@
 
   const api = window.apiFetch;
   const user = window.auth?.getUser();
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const data = result => result?.data ?? result;
   const arr = result => Array.isArray(data(result)) ? data(result) : [];
   const notice = (host, message, isError = false) => {
@@ -19,8 +19,13 @@
     el.className = isError ? 'text-danger small' : 'text-success small'; el.textContent = message;
   };
 
-  document.querySelectorAll('.section-heading h2').forEach(el => { if (user) el.textContent = `Welcome, ${user.name || user.email}`; });
-  document.querySelectorAll('[data-lumos-user]').forEach(el => { if (user) el.textContent = user.name || user.email; });
+  document.querySelectorAll('.section-heading h2').forEach(el => { if (user) el.textContent = `Welcome, ${user.name || user.email}`; }); if (page === 'dashboard' || page === 'admin-dashboard') {
+    document.querySelectorAll('.section-heading h2').forEach(el => {
+      if (user) {
+        el.textContent = `Welcome, ${user.name || user.email}`;
+      }
+    });
+  } document.querySelectorAll('[data-lumos-user]').forEach(el => { if (user) el.textContent = user.name || user.email; });
   document.querySelectorAll('.btn-logout, [data-lumos-logout]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); window.auth.logout(); }));
 
   if (page.includes('dashboard')) initDashboard();
@@ -32,85 +37,85 @@
   if (page === 'users-manage') initMyRequests();
 
 
-async function initDashboard() {
-  const admin = adminPage;
-  const main = document.querySelector('main');
+  async function initDashboard() {
+    const admin = adminPage;
+    const main = document.querySelector('main');
 
-  // Find a panel by its visible heading.
-  const findPanel = (title) =>
-    [...document.querySelectorAll('.panel-title')]
-      .find(el => el.textContent.trim().toLowerCase() === title.toLowerCase())
-      ?.closest('.panel-card');
+    // Find a panel by its visible heading.
+    const findPanel = (title) =>
+      [...document.querySelectorAll('.panel-title')]
+        .find(el => el.textContent.trim().toLowerCase() === title.toLowerCase())
+        ?.closest('.panel-card');
 
-  // Format dates safely.
-  const formatDate = (value) => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '—';
+    // Format dates safely.
+    const formatDate = (value) => {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '—';
 
-    return date.toLocaleDateString(undefined, {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric'
-    });
-  };
-
-  const formatTimeAgo = (value) => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '';
-
-    const seconds = Math.round((date.getTime() - Date.now()) / 1000);
-    const abs = Math.abs(seconds);
-
-    if (abs < 60) return 'Just now';
-
-    const units = [
-      ['day', 86400],
-      ['hour', 3600],
-      ['minute', 60]
-    ];
-
-    const [unit, divisor] = units.find(([, size]) => abs >= size);
-    const amount = Math.round(seconds / divisor);
-
-    if (Math.abs(amount) >= 7 && unit === 'day') {
-      return formatDate(value);
-    }
-
-    return new Intl.RelativeTimeFormat(undefined, {
-      numeric: 'auto'
-    }).format(amount, unit);
-  };
-
-  const renderActivities = (panel, activities) => {
-    if (!panel) return;
-
-    // Remove only the existing activity items.
-    [...panel.children]
-      .filter(el => el.classList.contains('panel-item'))
-      .forEach(el => el.remove());
-
-    const link = panel.querySelector('.stat-link');
-
-    if (!activities.length) {
-      const empty = document.createElement('p');
-      empty.className = 'text-muted small';
-      empty.textContent = 'No recent activities.';
-      link
-        ? panel.insertBefore(empty, link)
-        : panel.appendChild(empty);
-      return;
-    }
-
-    const icons = {
-      donation: ['fa-gift', 'green'],
-      help_request: ['fa-shield-halved', 'yellow'],
-      volunteer: ['fa-user-check', 'blue']
+      return date.toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
     };
 
-    const html = activities.map(item => {
-      const [icon, color] = icons[item.type] || ['fa-clock', 'blue'];
+    const formatTimeAgo = (value) => {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
 
-      return `
+      const seconds = Math.round((date.getTime() - Date.now()) / 1000);
+      const abs = Math.abs(seconds);
+
+      if (abs < 60) return 'Just now';
+
+      const units = [
+        ['day', 86400],
+        ['hour', 3600],
+        ['minute', 60]
+      ];
+
+      const [unit, divisor] = units.find(([, size]) => abs >= size);
+      const amount = Math.round(seconds / divisor);
+
+      if (Math.abs(amount) >= 7 && unit === 'day') {
+        return formatDate(value);
+      }
+
+      return new Intl.RelativeTimeFormat(undefined, {
+        numeric: 'auto'
+      }).format(amount, unit);
+    };
+
+    const renderActivities = (panel, activities) => {
+      if (!panel) return;
+
+      // Remove only the existing activity items.
+      [...panel.children]
+        .filter(el => el.classList.contains('panel-item'))
+        .forEach(el => el.remove());
+
+      const link = panel.querySelector('.stat-link');
+
+      if (!activities.length) {
+        const empty = document.createElement('p');
+        empty.className = 'text-muted small';
+        empty.textContent = 'No recent activities.';
+        link
+          ? panel.insertBefore(empty, link)
+          : panel.appendChild(empty);
+        return;
+      }
+
+      const icons = {
+        donation: ['fa-gift', 'green'],
+        help_request: ['fa-shield-halved', 'yellow'],
+        volunteer: ['fa-user-check', 'blue']
+      };
+
+      const html = activities.map(item => {
+        const [icon, color] = icons[item.type] || ['fa-clock', 'blue'];
+
+        return `
         <div class="panel-item">
           <div class="icon-box small ${color}">
             <i class="fa-solid ${icon}"></i>
@@ -124,72 +129,72 @@ async function initDashboard() {
           </div>
         </div>
       `;
-    }).join('');
+      }).join('');
 
-    link
-      ? link.insertAdjacentHTML('beforebegin', html)
-      : panel.insertAdjacentHTML('beforeend', html);
-  };
+      link
+        ? link.insertAdjacentHTML('beforebegin', html)
+        : panel.insertAdjacentHTML('beforeend', html);
+    };
 
-  try {
-    const response = await api(`/dashboard/${admin ? 'admin' : 'user'}`);
-    const result = data(response) || {};
-    const stats = result.stats || result;
+    try {
+      const response = await api(`/dashboard/${admin ? 'admin' : 'user'}`);
+      const result = data(response) || {};
+      const stats = result.stats || result;
 
-    // 1. Statistics cards.
-    const cards = [...document.querySelectorAll('.stat-card')];
+      // 1. Statistics cards.
+      const cards = [...document.querySelectorAll('.stat-card')];
 
-    const values = admin
-      ? [
+      const values = admin
+        ? [
           stats.pendingRequests ?? 0,
           stats.totalUsers ?? 0,
           `${Number(stats.totalDonations || 0).toLocaleString()} EGP`,
           stats.activeCampaigns ?? 0
         ]
-      : [
+        : [
           stats.donations?.total ?? 0,
           stats.helpRequests?.total ?? 0,
           stats.volunteerApplications ?? 0,
           stats.ongoingCampaigns ?? 0
         ];
 
-    cards.forEach((card, index) => {
-      const value = card.querySelector('.stat-number');
-      if (value && values[index] !== undefined) {
-        value.textContent = values[index];
-      }
-    });
+      cards.forEach((card, index) => {
+        const value = card.querySelector('.stat-number');
+        if (value && values[index] !== undefined) {
+          value.textContent = values[index];
+        }
+      });
 
-    // 2. Recent activities.
-    const activities = admin
-      ? (Array.isArray(result.recentActivity) ? result.recentActivity : [])
-      : (Array.isArray(result.recentActivities) ? result.recentActivities : []);
+      // 2. Recent activities.
+      const activities = admin
+        ? (Array.isArray(result.recentActivity) ? result.recentActivity : [])
+        : (Array.isArray(result.recentActivities) ? result.recentActivities : []);
 
-    renderActivities(
-      findPanel(admin ? 'Recent Activity' : 'Recent Activities'),
-      activities
-    );
+      renderActivities(
+        findPanel(admin ? 'Recent Activity' : 'Recent Activities'),
+        activities
+      );
 
-    // 3. Admin pending requests.
-    if (admin) {
-      const tbody = document.querySelector('.admin-table tbody');
+      // 3. Admin pending requests.
+      if (admin) {
+        const tbody = document.querySelector('.admin-table tbody');
 
-      if (tbody) {
-        const requests = Array.isArray(result.pendingRequestsList)
-          ? result.pendingRequestsList
-          : [];
+        if (tbody) {
+          const requests = Array.isArray(result.pendingRequestsList)
+            ? result.pendingRequestsList
+            : [];
 
-        const statusClasses = [
-          'pending',
-          'approved',
-          'in-progress',
-          'completed',
-          'rejected',
-          'cancelled'
-        ];
+          const statusClasses = [
+            'pending',
+            'approved',
+            'in-progress',
+            'completed',
+            'rejected',
+            'cancelled'
+          ];
 
-        tbody.innerHTML = requests.length
-          ? requests.map(request => {
+          tbody.innerHTML = requests.length
+            ? requests.map(request => {
               const status = String(request.status || 'pending')
                 .toLowerCase()
                 .replace(/_/g, '-');
@@ -218,41 +223,41 @@ async function initDashboard() {
                 </tr>
               `;
             }).join('')
-          : `
+            : `
               <tr>
                 <td colspan="6" class="text-center text-muted">
                   No pending requests.
                 </td>
               </tr>
             `;
-      }
+        }
 
-      // 4. Campaign progress.
-      const campaignPanel = findPanel('Campaign Progress');
+        // 4. Campaign progress.
+        const campaignPanel = findPanel('Campaign Progress');
 
-      if (campaignPanel) {
-        [...campaignPanel.children]
-          .filter(el => el.classList.contains('progress-item'))
-          .forEach(el => el.remove());
+        if (campaignPanel) {
+          [...campaignPanel.children]
+            .filter(el => el.classList.contains('progress-item'))
+            .forEach(el => el.remove());
 
-        const campaigns = Array.isArray(result.campaignProgress)
-          ? result.campaignProgress
-          : [];
+          const campaigns = Array.isArray(result.campaignProgress)
+            ? result.campaignProgress
+            : [];
 
-        if (!campaigns.length) {
-          const empty = document.createElement('p');
-          empty.className = 'text-muted small';
-          empty.textContent = 'No active campaigns.';
-          campaignPanel.appendChild(empty);
-        } else {
-          const html = campaigns.map(campaign => {
-            const rawPercentage = Number(campaign.percentage);
-            const percentage = Number.isFinite(rawPercentage)
-              ? Math.max(0, rawPercentage)
-              : 0;
-            const barWidth = Math.min(percentage, 100);
+          if (!campaigns.length) {
+            const empty = document.createElement('p');
+            empty.className = 'text-muted small';
+            empty.textContent = 'No active campaigns.';
+            campaignPanel.appendChild(empty);
+          } else {
+            const html = campaigns.map(campaign => {
+              const rawPercentage = Number(campaign.percentage);
+              const percentage = Number.isFinite(rawPercentage)
+                ? Math.max(0, rawPercentage)
+                : 0;
+              const barWidth = Math.min(percentage, 100);
 
-            return `
+              return `
               <div class="progress-item">
                 <div class="progress-top">
                   <span>${esc(campaign.title)}</span>
@@ -266,20 +271,20 @@ async function initDashboard() {
                 </div>
               </div>
             `;
-          }).join('');
+            }).join('');
 
-          campaignPanel.insertAdjacentHTML('beforeend', html);
+            campaignPanel.insertAdjacentHTML('beforeend', html);
+          }
         }
       }
+    } catch (error) {
+      notice(
+        main,
+        `Dashboard could not be loaded: ${error.message}`,
+        true
+      );
     }
-  } catch (error) {
-    notice(
-      main,
-      `Dashboard could not be loaded: ${error.message}`,
-      true
-    );
   }
-}
 
 
   async function initProfile() {
@@ -302,7 +307,7 @@ async function initDashboard() {
         edit?.addEventListener('click', event => { event.preventDefault(); form.hidden = !form.hidden; });
         form.addEventListener('submit', async event => {
           event.preventDefault(); const body = Object.fromEntries(new FormData(form));
-          try { const updated = data(await api('/profile/me', { method:'PUT', body })); profile.name = updated.name; profile.phone = updated.phone; profile.region = updated.region; [profile.name, profile.email, profile.phone || '—', profile.region || '—'].forEach((value, i) => { const dd = rows[i]?.querySelector('dd'); if (dd) dd.textContent = value; }); if (user) { user.name = updated.name; localStorage.setItem('user', JSON.stringify(user)); } notice(form, 'Profile saved.'); }
+          try { const updated = data(await api('/profile/me', { method: 'PUT', body })); profile.name = updated.name; profile.phone = updated.phone; profile.region = updated.region;[profile.name, profile.email, profile.phone || '—', profile.region || '—'].forEach((value, i) => { const dd = rows[i]?.querySelector('dd'); if (dd) dd.textContent = value; }); if (user) { user.name = updated.name; localStorage.setItem('user', JSON.stringify(user)); } notice(form, 'Profile saved.'); }
           catch (error) { notice(form, error.message, true); }
         });
       }
@@ -342,13 +347,13 @@ async function initDashboard() {
         const id = e.target.dataset.read || e.target.dataset.delete;
         if (!id) return;
         try {
-          if (e.target.dataset.read) { await api(`/notifications/${id}/read`, { method: 'PATCH' }); notifications = notifications.map(n => n.id == id ? {...n, isRead: true} : n); }
+          if (e.target.dataset.read) { await api(`/notifications/${id}/read`, { method: 'PATCH' }); notifications = notifications.map(n => n.id == id ? { ...n, isRead: true } : n); }
           else { await api(`/notifications/${id}`, { method: 'DELETE' }); notifications = notifications.filter(n => n.id != id); }
           render();
         } catch (error) { notice(host, error.message, true); }
       });
       document.querySelector('#markAllReadModal [data-bs-dismiss="modal"]')?.addEventListener('click', async () => {
-        try { await Promise.all(notifications.filter(n => !n.isRead).map(n => api(`/notifications/${n.id}/read`, { method: 'PATCH' }))); notifications = notifications.map(n => ({...n, isRead:true})); render(); }
+        try { await Promise.all(notifications.filter(n => !n.isRead).map(n => api(`/notifications/${n.id}/read`, { method: 'PATCH' }))); notifications = notifications.map(n => ({ ...n, isRead: true })); render(); }
         catch (error) { notice(host, error.message, true); }
       });
     } catch (error) { host.innerHTML = `<p class="text-danger">${esc(error.message)}</p>`; }
@@ -384,7 +389,7 @@ async function initDashboard() {
       }
       detailForm.addEventListener('submit', async e => {
         e.preventDefault(); const button = detailForm.querySelector('[type="submit"]'); button.disabled = true;
-        try { if (!opportunityId) throw new Error('This opportunity link is missing its ID.'); await api(`/volunteers/opportunities/${encodeURIComponent(opportunityId)}/apply`, { method:'POST', body:{ phone: user?.phone || null, notes: document.querySelector('#app-message').value } }); notice(detailForm.parentElement, 'Your application was submitted.'); }
+        try { if (!opportunityId) throw new Error('This opportunity link is missing its ID.'); await api(`/volunteers/opportunities/${encodeURIComponent(opportunityId)}/apply`, { method: 'POST', body: { phone: user?.phone || null, notes: document.querySelector('#app-message').value } }); notice(detailForm.parentElement, 'Your application was submitted.'); }
         catch (error) { notice(detailForm.parentElement, error.message, true); }
         finally { button.disabled = false; }
       });
@@ -393,7 +398,7 @@ async function initDashboard() {
     if (manageForm) manageForm.addEventListener('submit', async e => {
       e.preventDefault(); const v = id => document.getElementById(id)?.value || '';
       try {
-        await api('/volunteers/opportunities', { method:'POST', body:{ title:v('opp-title'), category:v('opp-category'), description:v('opp-description'), location:v('opp-location'), opportunityType:v('opp-type'), startDate:v('opp-start'), endDate:v('opp-end') || null, spotsTotal:Number(v('opp-capacity') || 10) } });
+        await api('/volunteers/opportunities', { method: 'POST', body: { title: v('opp-title'), category: v('opp-category'), description: v('opp-description'), location: v('opp-location'), opportunityType: v('opp-type'), startDate: v('opp-start'), endDate: v('opp-end') || null, spotsTotal: Number(v('opp-capacity') || 10) } });
         notice(manageForm, 'Opportunity created.'); manageForm.reset();
       } catch (error) { notice(manageForm, error.message, true); }
     });
@@ -408,7 +413,7 @@ async function initDashboard() {
           tables[0].innerHTML = oppRows.map(o => `<tr><td><div class="opportunity-cell"><div><strong>${esc(o.title)}</strong><small>${esc(o.category)} · ${esc(o.opportunityType)}</small></div></div></td><td>${o.applicationsCount || 0} applicants</td><td>${esc(o.endDate || '—')}</td><td><span class="status-pill">${esc(o.status)}</span></td><td><div class="table-actions"><a href="volunteer-details.html?id=${encodeURIComponent(o.id)}" aria-label="View opportunity">View</a><button type="button" data-opportunity-status="${esc(o.id)}" data-next-status="${o.status === 'open' ? 'closed' : 'open'}">${o.status === 'open' ? 'Close' : 'Publish'}</button></div></td></tr>`).join('') || '<tr><td colspan="5">No volunteer opportunities yet.</td></tr>';
           tables[0].addEventListener('click', async e => {
             const button = e.target.closest('[data-opportunity-status]'); if (!button) return;
-            try { await api(`/volunteers/opportunities/${button.dataset.opportunityStatus}/status`, { method:'PATCH', body:{ status:button.dataset.nextStatus } }); button.closest('tr').querySelector('.status-pill').textContent = button.dataset.nextStatus; button.dataset.nextStatus = button.dataset.nextStatus === 'open' ? 'closed' : 'open'; button.textContent = button.dataset.nextStatus === 'closed' ? 'Close' : 'Publish'; }
+            try { await api(`/volunteers/opportunities/${button.dataset.opportunityStatus}/status`, { method: 'PATCH', body: { status: button.dataset.nextStatus } }); button.closest('tr').querySelector('.status-pill').textContent = button.dataset.nextStatus; button.dataset.nextStatus = button.dataset.nextStatus === 'open' ? 'closed' : 'open'; button.textContent = button.dataset.nextStatus === 'closed' ? 'Close' : 'Publish'; }
             catch (error) { notice(tables[0].parentElement, error.message, true); }
           });
         }
@@ -416,7 +421,7 @@ async function initDashboard() {
           tables[1].innerHTML = appRows.map(a => `<tr><td><div class="opportunity-cell"><div><strong>${esc(a.applicant?.name || 'Applicant')}</strong><small>${esc(a.applicant?.email || '')}</small></div></div></td><td>${esc(a.opportunity?.title)}</td><td>${esc(new Date(a.appliedAt).toLocaleDateString())}</td><td><span class="status-pill">${esc(a.status)}</span></td><td><div class="applicant-actions"><button type="button" data-application-status="${esc(a.id)}" data-status="accepted" ${a.status === 'accepted' ? 'disabled' : ''}>Approve</button><button type="button" data-application-status="${esc(a.id)}" data-status="rejected" ${a.status === 'rejected' ? 'disabled' : ''}>Reject</button></div></td></tr>`).join('') || '<tr><td colspan="5">No volunteer applications yet.</td></tr>';
           tables[1].addEventListener('click', async e => {
             const button = e.target.closest('[data-application-status]'); if (!button) return;
-            try { const changed = data(await api(`/volunteers/applications/${button.dataset.applicationStatus}/status`, { method:'PATCH', body:{ status:button.dataset.status } })); const row = button.closest('tr'); row.querySelector('.status-pill').textContent = changed.status; row.querySelectorAll('button').forEach(b => b.disabled = b.dataset.status === changed.status); }
+            try { const changed = data(await api(`/volunteers/applications/${button.dataset.applicationStatus}/status`, { method: 'PATCH', body: { status: button.dataset.status } })); const row = button.closest('tr'); row.querySelector('.status-pill').textContent = changed.status; row.querySelectorAll('button').forEach(b => b.disabled = b.dataset.status === changed.status); }
             catch (error) { notice(tables[1].parentElement, error.message, true); }
           });
         }
@@ -437,12 +442,12 @@ async function initDashboard() {
     const table = document.querySelector('tbody'); if (!table) return;
     try {
       const rows = arr(await api('/users'));
-      table.innerHTML = rows.map(u => `<tr><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${u.isActive ? 'Active' : 'Inactive'}</td><td><select data-role="${esc(u.id)}"><option value="user" ${u.role === 'user'?'selected':''}>User</option><option value="admin" ${u.role === 'admin'?'selected':''}>Admin</option></select> <button class="btn btn-sm btn-outline-primary" data-save-role="${esc(u.id)}">Save role</button> <button class="btn btn-sm btn-outline-secondary" data-toggle-user="${esc(u.id)}" data-active="${u.isActive}">${u.isActive ? 'Deactivate' : 'Activate'}</button></td></tr>`).join('') || '<tr><td colspan="6">No users found.</td></tr>';
+      table.innerHTML = rows.map(u => `<tr><td>${esc(u.id)}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${u.isActive ? 'Active' : 'Inactive'}</td><td><select data-role="${esc(u.id)}"><option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select> <button class="btn btn-sm btn-outline-primary" data-save-role="${esc(u.id)}">Save role</button> <button class="btn btn-sm btn-outline-secondary" data-toggle-user="${esc(u.id)}" data-active="${u.isActive}">${u.isActive ? 'Deactivate' : 'Activate'}</button></td></tr>`).join('') || '<tr><td colspan="6">No users found.</td></tr>';
       table.addEventListener('click', async e => {
         const id = e.target.dataset.saveRole || e.target.dataset.toggleUser; if (!id) return;
         try {
-          if (e.target.dataset.saveRole) await api(`/users/${id}/role`, { method:'PATCH', body:{ role:table.querySelector(`[data-role="${id}"]`).value } });
-          else { const active = e.target.dataset.active !== 'true'; await api(`/users/${id}/status`, { method:'PATCH', body:{ isActive:active } }); e.target.dataset.active = String(active); e.target.textContent = active ? 'Deactivate' : 'Activate'; }
+          if (e.target.dataset.saveRole) await api(`/users/${id}/role`, { method: 'PATCH', body: { role: table.querySelector(`[data-role="${id}"]`).value } });
+          else { const active = e.target.dataset.active !== 'true'; await api(`/users/${id}/status`, { method: 'PATCH', body: { isActive: active } }); e.target.dataset.active = String(active); e.target.textContent = active ? 'Deactivate' : 'Activate'; }
           notice(table.parentElement, 'User updated.');
         } catch (error) { notice(table.parentElement, error.message, true); }
       });
@@ -455,7 +460,7 @@ async function initDashboard() {
     const adminName = document.querySelector('#admin-name'); if (adminName && user) adminName.textContent = user.name || user.email;
     const all = [];
     let selected = null;
-    const maskEmail = email => { const [name, domain=''] = String(email || '').split('@'); return `${name.slice(0,1)}***@${domain}`; };
+    const maskEmail = email => { const [name, domain = ''] = String(email || '').split('@'); return `${name.slice(0, 1)}***@${domain}`; };
     const maskPhone = phone => phone ? `${'•'.repeat(Math.max(0, phone.length - 3))}${phone.slice(-3)}` : '—';
     const render = () => {
       const query = (q.value || '').trim().toLowerCase();
@@ -495,13 +500,13 @@ async function initDashboard() {
       document.querySelector('#form-role')?.addEventListener('submit', async e => {
         e.preventDefault(); if (!selected) return;
         const err = document.querySelector('#role-err');
-        try { const updated = data(await api(`/users/${selected.id}/role`, { method:'PATCH', body:{ role:document.querySelector('#new-role').value } })); Object.assign(selected, updated); document.querySelector('#dlg-role').close(); render(); }
+        try { const updated = data(await api(`/users/${selected.id}/role`, { method: 'PATCH', body: { role: document.querySelector('#new-role').value } })); Object.assign(selected, updated); document.querySelector('#dlg-role').close(); render(); }
         catch (error) { err.textContent = error.message; err.hidden = false; }
       });
       document.querySelector('#form-status')?.addEventListener('submit', async e => {
         e.preventDefault(); if (!selected) return;
         const err = document.querySelector('#status-err');
-        try { const updated = data(await api(`/users/${selected.id}/status`, { method:'PATCH', body:{ isActive:document.querySelector('#new-status').value === 'active' } })); Object.assign(selected, updated); document.querySelector('#dlg-status').close(); render(); }
+        try { const updated = data(await api(`/users/${selected.id}/status`, { method: 'PATCH', body: { isActive: document.querySelector('#new-status').value === 'active' } })); Object.assign(selected, updated); document.querySelector('#dlg-status').close(); render(); }
         catch (error) { err.textContent = error.message; err.hidden = false; }
       });
       document.querySelectorAll('[data-close], #dlg-view [value="close"]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
@@ -518,7 +523,7 @@ async function initDashboard() {
       host.addEventListener('click', async e => {
         const button = e.target.closest('[data-request-status]'); if (!button) return;
         const card = button.closest('[data-request]');
-        try { await api(`/requests/${card.dataset.request}/status`, { method:'PATCH', body:{ status:button.dataset.requestStatus } }); card.remove(); if (!host.querySelector('[data-request]')) host.innerHTML = '<p class="text-muted">No requests are waiting for review.</p>'; }
+        try { await api(`/requests/${card.dataset.request}/status`, { method: 'PATCH', body: { status: button.dataset.requestStatus } }); card.remove(); if (!host.querySelector('[data-request]')) host.innerHTML = '<p class="text-muted">No requests are waiting for review.</p>'; }
         catch (error) { notice(host, error.message, true); }
       });
     } catch (error) { host.innerHTML = `<p class="text-danger">${esc(error.message)}</p>`; }
@@ -534,10 +539,10 @@ async function initDashboard() {
       if (stats[0]) stats[0].textContent = rows.length;
       if (stats[1]) stats[1].textContent = rows.filter(r => r.status === 'approved').length;
       if (stats[2]) stats[2].textContent = rows.filter(r => r.status === 'pending').length;
-      host.innerHTML = rows.length ? rows.map(r => `<article class="manage-card"><div class="manage-card-header"><h3 class="manage-card-title"><a href="Request-Details.html?id=${encodeURIComponent(r.id)}">${esc(r.title)}</a></h3><p class="manage-card-meta">${esc(r.category)} · ${esc(r.region)}</p></div><div class="status-row"><span class="status-badge ${esc(r.status)}">${esc(r.status.replace('_',' '))}</span></div><p>${esc(r.description)}</p>${r.status === 'pending' ? `<button type="button" class="action-pill" data-cancel-request="${r.id}">Cancel request</button>` : ''}</article>`).join('') : '<p class="text-muted">You have not submitted any requests yet.</p>';
+      host.innerHTML = rows.length ? rows.map(r => `<article class="manage-card"><div class="manage-card-header"><h3 class="manage-card-title"><a href="Request-Details.html?id=${encodeURIComponent(r.id)}">${esc(r.title)}</a></h3><p class="manage-card-meta">${esc(r.category)} · ${esc(r.region)}</p></div><div class="status-row"><span class="status-badge ${esc(r.status)}">${esc(r.status.replace('_', ' '))}</span></div><p>${esc(r.description)}</p>${r.status === 'pending' ? `<button type="button" class="action-pill" data-cancel-request="${r.id}">Cancel request</button>` : ''}</article>`).join('') : '<p class="text-muted">You have not submitted any requests yet.</p>';
       host.addEventListener('click', async e => {
         const button = e.target.closest('[data-cancel-request]'); if (!button) return;
-        try { await api(`/requests/${button.dataset.cancelRequest}`, { method:'DELETE' }); button.closest('.manage-card').remove(); }
+        try { await api(`/requests/${button.dataset.cancelRequest}`, { method: 'DELETE' }); button.closest('.manage-card').remove(); }
         catch (error) { notice(host, error.message, true); }
       });
     } catch (error) { host.innerHTML = `<p class="text-danger">${esc(error.message)}</p>`; }

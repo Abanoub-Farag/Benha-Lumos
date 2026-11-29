@@ -3,186 +3,199 @@
 {% block title %}Lumos - User Dashboard{% endblock %}
 
 {% block pageStyles %}
-
 {% endblock %}
 
 {% block pageContent %}
 
 {% include "components/dashboard-header.njk" %}
 
-<main class="page-content">
+<div class="page-content">
 
-                <!-- SECTION HEADING -->
-                <div class="section-heading">
-                    <div>
-                        <h2>Welcome back, Ahmed! 👋</h2>
-                        <p>Together we create a bigger impact.</p>
-                    </div>
+    <!-- SECTION HEADING -->
+    <div class="section-heading">
+        <div>
+            <h2>Welcome back! 👋</h2>
+            <p>Together we create a bigger impact.</p>
+        </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <section class="row g-3 mb-4">
+
+        <!-- MY DONATIONS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
                 </div>
 
-                <!-- STAT CARDS -->
-                <section class="row g-3 mb-4">
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box green">
-                                <i class="fa-solid fa-hand-holding-heart"></i>
-                            </div>
-                            <p class="stat-label">My Donations</p>
-                            <p class="stat-number">3</p>
-                            <a href="../donations/my-donations.html" class="stat-link">
-                                <span>View details</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+                <p class="stat-label">My Donations</p>
+                <p class="stat-number">0</p>
 
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box yellow">
-                                <i class="fa-solid fa-heart"></i>
-                            </div>
-                            <p class="stat-label">Help Requests</p>
-                            <p class="stat-number">1</p>
-                            <a href="../requests/Browse-Requests.html" class="stat-link" data-auth-next>
-                                <span>View details</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+                <a href="../donations/my-donations.html" class="stat-link">
+                    <span>View details</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box green">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                            <p class="stat-label">Volunteer Activities</p>
-                            <p class="stat-number">2</p>
-                            <a href="../volunter/Lumos-My-Volunteer-Applications.html" class="stat-link">
-                                <span>View details</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+        <!-- HELP REQUESTS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box yellow">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
 
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box blue">
-                                <i class="fa-solid fa-bullhorn"></i>
-                            </div>
-                            <p class="stat-label">Ongoing Campaigns</p>
-                            <p class="stat-number">1</p>
-                            <a href="../donations/campaigns.html" class="stat-link">
-                                <span>View details</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </section>
+                <p class="stat-label">Help Requests</p>
+                <p class="stat-number">0</p>
 
-                <!-- PANELS SECTION -->
-                <section class="row g-4">
+                <a href="../requests/Browse-Requests.html"
+                   class="stat-link"
+                   data-auth-next>
+                    <span>View details</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
-                    <!-- Recent Activities -->
-                    <div class="col-12 col-lg-7">
-                        <div class="panel-card">
-                            <h3 class="panel-title">Recent Activities</h3>
+        <!-- VOLUNTEER ACTIVITIES -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
 
-                            <div class="panel-item">
-                                <div class="icon-box small green">
-                                    <i class="fa-solid fa-gift"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">You donated to Winter Clothes for Families</p>
-                                    <p class="item-time">2 hours ago</p>
-                                </div>
-                            </div>
+                <p class="stat-label">Volunteer Activities</p>
+                <p class="stat-number">0</p>
 
-                            <div class="panel-item">
-                                <div class="icon-box small blue">
-                                    <i class="fa-solid fa-user-check"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Your volunteer application was accepted</p>
-                                    <p class="item-time">1 day ago</p>
-                                </div>
-                            </div>
+                <a href="../volunter/Lumos-My-Volunteer-Applications.html"
+                   class="stat-link">
+                    <span>View details</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
-                            <div class="panel-item">
-                                <div class="icon-box small yellow">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Request #1234 status updated to In Progress</p>
-                                    <p class="item-time">2 days ago</p>
-                                </div>
-                            </div>
+        <!-- ONGOING CAMPAIGNS -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
 
-                            <a href="../notifications.html" class="stat-link">
-                                <span>View all activities</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+                <p class="stat-label">Ongoing Campaigns</p>
+                <p class="stat-number">0</p>
 
-                    <!-- Upcoming Events -->
-                    <div class="col-12 col-lg-5">
-                        <div class="panel-card">
-                            <h3 class="panel-title">Upcoming Events</h3>
+                <a href="../donations/campaigns.html" class="stat-link">
+                    <span>View details</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
 
-                            <div class="panel-item">
-                                <div class="icon-box small blue">
-                                    <i class="fa-regular fa-calendar"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Community Food Distribution</p>
-                                    <p class="item-time">Apr 25, 2025 · 9:00 AM</p>
-                                </div>
-                            </div>
+    </section>
 
-                            <div class="panel-item">
-                                <div class="icon-box small yellow">
-                                    <i class="fa-solid fa-book-open"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Children Teaching Program</p>
-                                    <p class="item-time">Apr 28, 2025 · 10:00 AM</p>
-                                </div>
-                            </div>
+   <!-- PANELS SECTION -->
+<section class="row g-4">
 
-                            <div class="panel-item">
-                                <div class="icon-box small green">
-                                    <i class="fa-solid fa-heart-pulse"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Health Awareness Campaign</p>
-                                    <p class="item-time">May 2, 2025 · 5:00 PM</p>
-                                </div>
-                            </div>
+    <!-- RECENT ACTIVITIES -->
+    <div class="col-12 col-lg-7">
+        <div class="panel-card">
 
-                            <a href="../volunter/Lumos-Volunteer-Opportunities.html" class="stat-link">
-                                <span>View all events</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+            <h3 class="panel-title">Recent Activities</h3>
 
-                </section>
+            <div id="recentActivities">
+                <p class="item-time">Loading activities...</p>
+            </div>
 
-            </main>
+            <a href="../notifications.html" class="stat-link">
+                <span>View all activities</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- UPCOMING EVENTS -->
+    <div class="col-12 col-lg-5">
+        <div class="panel-card">
+
+            <h3 class="panel-title">Upcoming Events</h3>
+
+            <div class="panel-item">
+                <div class="icon-box small blue">
+                    <i class="fa-regular fa-calendar"></i>
+                </div>
+
+                <div>
+                    <p class="item-title">Community Food Distribution</p>
+                    <p class="item-time">Apr 25, 2025 · 9:00 AM</p>
+                </div>
+            </div>
+
+            <div class="panel-item">
+                <div class="icon-box small yellow">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div>
+                    <p class="item-title">Children Teaching Program</p>
+                    <p class="item-time">Apr 28, 2025 · 10:00 AM</p>
+                </div>
+            </div>
+
+            <div class="panel-item">
+                <div class="icon-box small green">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <p class="item-title">Health Awareness Campaign</p>
+                    <p class="item-time">May 2, 2025 · 5:00 PM</p>
+                </div>
+            </div>
+
+            <a href="../volunter/Lumos-Volunteer-Opportunities.html"
+               class="stat-link">
+                <span>View all events</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+</div>
 
 {% endblock %}
 
 {% block pageScripts %}
+
 <script>
-        document.querySelectorAll('a[data-auth-next]').forEach(function (link) {
-            link.addEventListener('click', function (event) {
-                if (window.auth && !window.auth.isAuthenticated()) {
-                    event.preventDefault();
-                    var login = new URL('../public pages/lumos-login.html', window.location.href);
-                    login.searchParams.set('next', new URL(link.href, window.location.href).pathname);
-                    window.location.href = login.href;
-                }
-            });
+    document.querySelectorAll('a[data-auth-next]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+
+            if (window.auth && !window.auth.isAuthenticated()) {
+                event.preventDefault();
+
+                var login = new URL(
+                    '../public pages/lumos-login.html',
+                    window.location.href
+                );
+
+                login.searchParams.set(
+                    'next',
+                    new URL(link.href, window.location.href).pathname
+                );
+
+                window.location.href = login.href;
+            }
+
         });
-    </script>
+    });
+</script>
+
+<script src="../../js/user-dashboard.js"></script>
+
 {% endblock %}

@@ -944,11 +944,14 @@ body.modal-open {
 .modal-overlay {
     position: absolute;
     inset: 0;
+    z-index: 0;
     background: rgba(16, 47, 88, 0.5);
 }
 
 .modal-dialog {
     position: relative;
+    z-index: 1;
+    pointer-events: auto;
     width: 100%;
     max-width: 520px;
     max-height: calc(100vh - 32px);
@@ -1379,4 +1382,8 @@ body.modal-open {
     .action-btn:hover:not(:disabled) {
         transform: none;
     }
+}
+/* Fix edit modal interactions */
+body #editModal.modal .modal-dialog {
+    pointer-events: auto !important;
 }
