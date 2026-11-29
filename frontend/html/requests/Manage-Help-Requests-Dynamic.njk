@@ -1,0 +1,265 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Manage Help Requests{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/global.css">
+<link rel="stylesheet" href="../../css/requests/Manage-Help-Requests.css">
+
+<style>
+    .admin-requests-page {
+        padding-bottom: 40px;
+    }
+
+    .admin-requests-page .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .admin-requests-page .section-heading h2 {
+        margin-bottom: 6px;
+    }
+
+    .admin-requests-page .section-heading p {
+        color: var(--text-secondary);
+    }
+
+    .request-toolbar {
+        display: flex;
+        gap: 12px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+    }
+
+    .request-toolbar input,
+    .request-toolbar select {
+        min-height: 42px;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .request-toolbar input {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .admin-request-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-request-card h3 {
+        margin: 0;
+    }
+
+    .admin-request-card p {
+        margin: 0;
+    }
+
+    .request-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+    }
+
+    .request-admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+    }
+
+    .request-admin-actions button {
+        border: none;
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 0.85rem;
+    }
+
+    .request-admin-actions button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .request-details-button {
+        background: #e9ecef;
+        color: #333;
+    }
+
+    .approve-request-button {
+        background: #198754;
+        color: white;
+    }
+
+    .reject-request-button {
+        background: #dc3545;
+        color: white;
+    }
+
+    .progress-request-button {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .complete-request-button {
+        background: #6c757d;
+        color: white;
+    }
+
+    .admin-request-card .status-badge {
+        align-self: flex-start;
+    }
+
+    .admin-empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 45px 15px;
+    }
+
+    .admin-empty-state i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--text-secondary);
+    }
+
+    .admin-notification {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        display: none;
+    }
+
+    .admin-notification.success {
+        display: block;
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .admin-notification.error {
+        display: block;
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .request-detail-row {
+        margin-bottom: 14px;
+    }
+
+    .request-detail-row strong {
+        display: block;
+        margin-bottom: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block pageContent %}
+
+{% include "components/dashboard-header.njk" %}
+
+<main class="page-content admin-requests-page">
+
+    <div id="adminRequestNotification" class="admin-notification"></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Manage Help Requests</h2>
+            <p>Review and manage help requests submitted by users.</p>
+        </div>
+    </div>
+
+    <div class="donation-stats">
+
+        <div class="donation-stat-card">
+            <h3 id="totalRequestsCount">0</h3>
+            <p>Total Requests</p>
+        </div>
+
+        <div class="donation-stat-card">
+            <h3 id="pendingRequestsCount">0</h3>
+            <p>Pending Requests</p>
+        </div>
+
+        <div class="donation-stat-card">
+            <h3 id="approvedRequestsCount">0</h3>
+            <p>Approved Requests</p>
+        </div>
+
+        <div class="donation-stat-card">
+            <h3 id="completedRequestsCount">0</h3>
+            <p>Completed Requests</p>
+        </div>
+
+    </div>
+
+    <div class="request-toolbar">
+
+        <input
+            type="search"
+            id="requestSearch"
+            placeholder="Search by title, category, or user..."
+            aria-label="Search requests"
+        >
+
+        <select id="requestStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+
+    </div>
+
+    <div class="manage-grid" id="adminRequestsGrid">
+
+        <div class="admin-empty-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <p>Loading help requests...</p>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- REQUEST DETAILS MODAL -->
+<div class="modal fade" id="adminRequestDetailsModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Help Request Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="adminRequestDetailsBody">
+                Loading...
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/admin-manage-help-requests.js"></script>
+{% endblock %}

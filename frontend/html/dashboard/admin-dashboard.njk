@@ -1,274 +1,299 @@
 {% extends "layouts/dashboard.njk" %}
+{% set activePage = "dashboard" %}
 
 {% block title %}Lumos - Admin Dashboard{% endblock %}
 
 {% block pageStyles %}
-<link rel="stylesheet" href="../../css/dashboard/admin_dashboard.css">
+<link rel="stylesheet" href="/css/dashboard/admin_dashboard.css">
+<style>
+    /* Header was removed from this page, so remove the leftover top spacing */
+    .main_content { padding-top: 0; }
+    .main_content .page-content { padding-top: 24px; }
+</style>
 {% endblock %}
 
 {% block pageContent %}
 
-{% include "components/dashboard-header.njk" %}
-
 <main class="page-content">
 
-                <div class="admin-page-head">
-                    <div class="admin-page-icon">
-                        <i class="fa-solid fa-house"></i>
-                    </div>
-                    <div class="admin-page-text">
-                        <h1>Admin Dashboard</h1>
-                        <p>Review requests and keep track of everything happening on Lumos.</p>
-                    </div>
+    <div class="admin-page-head">
+        <div class="admin-page-icon">
+            <i class="fa-solid fa-house"></i>
+        </div>
+        <div class="admin-page-text">
+            <h1>Admin Dashboard</h1>
+            <p>Review requests and keep track of everything happening on Lumos.</p>
+        </div>
+    </div>
 
+    <!-- STAT CARDS -->
+    <section class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box yellow">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <p class="stat-label">Pending Requests</p>
+                <p class="stat-number">12</p>
+                <a href="/html/requests/Manage-Help-Requests.html" class="stat-link">
+                    <span>Review now</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <p class="stat-label">Total Users</p>
+                <p class="stat-number" id="totalUsers">--</p>
+                <a href="/html/dashboard/manage-users.html" class="stat-link">
+                    <span>Manage users</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <p class="stat-label">Total Donations</p>
+                <p class="stat-number">45,600 EGP</p>
+                <a href="/html/donations/manage-donations.html" class="stat-link">
+                    <span>View donations</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <p class="stat-label">Active Campaigns</p>
+                <p class="stat-number">6</p>
+                <a href="/html/donations/manage-campaigns.html" class="stat-link">
+                    <span>Manage campaigns</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENDING REQUESTS TABLE -->
+    <section class="panel-card mb-4">
+        <div class="panel-head">
+            <h3 class="panel-title">Pending Requests</h3>
+            <a href="/html/requests/Manage-Help-Requests.html" class="stat-link">
+                <span>View all</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Request</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Food Package for a Family</strong></td>
+                        <td><span class="category-tag">Food &amp; Essentials</span></td>
+                        <td>Cairo, Egypt</td>
+                        <td>Oct 20, 2026</td>
+                        <td>
+                            <span class="status-badge pending">
+                                <i class="fa-regular fa-clock"></i> Pending
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/html/requests/Request-Details.html" class="btn-approve">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </a>
+                            <a href="/html/requests/Request-Details.html" class="btn-reject">
+                                <i class="fa-solid fa-xmark"></i> Reject
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>School Supplies for Students</strong></td>
+                        <td><span class="category-tag">Education</span></td>
+                        <td>Alexandria, Egypt</td>
+                        <td>Oct 19, 2026</td>
+                        <td>
+                            <span class="status-badge pending">
+                                <i class="fa-regular fa-clock"></i> Pending
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/html/requests/Request-Details.html" class="btn-approve">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </a>
+                            <a href="/html/requests/Request-Details.html" class="btn-reject">
+                                <i class="fa-solid fa-xmark"></i> Reject
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Winter Clothes for Children</strong></td>
+                        <td><span class="category-tag">Clothing</span></td>
+                        <td>Giza, Egypt</td>
+                        <td>Oct 18, 2026</td>
+                        <td>
+                            <span class="status-badge pending">
+                                <i class="fa-regular fa-clock"></i> Pending
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/html/requests/Request-Details.html" class="btn-approve">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </a>
+                            <a href="/html/requests/Request-Details.html" class="btn-reject">
+                                <i class="fa-solid fa-xmark"></i> Reject
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Medical Treatment Support</strong></td>
+                        <td><span class="category-tag">Medical</span></td>
+                        <td>Benha, Egypt</td>
+                        <td>Oct 17, 2026</td>
+                        <td>
+                            <span class="status-badge pending">
+                                <i class="fa-regular fa-clock"></i> Pending
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/html/requests/Request-Details.html" class="btn-approve">
+                                <i class="fa-solid fa-check"></i> Approve
+                            </a>
+                            <a href="/html/requests/Request-Details.html" class="btn-reject">
+                                <i class="fa-solid fa-xmark"></i> Reject
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- BOTTOM PANELS SECTION -->
+    <section class="row g-4">
+
+        <!-- Recent Activity -->
+        <div class="col-12 col-lg-6">
+            <div class="panel-card">
+                <h3 class="panel-title">Recent Activity</h3>
+
+                <div class="panel-item">
+                    <div class="icon-box small green">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <p class="item-title">New user registered</p>
+                        <p class="item-time">10 minutes ago</p>
+                    </div>
                 </div>
 
-                <!-- STAT CARDS -->
-                <section class="row g-3 mb-4">
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box yellow">
-                                <i class="fa-solid fa-hourglass-half"></i>
-                            </div>
-                            <p class="stat-label">Pending Requests</p>
-                            <p class="stat-number">12</p>
-                            <a href="../requests/Manage-Help-Requests.html" class="stat-link">
-                                <span>Review now</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
+                <div class="panel-item">
+                    <div class="icon-box small yellow">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
                     </div>
-
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box green">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                            <p class="stat-label">Total Users</p>
-                            <p class="stat-number">248</p>
-                            <a href="#" class="stat-link">
-                                <span>Manage users</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
+                    <div>
+                        <p class="item-title">New donation of 500 EGP received</p>
+                        <p class="item-time">1 hour ago</p>
                     </div>
+                </div>
 
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box green">
-                                <i class="fa-solid fa-hand-holding-heart"></i>
-                            </div>
-                            <p class="stat-label">Total Donations</p>
-                            <p class="stat-number">45,600 EGP</p>
-                            <a href="../donations/manage-donations.html" class="stat-link">
-                                <span>View donations</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
+                <div class="panel-item">
+                    <div class="icon-box small blue">
+                        <i class="fa-solid fa-circle-check"></i>
                     </div>
-
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="icon-box blue">
-                                <i class="fa-solid fa-bullhorn"></i>
-                            </div>
-                            <p class="stat-label">Active Campaigns</p>
-                            <p class="stat-number">6</p>
-                            <a href="../donations/campaigns.html" class="stat-link">
-                                <span>Manage campaigns</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
+                    <div>
+                        <p class="item-title">Request #1234 was approved</p>
+                        <p class="item-time">3 hours ago</p>
                     </div>
-                </section>
+                </div>
+            </div>
+        </div>
 
-                <!-- PENDING REQUESTS TABLE -->
-                <section class="panel-card mb-4">
-                    <div class="panel-head">
-                        <h3 class="panel-title">Pending Requests</h3>
-                        <a href="../requests/Manage-Help-Requests.html" class="stat-link">
-                            <span>View all</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+        <!-- Campaign Progress -->
+        <div class="col-12 col-lg-6">
+            <div class="panel-card">
+                <h3 class="panel-title">Campaign Progress</h3>
+
+                <div class="progress-item">
+                    <div class="progress-top">
+                        <span>Winter Clothes for Families</span>
+                        <strong>78%</strong>
                     </div>
-
-                    <div class="table-responsive">
-                        <table class="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>Request</th>
-                                    <th>Category</th>
-                                    <th>Location</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                    <th class="text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Food Package for a Family</strong></td>
-                                    <td><span class="category-tag">Food &amp; Essentials</span></td>
-                                    <td>Cairo, Egypt</td>
-                                    <td>Oct 20, 2026</td>
-                                    <td>
-                                        <span class="status-badge pending">
-                                            <i class="fa-regular fa-clock"></i> Pending
-                                        </span>
-                                    </td>
-                                    <td class="text-end">
-                                        <a href="../requests/Request-Details.html" class="btn-approve">
-                                            <i class="fa-solid fa-check"></i> Approve
-                                        </a>
-                                        <a href="../requests/Request-Details.html" class="btn-reject">
-                                            <i class="fa-solid fa-xmark"></i> Reject
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>School Supplies for Students</strong></td>
-                                    <td><span class="category-tag">Education</span></td>
-                                    <td>Alexandria, Egypt</td>
-                                    <td>Oct 19, 2026</td>
-                                    <td>
-                                        <span class="status-badge pending">
-                                            <i class="fa-regular fa-clock"></i> Pending
-                                        </span>
-                                    </td>
-                                    <td class="text-end">
-                                        <a href="../requests/Request-Details.html" class="btn-approve">
-                                            <i class="fa-solid fa-check"></i> Approve
-                                        </a>
-                                        <a href="../requests/Request-Details.html" class="btn-reject">
-                                            <i class="fa-solid fa-xmark"></i> Reject
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Winter Clothes for Children</strong></td>
-                                    <td><span class="category-tag">Clothing</span></td>
-                                    <td>Giza, Egypt</td>
-                                    <td>Oct 18, 2026</td>
-                                    <td>
-                                        <span class="status-badge pending">
-                                            <i class="fa-regular fa-clock"></i> Pending
-                                        </span>
-                                    </td>
-                                    <td class="text-end">
-                                        <a href="../requests/Request-Details.html" class="btn-approve">
-                                            <i class="fa-solid fa-check"></i> Approve
-                                        </a>
-                                        <a href="../requests/Request-Details.html" class="btn-reject">
-                                            <i class="fa-solid fa-xmark"></i> Reject
-                                        </a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Medical Treatment Support</strong></td>
-                                    <td><span class="category-tag">Medical</span></td>
-                                    <td>Benha, Egypt</td>
-                                    <td>Oct 17, 2026</td>
-                                    <td>
-                                        <span class="status-badge pending">
-                                            <i class="fa-regular fa-clock"></i> Pending
-                                        </span>
-                                    </td>
-                                    <td class="text-end">
-                                        <a href="../requests/Request-Details.html" class="btn-approve">
-                                            <i class="fa-solid fa-check"></i> Approve
-                                        </a>
-                                        <a href="../requests/Request-Details.html" class="btn-reject">
-                                            <i class="fa-solid fa-xmark"></i> Reject
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="progress goal-progress">
+                        <div class="progress-bar" style="width: 78%"></div>
                     </div>
-                </section>
+                </div>
 
-                <!-- BOTTOM PANELS SECTION -->
-                <section class="row g-4">
-
-                    <!-- Recent Activity -->
-                    <div class="col-12 col-lg-6">
-                        <div class="panel-card">
-                            <h3 class="panel-title">Recent Activity</h3>
-
-                            <div class="panel-item">
-                                <div class="icon-box small green">
-                                    <i class="fa-solid fa-user-plus"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">New user registered</p>
-                                    <p class="item-time">10 minutes ago</p>
-                                </div>
-                            </div>
-
-                            <div class="panel-item">
-                                <div class="icon-box small yellow">
-                                    <i class="fa-solid fa-hand-holding-heart"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">New donation of 500 EGP received</p>
-                                    <p class="item-time">1 hour ago</p>
-                                </div>
-                            </div>
-
-                            <div class="panel-item">
-                                <div class="icon-box small blue">
-                                    <i class="fa-solid fa-circle-check"></i>
-                                </div>
-                                <div>
-                                    <p class="item-title">Request #1234 was approved</p>
-                                    <p class="item-time">3 hours ago</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="progress-item">
+                    <div class="progress-top">
+                        <span>Medical Supplies for Clinics</span>
+                        <strong>45%</strong>
                     </div>
-
-                    <!-- Campaign Progress -->
-                    <div class="col-12 col-lg-6">
-                        <div class="panel-card">
-                            <h3 class="panel-title">Campaign Progress</h3>
-
-                            <div class="progress-item">
-                                <div class="progress-top">
-                                    <span>Winter Clothes for Families</span>
-                                    <strong>78%</strong>
-                                </div>
-                                <div class="progress goal-progress">
-                                    <div class="progress-bar" style="width: 78%"></div>
-                                </div>
-                            </div>
-
-                            <div class="progress-item">
-                                <div class="progress-top">
-                                    <span>Medical Supplies for Clinics</span>
-                                    <strong>45%</strong>
-                                </div>
-                                <div class="progress goal-progress">
-                                    <div class="progress-bar" style="width: 45%"></div>
-                                </div>
-                            </div>
-
-                            <div class="progress-item">
-                                <div class="progress-top">
-                                    <span>School Kits for Children</span>
-                                    <strong>62%</strong>
-                                </div>
-                                <div class="progress goal-progress">
-                                    <div class="progress-bar" style="width: 62%"></div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="progress goal-progress">
+                        <div class="progress-bar" style="width: 45%"></div>
                     </div>
+                </div>
 
-                </section>
+                <div class="progress-item">
+                    <div class="progress-top">
+                        <span>School Kits for Children</span>
+                        <strong>62%</strong>
+                    </div>
+                    <div class="progress goal-progress">
+                        <div class="progress-bar" style="width: 62%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            </main>
+    </section>
+
+</main>
 
 {% endblock %}
 
 {% block pageScripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const totalUsersElement = document.getElementById("totalUsers");
 
+    if (!totalUsersElement) return;
+
+    try {
+        const response = await window.apiFetch("/users");
+
+        if (response.success && Array.isArray(response.data)) {
+            totalUsersElement.textContent = response.data.length;
+        } else {
+            totalUsersElement.textContent = "0";
+        }
+    } catch (error) {
+        console.error("Failed to load total users:", error);
+        totalUsersElement.textContent = "--";
+    }
+});
+</script>
 {% endblock %}
+
+{# Admin page is standalone: do not load integrations.js #}
+{% block integrationScripts %}{% endblock %}

@@ -1,0 +1,547 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Manage Campaigns{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/manage-campaigns.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<!-- MAIN CONTENT -->
+<header class="header">
+    <div class="header-actions">
+        <button class="header-icon" type="button" aria-label="Search campaigns" id="focusSearchBtn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </div>
+</header>
+
+<div class="page-content">
+
+    <!-- PAGE TITLE -->
+    <section class="dashboard-title">
+        <div class="title-icon">
+            <i class="fa-solid fa-bullhorn"></i>
+        </div>
+
+        <div>
+            <h1>Manage Campaigns</h1>
+            <p>Review, manage, and monitor community campaigns</p>
+        </div>
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <section class="stats-grid" aria-label="Campaign statistics">
+
+        <article class="stat-card">
+            <div class="stat-icon total-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
+            <div class="stat-info">
+                <p>Total Campaigns</p>
+                <h3 id="totalCampaigns">10</h3>
+                <span class="stat-caption positive">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    8% <small>from last month</small>
+                </span>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon pending-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+            <div class="stat-info">
+                <p>Pending Review</p>
+                <h3 id="pendingCampaigns">3</h3>
+                <span class="stat-caption warning">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    3 <small>need review</small>
+                </span>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon published-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+
+            <div class="stat-info">
+                <p>Published Campaigns</p>
+                <h3 id="publishedCampaigns">3</h3>
+                <span class="stat-caption positive">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    12% <small>from last month</small>
+                </span>
+            </div>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon archived-icon">
+                <i class="fa-solid fa-archive"></i>
+            </div>
+
+            <div class="stat-info">
+                <p>Archived Campaigns</p>
+                <h3 id="archivedCampaigns">1</h3>
+                <span class="stat-caption">
+                    <i class="fa-solid fa-minus"></i>
+                    1 <small>this month</small>
+                </span>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- CAMPAIGN MANAGEMENT WORKSPACE -->
+    <section class="campaigns-workspace">
+
+        <!-- CAMPAIGNS TABLE -->
+        <section class="campaigns-section">
+
+            <!-- CAMPAIGN TABS -->
+            <div class="campaign-tabs" role="tablist" aria-label="Campaign status">
+
+                <button type="button" class="campaign-tab active" data-status="all">
+                    All Campaigns
+                    <span class="tab-count" id="allCount">10</span>
+                </button>
+
+                <button type="button" class="campaign-tab" data-status="Draft">
+                    Draft
+                    <span class="tab-count" id="draftCount">2</span>
+                </button>
+
+                <button type="button" class="campaign-tab" data-status="Pending">
+                    Pending
+                    <span class="tab-count" id="pendingCount">3</span>
+                </button>
+
+                <button type="button" class="campaign-tab" data-status="Published">
+                    Published
+                    <span class="tab-count" id="publishedCount">3</span>
+                </button>
+
+                <button type="button" class="campaign-tab" data-status="Rejected">
+                    Rejected
+                    <span class="tab-count" id="rejectedCount">1</span>
+                </button>
+
+                <button type="button" class="campaign-tab" data-status="Archived">
+                    Archived
+                    <span class="tab-count" id="archivedCount">1</span>
+                </button>
+
+            </div>
+
+            <!-- TABLE SEARCH -->
+            <div class="table-controls">
+
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by title, campaign ID, or creator..."
+                        aria-label="Search campaigns">
+                </label>
+
+                <button
+                    class="filter-icon-btn"
+                    type="button"
+                    id="clearFiltersBtn"
+                    aria-label="Clear filters"
+                    title="Clear filters">
+                    <i class="fa-solid fa-filter-circle-xmark"></i>
+                </button>
+
+            </div>
+
+            <!-- CAMPAIGN FILTERS -->
+            <div class="filter-row">
+
+                <label class="filter-select">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Statuses</option>
+                        <option>Draft</option>
+                        <option>Pending</option>
+                        <option>Published</option>
+                        <option>Rejected</option>
+                        <option>Archived</option>
+                    </select>
+                </label>
+
+                <label class="filter-select">
+                    <select id="categoryFilter" aria-label="Filter by category">
+                        <option value="all">All Categories</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Food Assistance</option>
+                        <option>Clothing</option>
+                        <option>Emergency Relief</option>
+                        <option>Infrastructure</option>
+                    </select>
+                </label>
+
+                <button type="button" class="export-btn" id="exportBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Export CSV
+                </button>
+
+            </div>
+
+            <!-- CAMPAIGNS TABLE -->
+            <div class="table-container">
+
+                <table class="campaigns-table">
+
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll" aria-label="Select all visible campaigns">
+                            </th>
+                            <th>Campaign ID</th>
+                            <th>Campaign Title</th>
+                            <th>Created By</th>
+                            <th>Category</th>
+                            <th>Funding Goal</th>
+                            <th>Amount Raised</th>
+                            <th>Creation Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="campaignsTableBody"></tbody>
+
+                </table>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="emptyState" hidden>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>No campaigns found</h3>
+                    <p>Try changing your search or filter options.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CAMPAIGN DETAILS PANEL -->
+        <aside class="details-section">
+
+            <div class="details-header">
+                <h2>Campaign Details</h2>
+                <button type="button" class="close-details" id="closeDetailsBtn" aria-label="Close details">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="details-body" id="detailsBody">
+
+                <div class="initial-state" id="initialState">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <p>Select a campaign to view its details</p>
+                </div>
+
+                <div id="selectedCampaignDetails" hidden>
+
+                    <div class="selected-campaign">
+                        <div class="selected-campaign-icon">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <strong id="selectedCampaignId"></strong>
+                    </div>
+
+                    <div class="detail-list">
+
+                        <div class="detail-item">
+                            <span>Campaign Title</span>
+                            <strong id="detailTitle"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Status</span>
+                            <strong id="detailStatus"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Creator</span>
+                            <strong id="detailCreator"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Category</span>
+                            <strong id="detailCategory"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Funding Goal</span>
+                            <strong id="detailGoal"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Amount Raised</span>
+                            <strong id="detailRaised"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Percentage Funded</span>
+                            <strong id="detailPercentage"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Created On</span>
+                            <strong id="detailCreated"></strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Last Updated</span>
+                            <strong id="detailUpdated"></strong>
+                        </div>
+
+                        <div class="detail-item" id="publishedDateItem" hidden>
+                            <span>Published On</span>
+                            <strong id="detailPublished"></strong>
+                        </div>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="description-section">
+                        <h3>Description</h3>
+                        <p id="detailDescription"></p>
+                    </div>
+
+                    <!-- REJECTION REASON -->
+                    <div class="rejection-section" id="rejectionSection" hidden>
+                        <div class="rejection-message">
+                            <div class="rejection-icon">
+                                <i class="fa-solid fa-exclamation-circle"></i>
+                            </div>
+
+                            <div>
+                                <strong>Rejection Reason</strong>
+                                <p id="detailRejectionReason"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AUDIT HISTORY -->
+                    <div class="audit-section">
+                        <h3>Audit History</h3>
+                        <div class="timeline" id="auditTimeline"></div>
+                    </div>
+
+                    <!-- ADMIN ACTIONS -->
+                    <div class="actions-section" id="actionsSection">
+                        <h3>Admin Actions</h3>
+                        <div class="action-buttons" id="actionButtons"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</div>
+
+<!-- ==========================================
+     EDIT CAMPAIGN MODAL
+========================================== -->
+<div class="modal" id="editModal" hidden>
+
+    <div class="modal-overlay" id="editModalOverlay"></div>
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3>Edit Campaign</h3>
+
+                <button type="button" class="modal-close" id="closeEditModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="editForm">
+
+                    <div class="form-group">
+                        <label for="editTitle">
+                            Campaign Title <span class="required">*</span>
+                        </label>
+                        <input type="text" id="editTitle" required>
+                        <span class="error-message" id="editTitleError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCategory">
+                            Category <span class="required">*</span>
+                        </label>
+
+                        <select id="editCategory" required>
+                            <option value="">Select category</option>
+                            <option>Education</option>
+                            <option>Healthcare</option>
+                            <option>Food Assistance</option>
+                            <option>Clothing</option>
+                            <option>Emergency Relief</option>
+                            <option>Infrastructure</option>
+                        </select>
+
+                        <span class="error-message" id="editCategoryError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editGoal">
+                            Funding Goal (EGP) <span class="required">*</span>
+                        </label>
+                        <input type="number" id="editGoal" min="1" step="0.01" required>
+                        <span class="error-message" id="editGoalError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescription">
+                            Description <span class="required">*</span>
+                        </label>
+                        <textarea id="editDescription" rows="4" required></textarea>
+                        <span class="error-message" id="editDescriptionError"></span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelEditBtn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn-primary">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     REJECT CAMPAIGN MODAL
+========================================== -->
+<div class="modal" id="rejectModal" hidden>
+
+    <div class="modal-overlay" id="rejectModalOverlay"></div>
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3>Reject Campaign</h3>
+
+                <button type="button" class="modal-close" id="closeRejectModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p class="modal-description">
+                    Please provide a reason for rejecting this campaign.
+                </p>
+
+                <form id="rejectForm">
+
+                    <div class="form-group">
+                        <label for="rejectReason">
+                            Rejection Reason <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="rejectReason"
+                            rows="4"
+                            required
+                            placeholder="Explain why this campaign is being rejected..."></textarea>
+
+                        <span class="error-message" id="rejectReasonError"></span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelRejectBtn">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn-danger">
+                            Reject Campaign
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     CONFIRMATION MODAL
+========================================== -->
+<div class="modal" id="confirmModal" hidden>
+
+    <div class="modal-overlay" id="confirmModalOverlay"></div>
+
+    <div class="modal-dialog modal-dialog-sm">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 id="confirmModalTitle">Confirm Action</h3>
+
+                <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p id="confirmModalMessage"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelConfirmBtn">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn-primary" id="confirmActionBtn">
+                        Confirm
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/app.js?v=20261128-manage-campaigns1" defer></script>
+<script src="../../js/manage-campaigns.js" defer></script>
+{% endblock %}

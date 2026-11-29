@@ -1,0 +1,36 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Campaign Details{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/campaign-details.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<!-- Page-specific Header goes here -->
+
+<main class="page-content campaign-details-page">
+
+    <a href="campaigns.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Campaigns
+    </a>
+
+    <div class="page-heading">
+        <h1>Campaign Details</h1>
+        <p>Learn more about this campaign and how you can support it.</p>
+    </div>
+
+    <div id="campaignDetails">
+        <p class="campaign-message">Loading campaign details...</p>
+    </div>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/app.js?v=20261125-auth3" defer></script>
+<script src="../../js/campaign-details-page.js?v=20261126-details3" defer></script>
+{% endblock %}

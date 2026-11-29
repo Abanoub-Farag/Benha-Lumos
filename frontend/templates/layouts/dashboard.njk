@@ -34,25 +34,35 @@
 </head>
 
 <body>
+
     <div class="dashboard">
 
+        <!-- SHARED SIDEBAR -->
         {% include "components/sidebar.njk" %}
 
+        <!-- MAIN CONTENT -->
         <div class="main_content">
+
             {% block pageContent %}{% endblock %}
+
         </div>
 
     </div>
 
-    <!-- Shared JavaScript -->
+    <!-- SHARED JAVASCRIPT -->
     <script src="../../js/api.js?v=20261125-auth3"></script>
     <script src="../../js/auth.js?v=20261125-auth3"></script>
 
+    <!-- PAGE-SPECIFIC JAVASCRIPT -->
     {% block pageScripts %}{% endblock %}
 
-    <script
-        src="../../js/integrations.js?v=20261126-integration1"
-        defer
-    ></script>
+    <!-- INTEGRATION JAVASCRIPT -->
+    {% block integrationScripts %}
+        <script
+            src="../../js/integrations.js?v=20261126-integration1"
+            defer
+        ></script>
+    {% endblock %}
+
 </body>
 </html>

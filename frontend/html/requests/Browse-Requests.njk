@@ -1,0 +1,70 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Browse Help Requests{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/donations/global.css">
+<link rel="stylesheet" href="../../css/requests/Browse-Requests.css">
+<link rel="stylesheet" href="../../css/requests/requests-dynamic.css">
+{% endblock %}
+
+{% block pageContent %}
+
+{% include "components/dashboard-header.njk" %}
+
+<main class="page-content">
+
+    <div id="notification-container"></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Browse Help Requests</h2>
+            <p>Help people in need by supporting verified community requests.</p>
+        </div>
+    </div>
+
+    <div class="filters-section">
+
+        <div class="filter-bar">
+            <button class="filter-chip active" data-filter="all">All Requests</button>
+            <button class="filter-chip" data-filter="Education">Education</button>
+            <button class="filter-chip" data-filter="Food & Essentials">Food & Essentials</button>
+            <button class="filter-chip" data-filter="Clothing">Clothing</button>
+            <button class="filter-chip" data-filter="Medical & Healthcare">Medical</button>
+            <button class="filter-chip" data-filter="Shelter & Bedding">Shelter</button>
+        </div>
+
+        <div class="filter-controls">
+            <select id="urgencyFilter" class="form-select form-select-sm">
+                <option value="">All Urgencies</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+            </select>
+
+            <select id="statusFilter" class="form-select form-select-sm">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="requests-grid" id="requests-grid">
+        <!-- Requests loaded dynamically -->
+    </div>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/api.js?v=20261125-auth3"></script>
+<script src="../../js/auth.js?v=20261125-auth3"></script>
+<script src="../../js/requests.js"></script>
+<script src="../../js/integrations.js?v=20261126-integration1" defer></script>
+{% endblock %}

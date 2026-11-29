@@ -25,7 +25,8 @@ const TRANSITIONS = {
   reject: { from: ['pending_review'], to: 'rejected' },
   publish: { from: ['draft'], to: 'active' },
   unpublish: { from: ['active'], to: 'draft' },
-  archive: { from: ['active', 'rejected'], to: 'completed' }
+  archive: { from: ['active', 'rejected'], to: 'completed' },
+  restore: { from: ['completed'], to: 'draft' }
 };
 
 // Helper: create error with statusCode

@@ -1,0 +1,152 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Manage Users{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/dashboard/admin_dashboard.css">
+<link rel="stylesheet" href="../../css/dashboard/manage-users.css">
+{% endblock %}
+
+{% block pageContent %}
+
+{% include "components/dashboard-header.njk" %}
+
+<div class="page-content manage-users-page">
+
+    <!-- PAGE HEADING -->
+    <div class="admin-page-head">
+        <div class="admin-page-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div class="admin-page-text">
+            <h1>Manage Users</h1>
+            <p>View and manage registered users on Lumos.</p>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-4">
+            <div class="stat-card">
+                <div class="icon-box green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <p class="stat-label">Total Users</p>
+                <p class="stat-number" id="totalUsers">--</p>
+                <span class="users-stat-note">Registered accounts</span>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-4">
+            <div class="stat-card">
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <p class="stat-label">Active Users</p>
+                <p class="stat-number" id="activeUsers">--</p>
+                <span class="users-stat-note">Active accounts</span>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-4">
+            <div class="stat-card">
+                <div class="icon-box yellow">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <p class="stat-label">Administrators</p>
+                <p class="stat-number" id="adminUsers">--</p>
+                <span class="users-stat-note">Admin accounts</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- USERS TABLE -->
+    <section class="panel-card users-panel">
+
+        <div class="users-panel-header">
+            <div>
+                <h3 class="panel-title">All Users</h3>
+                <p class="users-subtitle">
+                    Manage registered Lumos accounts.
+                </p>
+            </div>
+
+            <div class="users-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="userSearch"
+                    placeholder="Search users..."
+                    aria-label="Search users"
+                >
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="users-filters">
+
+            <button type="button" class="user-filter active" data-filter="all">
+                All Users
+            </button>
+
+            <button type="button" class="user-filter" data-filter="user">
+                Users
+            </button>
+
+            <button type="button" class="user-filter" data-filter="admin">
+                Admins
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="admin-table users-table">
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersTableBody">
+
+                    <tr>
+                        <td colspan="6" class="users-message">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading users...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="users-table-footer">
+            <span id="usersCount">Loading...</span>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/manage-users.js"></script>
+{% endblock %}

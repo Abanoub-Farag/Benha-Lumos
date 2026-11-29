@@ -13,100 +13,104 @@
     {% endfor %}
 {% endmacro %}
 
+{# USER SIDEBAR LINKS #}
 {% set userLinks = [
     {
         id: "dashboard",
-        href: "dashboard.html",
+        href: "/html/dashboard/dashboard.html",
         label: "Dashboard",
         icon: "fa-solid fa-house"
     },
     {
         id: "help-requests",
-        href: "../requests/Browse-Requests.html",
+        href: "/html/requests/Browse-Requests.html",
         label: "Help Requests",
         icon: "fa-solid fa-clipboard-list"
     },
     {
         id: "donations",
-        href: "../donations/donations.html",
+        href: "/html/donations/donations.html",
         label: "Donations",
         icon: "fa-solid fa-hand-holding-heart"
     },
     {
         id: "volunteer",
-        href: "../volunter/Lumos-Volunteer-Opportunities.html",
+        href: "/html/volunter/Lumos-Volunteer-Opportunities.html",
         label: "Volunteer Opportunities",
         icon: "fa-solid fa-people-group"
     },
     {
         id: "campaigns",
-        href: "../donations/campaigns.html",
+        href: "/html/donations/campaigns.html",
         label: "Campaigns",
-        icon: "fa-solid fa-flag"
+        icon: "fa-solid fa-bullhorn"
     },
     {
         id: "profile",
-        href: "../profile/profile.html",
+        href: "/html/profile/profile.html",
         label: "My Profile",
         icon: "fa-solid fa-user"
     },
     {
         id: "notifications",
-        href: "../notifications/notifications.html",
+        href: "/html/notifications/notifications.html",
         label: "Notifications",
         icon: "fa-regular fa-bell"
     }
 ] %}
 
+{# ADMIN SIDEBAR LINKS #}
 {% set adminLinks = [
     {
         id: "dashboard",
-        href: "admin-dashboard.html",
+        href: "/html/dashboard/admin-dashboard.html",
         label: "Dashboard",
         icon: "fa-solid fa-house"
     },
     {
         id: "requests",
-        href: "../requests/Manage-Help-Requests.html",
-        label: "Manage Requests",
+        href: "/html/requests/Manage-Help-Requests-Dynamic.html",
+        label: "Manage Help Requests",
         icon: "fa-solid fa-clipboard-list"
     },
     {
         id: "donations",
-        href: "../donations/manage-donations.html",
+        href: "/html/donations/manage-donations.html",
         label: "Manage Donations",
         icon: "fa-solid fa-hand-holding-heart"
     },
     {
+        id: "campaigns",
+        href: "/html/donations/manage-campaigns.html",
+        label: "Manage Campaigns",
+        icon: "fa-solid fa-bullhorn"
+    },
+    {
         id: "volunteer",
-        href: "../volunter/Lumos-Manage-Volunteer-Opportunities.html",
-        label: "Manage Volunteer Opportunities",
+        href: "/html/volunter/Lumos-Manage-Volunteer-Opportunities.html",
+        label: "Manage Volunteer",
         icon: "fa-solid fa-people-group"
     },
     {
-        id: "campaigns",
-        href: "../donations/manage-campaigns.html",
-        label: "Manage Campaigns",
-        icon: "fa-solid fa-flag"
-    },
-    {
         id: "profile",
-        href: "../profile/profile.html",
+        href: "/html/profile/profile.html",
         label: "My Profile",
         icon: "fa-solid fa-user"
     },
     {
         id: "notifications",
-        href: "../notifications/notifications.html",
+        href: "/html/notifications/notifications.html",
         label: "Notifications",
         icon: "fa-regular fa-bell"
     }
 ] %}
 
 <aside class="sidebar">
-    <a href="../public%20pages/lumos-home.html" class="logo">
+
+    <!-- LOGO -->
+    <a href="/html/public%20pages/lumos-home.html" class="logo">
         <div class="logo-img">
-            <img src="../../assets/images/lumos-logo.jpeg" alt="Lumos Logo">
+            <img src="/assets/images/lumos-logo.jpeg" alt="Lumos Logo">
         </div>
 
         <div class="logo_text">
@@ -115,9 +119,10 @@
         </div>
     </a>
 
+    <!-- SIDEBAR NAVIGATION -->
     <nav
         class="sidebar_nav"
-        aria-label="{% if role == 'admin' %}Admin navigation{% else %}Main navigation{% endif %}"
+        aria-label="{% if role == 'admin' %}Admin navigation{% else %}User navigation{% endif %}"
     >
         {% if role == "admin" %}
             {{ renderLinks(adminLinks, activePage) }}
@@ -126,9 +131,11 @@
         {% endif %}
     </nav>
 
+    <!-- SIDEBAR FOOTER -->
     <div class="sidebar-footer">
         <div class="footer-illustration">
-            <img src="../../images/Tumblr Transparents.jpg" alt="Change the world">
+            <img src="/images/Tumblr Transparents.jpg" alt="Change the world">
         </div>
     </div>
+
 </aside>
