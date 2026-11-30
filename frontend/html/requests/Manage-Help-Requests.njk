@@ -1,10 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumos - Admin Manage Help Requests</title>
+{% extends "layouts/base.njk" %}
 
+{% set charset = "UTF-8" %}
+{% set viewport = "width=device-width, initial-scale=1.0" %}
+
+{% block title %}Lumos - Admin Manage Help Requests{% endblock %}
+
+{% block head %}
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +22,9 @@
 
     <!-- Page Specific Stylesheet -->
     <link rel="stylesheet" href="../../css/requests/Manage-Help-Requests.css">
-</head>
-<body>
+{% endblock %}
 
+{% block body %}
     <div class="dashboard">
 
         <!-- SIDEBAR -->
@@ -1065,5 +1066,4 @@
   <script src="../../js/api.js?v=20261125-auth3"></script>
   <script src="../../js/auth.js?v=20261125-auth3"></script>
   <script src="../../js/integrations.js?v=20261126-integration1" defer></script>
-</body>
-</html>
+{% endblock %}
