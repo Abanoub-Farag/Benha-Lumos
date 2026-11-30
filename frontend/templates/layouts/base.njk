@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ pageLang | default('en') }}">
+<head>
+    <meta charset="{{ charset | default('UTF-8') }}">
+    <meta name="viewport" content="{{ viewport | default('width=device-width, initial-scale=1.0') }}">
+    <title>{% block title %}Lumos{% endblock %}</title>
+{% block head %}{% endblock %}
+</head>
+<body{% block bodyAttrs %}{% endblock %}>
+{% block body %}{% endblock %}
+</body>
+</html>
