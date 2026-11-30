@@ -1,0 +1,19 @@
+{% extends "layouts/base.njk" %}
+
+{% set charset = "UTF-8" %}
+{% set viewport = "width=device-width, initial-scale=1.0" %}
+
+{% block title %}Lumos – Redirecting...{% endblock %}
+
+{% block head %}
+    <meta http-equiv="refresh" content="0; url=html/public%20pages/lumos-home.html">
+    <script>
+        window.location.replace("html/public pages/lumos-home.html");
+    </script>
+{% endblock %}
+
+{% block bodyAttrs %} style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f9fafb; color: #1f2937;"{% endblock %}
+
+{% block body %}
+    <p>Redirecting to <a href="html/public%20pages/lumos-home.html">Lumos Home</a>...</p>
+{% endblock %}

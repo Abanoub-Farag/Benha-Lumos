@@ -179,12 +179,13 @@ async function copyStaticFiles() {
     console.log(`Copied: ${directory}`);
   }
 
-  const indexFile = path.join(FRONTEND_ROOT, "index.html");
+  const indexTemplate = path.join(FRONTEND_ROOT, "index.njk");
 
-  if (await exists(indexFile)) {
-    await copyFile(
-      indexFile,
-      path.join(DIST_ROOT, "index.html")
+  if (await exists(indexTemplate)) {
+    await writeFile(
+      path.join(DIST_ROOT, "index.html"),
+      env.render("index.njk"),
+      "utf-8"
     );
   }
 
