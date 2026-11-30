@@ -99,7 +99,25 @@ const PAGE_CONTEXTS = {
   "donations/manage-donations.njk": {
     role: "admin",
     activePage: "donations"
-  }
+  },
+
+  // STANDALONE PAGES (self-contained markup on the shared base layout)
+  "public pages/lumos-login.njk": {},
+  "public pages/lumos-signup.njk": {},
+  "public pages/lumos-reset-password.njk": {},
+  "public pages/manage-users.njk": {},
+  "requests/Create-Request.njk": {},
+  "requests/Request-Details.njk": {},
+  "requests/Manage-Help-Requests.njk": {},
+  "requests/admin-manage.njk": {},
+  "volunter/Lumos-Volunteer-Opportunities.njk": {},
+  "volunter/Lumos-My-Volunteer-Applications.njk": {},
+  "volunter/Lumos-Manage-Volunteer-Opportunities.njk": {},
+  "volunter/volunteer-details.njk": {},
+  "profile.njk": {},
+  "profile/profile.njk": {},
+  "notifications.njk": {},
+  "notifications/notifications.njk": {}
 };
 
 // ==========================================
