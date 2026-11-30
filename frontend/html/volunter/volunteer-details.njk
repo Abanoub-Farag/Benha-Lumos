@@ -1,10 +1,11 @@
-<!doctype html>
+{% extends "layouts/base.njk" %}
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Volunteer Details | Lumos</title>
+{% set charset = "utf-8" %}
+{% set viewport = "width=device-width, initial-scale=1.0" %}
+
+{% block title %}Volunteer Details | Lumos{% endblock %}
+
+{% block head %}
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -21,8 +22,9 @@
     />
     <link href="../../css/donations/global.css" rel="stylesheet" />
     <link href="../../css/volunter/volunteer-details.css" rel="stylesheet" />
-  </head>
-  <body>
+{% endblock %}
+
+{% block body %}
     <div class="dashboard">
       <aside class="sidebar">
         <a class="logo" href="../public pages/lumos-home.html">
@@ -289,5 +291,4 @@
     <script src="../../js/api.js?v=20261125-auth3"></script>
   <script src="../../js/auth.js?v=20261125-auth3"></script>
   <script src="../../js/integrations.js?v=20261126-integration1" defer></script>
-</body>
-</html>
+{% endblock %}
