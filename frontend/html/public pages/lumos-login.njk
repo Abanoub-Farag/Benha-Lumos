@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layouts/base.njk" %}
 
-<head>
-  <meta charset="utf-8">
+{% set charset = "utf-8" %}
+{% set viewport = "width=device-width, initial-scale=1, viewport-fit=cover" %}
+
+{% block title %}Lumos – Log in{% endblock %}
+
+{% block head %}
   <meta name="color-scheme" content="light">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lumos – Log in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap"
@@ -368,9 +369,9 @@
       }
     }
   </style>
-</head>
+{% endblock %}
 
-<body>
+{% block body %}
   <main class="shell">
     <section class="form-side">
       <a class="brand" href="lumos-home.html">
@@ -554,6 +555,4 @@
   <script src="../../js/api.js?v=20261125-auth3"></script>
   <script src="../../js/auth.js?v=20261125-auth3"></script>
   <script src="../../js/integrations.js?v=20261126-integration1" defer></script>
-</body>
-
-</html>
+{% endblock %}

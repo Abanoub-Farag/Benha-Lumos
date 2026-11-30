@@ -1,16 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumos – Manage Users</title>
+{% extends "layouts/base.njk" %}
+
+{% set charset = "UTF-8" %}
+{% set viewport = "width=device-width, initial-scale=1" %}
+
+{% block title %}Lumos – Manage Users{% endblock %}
+
+{% block head %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/public%20pages/manage%20users.css">
-</head>
-<body>
+{% endblock %}
 
+{% block body %}
 <header class="site-header">
   <div class="container nav">
     <a class="logo" href="/admin">Lumos Admin</a>
@@ -108,5 +110,4 @@
   <script src="../../js/api.js?v=20261125-auth3"></script>
   <script src="../../js/auth.js?v=20261125-auth3"></script>
   <script src="../../js/integrations.js?v=20261126-integration1" defer></script>
-</body>
-</html>
+{% endblock %}
