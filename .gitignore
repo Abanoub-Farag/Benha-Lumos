@@ -156,3 +156,6 @@ generated/
 .claude/
 .vscode/
 /frontend/dist/
+
+
+lumos-nunjucks-migration.sh
