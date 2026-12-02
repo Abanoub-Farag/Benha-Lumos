@@ -38,8 +38,23 @@ export const deleteNotification = async (req, res, next) => {
   }
 };
 
+export const markAllAsRead = async (req, res, next) => {
+  try {
+    const result = await notificationsService.markAllNotificationsRead(
+      req.user.id
+    );
+
+    res.status(200).json({
+      message: 'All notifications marked as read',
+      count: result.count,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 export default {
   getNotifications,
   markAsRead,
   deleteNotification,
+  markAllAsRead,
 };

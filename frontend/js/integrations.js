@@ -3,7 +3,7 @@
   const path = decodeURIComponent(location.pathname).toLowerCase();
   const page = path.split('/').pop().replace(/\.html$/, '');
   const publicPages = ['lumos-home', 'lumos-login', 'lumos-signup', 'lumos-reset-password'];
-  const adminPage = /admin-dashboard|admin_dashboard|admin-manage|manage-users|manage-volunteer|manage-help-requests/.test(page);
+  const adminPage = /admin-dashboard|admin-profile|admin_dashboard|admin-manage|manage-users|manage-volunteer|manage-help-requests/.test(page);
   if (!publicPages.includes(page) && !window.auth?.requireAuth()) return;
   if (adminPage && !window.auth?.requireRole('admin')) return;
 
@@ -31,6 +31,7 @@
   if (page.includes('dashboard')) initDashboard();
   if (page === 'profile') initProfile();
   if (page === 'notifications') initNotifications();
+  if (page === 'admin-profile') initAdminProfile();
   if (page.includes('volunteer')) initVolunteer();
   if (page === 'manage-users') initUsers();
   if (page === 'manage-help-requests') initAdminRequests();
@@ -311,6 +312,7 @@
           catch (error) { notice(form, error.message, true); }
         });
       }
+      
       const stats = profile.stats || {};
       [...main.querySelectorAll('.impact-box strong')].forEach((el, i) => { const values = [stats.campaignsSupported, stats.requestsSupported, stats.volunteerActivities]; if (values[i] !== undefined) el.textContent = values[i]; });
       const activity = document.querySelector('#activity');

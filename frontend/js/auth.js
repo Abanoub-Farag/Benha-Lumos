@@ -223,6 +223,30 @@ const auth = {
         }
 
         return true;
+    },
+
+    // ------------------------------------------
+    // UPDATE SIDEBAR BASED ON USER ROLE
+    // ------------------------------------------
+
+    updateSidebarRole() {
+        const user = this.getUser();
+        const role = user?.role?.toLowerCase();
+
+        if (role !== "admin" && role !== "user") return;
+
+        document.querySelectorAll("[data-role]").forEach(element => {
+            element.hidden = element.dataset.role !== role;
+        });
+
+        const navigation = document.getElementById("sidebarNavigation");
+
+        if (navigation) {
+            navigation.setAttribute(
+                "aria-label",
+                role === "admin" ? "Admin navigation" : "User navigation"
+            );
+        }
     }
 };
 
@@ -234,6 +258,8 @@ if (typeof window !== "undefined") {
     window.auth = auth;
     window.requireAuth = () => auth.requireAuth();
     window.requireRole = (role) => auth.requireRole(role);
+
+    auth.updateSidebarRole();
 }
 
 if (typeof module !== "undefined" && module.exports) {

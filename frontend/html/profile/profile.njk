@@ -1,0 +1,501 @@
+{% extends "layouts/dashboard.njk" %}
+{% set activePage = "profile" %}
+
+{% block title %}Lumos - My Profile{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="/css/profile/profile.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<header class="header">
+    <div class="header-actions">
+        <div class="header-right">
+            <div class="donation-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="profileSearch"
+                       placeholder="Search profile..."
+                       aria-label="Search profile">
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page-content profile-page">
+
+    <!-- PAGE HEADING -->
+    <div class="section-heading">
+        <div>
+            <h2>My Profile</h2>
+            <p>Manage your account and track the difference you make with Lumos.</p>
+        </div>
+    </div>
+
+    <!-- PROFILE HERO -->
+    <section class="profile-hero">
+
+        <div class="profile-avatar" id="profileAvatar">--</div>
+
+        <div class="profile-info">
+
+            <h1 class="profile-name" id="profileName">Loading...</h1>
+
+            <span class="profile-badge" id="profileBadge">
+                <i class="fa-solid fa-star"></i> Member
+            </span>
+
+            <p class="profile-bio">
+                Welcome to your Lumos profile. Your actions help make a difference.
+            </p>
+
+            <ul class="profile-meta-list">
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="profileLocation">Not provided</span>
+                </li>
+
+                <li>
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="profileJoined">Member</span>
+                </li>
+            </ul>
+
+        </div>
+        <button type="button" class="profile-edit-btn"
+        onclick="document.getElementById('settings-tab').click()">
+    <i class="fa-solid fa-pen"></i>
+    Edit Profile
+</button>
+
+    </section>
+
+    <!-- PROFILE TABS -->
+    <ul class="nav nav-tabs profile-nav-tabs" id="profileTabs" role="tablist">
+
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active"
+                    id="about-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#about"
+                    type="button"
+                    role="tab"
+                    aria-controls="about"
+                    aria-selected="true">
+                <i class="fa-regular fa-user me-1"></i>
+                About
+            </button>
+        </li>
+
+        <li class="nav-item" role="presentation">
+            <button class="nav-link"
+                    id="stats-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#stats"
+                    type="button"
+                    role="tab"
+                    aria-controls="stats"
+                    aria-selected="false">
+                <i class="fa-solid fa-chart-simple me-1"></i>
+                Stats
+            </button>
+        </li>
+
+        <li class="nav-item" role="presentation">
+            <button class="nav-link"
+                    id="activity-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#activity"
+                    type="button"
+                    role="tab"
+                    aria-controls="activity"
+                    aria-selected="false">
+                <i class="fa-regular fa-calendar-check me-1"></i>
+                Activity
+            </button>
+        </li>
+
+        <li class="nav-item" role="presentation">
+            <button class="nav-link"
+                    id="settings-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#settings"
+                    type="button"
+                    role="tab"
+                    aria-controls="settings"
+                    aria-selected="false">
+                <i class="fa-solid fa-gear me-1"></i>
+                Settings
+            </button>
+        </li>
+
+    </ul>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content" id="profileTabsContent">
+
+        <!-- ABOUT -->
+        <div class="tab-pane fade show active"
+             id="about"
+             role="tabpanel"
+             aria-labelledby="about-tab">
+
+            <div class="row g-4 mb-4">
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="col-12 col-xl-7">
+
+                    <article class="profile-card">
+
+                        <h2 class="card-heading">
+                            <i class="fa-regular fa-user"></i>
+                            Personal Information
+                        </h2>
+
+                        <dl class="info-list">
+
+                            <div class="info-row">
+                                <dt>Full Name</dt>
+                                <dd id="infoName">Loading...</dd>
+                            </div>
+
+                            <div class="info-row">
+                                <dt>Email</dt>
+                                <dd id="infoEmail">Loading...</dd>
+                            </div>
+
+                            <div class="info-row">
+                                <dt>Phone</dt>
+                                <dd id="infoPhone">Not provided</dd>
+                            </div>
+
+                            <div class="info-row">
+                                <dt>Location</dt>
+                                <dd id="infoRegion">Not provided</dd>
+                            </div>
+
+                            <div class="info-row">
+                                <dt>Account Type</dt>
+                                <dd id="infoRole">Member</dd>
+                            </div>
+
+                        </dl>
+
+                        <a href="#settings"
+                           class="btn-outline-lumos"
+                           data-bs-toggle="tab"
+                           data-bs-target="#settings">
+                            <i class="fa-solid fa-pen"></i>
+                            Edit Information
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <!-- MY IMPACT -->
+                <div class="col-12 col-xl-5">
+
+                    <article class="profile-card">
+
+                        <h2 class="card-heading">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            My Impact
+                        </h2>
+
+                        <div class="impact-grid">
+
+                            <div class="impact-box teal">
+                                <i class="fa-solid fa-heart"></i>
+                                <strong id="impactCampaigns">0</strong>
+                                <span>Campaigns Supported</span>
+                            </div>
+
+                            <div class="impact-box blue">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                                <strong id="impactDonations">0</strong>
+                                <span>Total Donations</span>
+                            </div>
+
+                            <div class="impact-box green">
+                                <i class="fa-solid fa-leaf"></i>
+                                <strong id="impactVolunteering">0</strong>
+                                <span>Volunteer Applications</span>
+                            </div>
+
+                            <div class="impact-box yellow">
+                                <i class="fa-solid fa-star"></i>
+                                <strong id="impactTotalAmount">0 EGP</strong>
+                                <span>Total Donations Amount</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="tab-pane fade"
+             id="stats"
+             role="tabpanel"
+             aria-labelledby="stats-tab">
+
+            <article class="profile-card mb-4">
+
+                <h2 class="card-heading">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    My Stats
+                </h2>
+
+                <div class="impact-grid stats-grid">
+
+                    <div class="impact-box teal">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <strong id="statsDonations">0</strong>
+                        <span>Donations Count</span>
+                    </div>
+
+                    <div class="impact-box blue">
+                        <i class="fa-solid fa-inbox"></i>
+                        <strong id="statsRequests">0</strong>
+                        <span>Requests Supported</span>
+                    </div>
+
+                    <div class="impact-box green">
+                        <i class="fa-solid fa-clock"></i>
+                        <strong id="statsVolunteer">0</strong>
+                        <span>Volunteer Applications</span>
+                    </div>
+
+                    <div class="impact-box yellow">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <strong id="statsCampaigns">0</strong>
+                        <span>Campaigns Supported</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article class="profile-card">
+
+                <h2 class="card-heading">
+                    <i class="fa-solid fa-wallet"></i>
+                    Donation Summary
+                </h2>
+
+                <div class="goal-head">
+                    <span>Total verified donations</span>
+                    <strong id="statsTotalAmount">0 EGP</strong>
+                </div>
+
+                <p class="goal-note">
+                    This amount represents your verified monetary donations.
+                </p>
+
+            </article>
+
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="tab-pane fade"
+             id="activity"
+             role="tabpanel"
+             aria-labelledby="activity-tab">
+
+            <article class="profile-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h2 class="card-heading mb-0">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Recent Activity
+                    </h2>
+
+                </div>
+
+                <div id="profileActivityList">
+
+                    <div class="activity-empty">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Loading activities...</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="tab-pane fade"
+             id="settings"
+             role="tabpanel"
+             aria-labelledby="settings-tab">
+
+            <article class="profile-card">
+
+                <h2 class="card-heading">
+                    <i class="fa-solid fa-user-gear"></i>
+                    Personal Settings
+                </h2>
+
+                <!-- PROFILE FORM -->
+                <form id="profileForm">
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Full Name</strong>
+                            <span>Update your display name.</span>
+                        </div>
+
+                        <input type="text"
+                               class="form-control profile-input"
+                               id="editName"
+                               name="name"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Phone Number</strong>
+                            <span>Update your contact number.</span>
+                        </div>
+
+                        <input type="tel"
+                               class="form-control profile-input"
+                               id="editPhone"
+                               name="phone"
+                               maxlength="20">
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Location</strong>
+                            <span>Update your region or city.</span>
+                        </div>
+
+                        <input type="text"
+                               class="form-control profile-input"
+                               id="editRegion"
+                               name="region"
+                               maxlength="100">
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn-primary-lumos mt-4"
+                            id="saveProfileBtn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Profile
+                    </button>
+
+                </form>
+
+                <hr class="my-4">
+
+                <!-- NOTIFICATION PREFERENCES -->
+                <h2 class="card-heading">
+                    <i class="fa-solid fa-bell"></i>
+                    Notification Preferences
+                </h2>
+
+                <form id="preferencesForm">
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Email Notifications</strong>
+                            <span>Receive updates about campaigns and requests.</span>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="switchEmail">
+                        </div>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Campaign Reminders</strong>
+                            <span>Get reminded about campaigns.</span>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="switchReminders">
+                        </div>
+
+                    </div>
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Show Profile Publicly</strong>
+                            <span>Let other users see your profile and impact.</span>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="switchPublic">
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn-primary-lumos mt-4"
+                            id="savePreferencesBtn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Settings
+                    </button>
+
+                </form>
+
+                <div id="profileMessage"
+                     class="mt-3"
+                     role="status"
+                     aria-live="polite">
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+    <!-- LOGOUT -->
+    <div class="pf-logout">
+
+        <button type="button"
+                class="btn-logout"
+                id="profileLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+        </button>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/profile.js?v=20261202-profile1"></script>
+{% endblock %}

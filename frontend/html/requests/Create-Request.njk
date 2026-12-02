@@ -1,0 +1,220 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Create Help Request - Lumos{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="/css/requests/Create-Request.css">
+<link rel="stylesheet" href="/css/requests/requests-dynamic.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<main class="page-content create-page">
+
+    <div id="notification-container"></div>
+
+    <a href="/html/requests/Browse-Requests" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Requests
+    </a>
+
+    <div class="create-heading">
+        <h1>Create Help Request</h1>
+        <p>Tell us what you need and our community will help you get support.</p>
+    </div>
+
+    <div class="stepper">
+        <div class="step active">
+            <span class="step-circle">1</span>
+            <span class="step-label">Basic Info</span>
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+            <span class="step-circle">2</span>
+            <span class="step-label">Details</span>
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+            <span class="step-circle">3</span>
+            <span class="step-label">Review</span>
+        </div>
+    </div>
+
+    <form class="form-card" method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="requestTitle">
+                Request Title <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="requestTitle"
+                name="title"
+                placeholder="e.g., School Supplies for Low-Income Students"
+                maxlength="100"
+                required
+            >
+
+            <div class="form-hint">
+                <span>Give a clear, concise summary of what you are requesting.</span>
+                <span>Max 100 characters</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="requestCategory">
+                    Category <span class="required">*</span>
+                </label>
+
+                <select class="form-control" id="requestCategory" name="category" required>
+                    <option value="" selected disabled>Select Category</option>
+                    <option value="Education">Education</option>
+                    <option value="Food &amp; Essentials">Food &amp; Essentials</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Medical &amp; Healthcare">Medical &amp; Healthcare</option>
+                    <option value="Shelter &amp; Bedding">Shelter &amp; Bedding</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="requestRegion">
+                    Region / Location <span class="required">*</span>
+                </label>
+
+                <select class="form-control" id="requestRegion" name="region" required>
+                    <option value="" selected disabled>Select Location</option>
+                    <option value="Alexandria">Alexandria</option>
+                    <option value="Cairo">Cairo</option>
+                    <option value="Giza">Giza</option>
+                    <option value="Fayoum">Fayoum</option>
+                    <option value="Aswan">Aswan</option>
+                    <option value="Luxor">Luxor</option>
+                    <option value="Port Said">Port Said</option>
+                    <option value="Suez">Suez</option>
+                    <option value="Other Region">Other Region</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>
+                Urgency Level <span class="required">*</span>
+            </label>
+
+            <div class="radio-pill-group">
+
+                <label class="radio-option">
+                    <input type="radio" name="urgency" value="low">
+                    <span>
+                        <i class="fa-solid fa-circle text-success me-1"></i>
+                        Low
+                    </span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="urgency" value="medium" checked>
+                    <span>
+                        <i class="fa-solid fa-circle text-warning me-1"></i>
+                        Medium
+                    </span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="urgency" value="high">
+                    <span>
+                        <i class="fa-solid fa-circle text-danger me-1"></i>
+                        High
+                    </span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="urgency" value="critical">
+                    <span>
+                        <i class="fa-solid fa-circle text-danger me-1"></i>
+                        Critical
+                    </span>
+                </label>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="requestDescription">
+                Description &amp; Needed Items <span class="required">*</span>
+            </label>
+
+            <textarea
+                class="form-control"
+                id="requestDescription"
+                name="description"
+                rows="4"
+                maxlength="500"
+                placeholder="Please provide details about the beneficiaries, items needed, quantities, and urgency..."
+                required
+            ></textarea>
+
+            <div class="form-hint">
+                <span>Be descriptive so community donors can fulfill your need accurately.</span>
+                <span>Max 500 characters</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="requestImage">
+                Request Image <span class="text-muted">(Optional)</span>
+            </label>
+
+            <input
+                type="file"
+                class="form-control"
+                id="requestImage"
+                name="image"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <div class="form-hint">
+                <span>Upload an image that describes your request.</span>
+                <span>JPG, PNG, WEBP — Max 2 MB</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="requestPhone">
+                Contact Phone <span class="text-muted">(Optional)</span>
+            </label>
+
+            <input
+                type="tel"
+                class="form-control"
+                id="requestPhone"
+                name="contact_phone"
+                placeholder="Your phone number"
+            >
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                <span>Create Request</span>
+                <i class="fa-solid fa-check"></i>
+            </button>
+        </div>
+
+    </form>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="/js/requests.js"></script>
+{% endblock %}

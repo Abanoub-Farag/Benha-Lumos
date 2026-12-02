@@ -3,10 +3,9 @@
 
         <nav class="top-nav" aria-label="Dashboard Navigation">
 
-    {% if role == "user" %}
+    {% if role == "user" and activePage != "help-requests" %}
         <a
             href="/html/requests/users-manage.html"
-            {% if activePage == "my-requests" %}class="active"{% endif %}
         >
             My Requests
         </a>
@@ -21,6 +20,7 @@
     {% endif %}
 
 </nav>
+
         <div class="header-right">
 
             <div class="donation-search">
@@ -28,7 +28,7 @@
 
                 <input
                     type="search"
-                    id="dashboardSearch"
+                    id="{% if role == 'admin' and activePage == 'requests' %}adminSearchInput{% else %}dashboardSearch{% endif %}"
                     placeholder="Search this page..."
                     aria-label="Search this page"
                     autocomplete="off"

@@ -25,7 +25,11 @@ const storage = multer.diskStorage({
             'image/webp': '.webp'
         }[file.mimetype];
 
-        const uniqueName = `campaign-${Date.now()}-${Math.round(Math.random() * 1E9)}${extension}`;
+        const prefix = req.baseUrl.toLowerCase().includes('requests')
+            ? 'request'
+            : 'campaign';
+
+        const uniqueName = `${prefix}-${Date.now()}-${Math.round(Math.random() * 1E9)}${extension}`;
 
         cb(null, uniqueName);
     }

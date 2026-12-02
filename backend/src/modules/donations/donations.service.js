@@ -146,11 +146,6 @@ export const createNewDonation = async (donationData) => {
 
     data.campaignId = parsedCampaignId;
   }
-
-  if (campaignId !== undefined && campaignId !== null) {
-    data.campaignId = parseId(campaignId, 'campaignId');
-  }
-
   return prisma.donation.create({
     data,
     include: {

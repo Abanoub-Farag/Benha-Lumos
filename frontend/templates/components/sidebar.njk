@@ -13,106 +13,47 @@
     {% endfor %}
 {% endmacro %}
 
-{# USER SIDEBAR LINKS #}
 {% set userLinks = [
-    {
-        id: "dashboard",
-        href: "/html/dashboard/dashboard.html",
-        label: "Dashboard",
-        icon: "fa-solid fa-house"
-    },
-    {
-        id: "help-requests",
-        href: "/html/requests/Browse-Requests.html",
-        label: "Help Requests",
-        icon: "fa-solid fa-clipboard-list"
-    },
-    {
-        id: "donations",
-        href: "/html/donations/donations.html",
-        label: "Donations",
-        icon: "fa-solid fa-hand-holding-heart"
-    },
-    {
-        id: "volunteer",
-        href: "/html/volunter/Lumos-Volunteer-Opportunities.html",
-        label: "Volunteer Opportunities",
-        icon: "fa-solid fa-people-group"
-    },
-    {
-        id: "campaigns",
-        href: "/html/donations/campaigns.html",
-        label: "Campaigns",
-        icon: "fa-solid fa-bullhorn"
-    },
-    {
-        id: "profile",
-        href: "/html/profile/profile.html",
-        label: "My Profile",
-        icon: "fa-solid fa-user"
-    },
-    {
-        id: "notifications",
-        href: "/html/notifications/notifications.html",
-        label: "Notifications",
-        icon: "fa-regular fa-bell"
-    }
+    { id: "dashboard", href: "/html/dashboard/dashboard.html", label: "Dashboard", icon: "fa-solid fa-house" },
+    { id: "help-requests", href: "/html/requests/Browse-Requests.html", label: "Help Requests", icon: "fa-solid fa-clipboard-list" },
+    { id: "donations", href: "/html/donations/donations.html", label: "Donations", icon: "fa-solid fa-hand-holding-heart" },
+     { id: "campaigns", href: "/html/donations/campaigns.html", label: "Campaigns", icon: "fa-solid fa-bullhorn" },
+    { id: "volunteer", href: "/html/volunter/Lumos-Volunteer-Opportunities.html", label: "Volunteer Opportunities", icon: "fa-solid fa-people-group" },
+    { id: "profile", href: "/html/profile/profile.html", label: "My Profile", icon: "fa-solid fa-user" },
+    { id: "notifications", href: "/html/notifications.html", label: "Notifications", icon: "fa-regular fa-bell" }
 ] %}
 
-{# ADMIN SIDEBAR LINKS #}
 {% set adminLinks = [
-    {
-        id: "dashboard",
-        href: "/html/dashboard/admin-dashboard.html",
-        label: "Dashboard",
-        icon: "fa-solid fa-house"
-    },
-    {
-        id: "requests",
-        href: "/html/requests/Manage-Help-Requests-Dynamic.html",
-        label: "Manage Help Requests",
-        icon: "fa-solid fa-clipboard-list"
-    },
-    {
-        id: "donations",
-        href: "/html/donations/manage-donations.html",
-        label: "Manage Donations",
-        icon: "fa-solid fa-hand-holding-heart"
-    },
-    {
-        id: "campaigns",
-        href: "/html/donations/manage-campaigns.html",
-        label: "Manage Campaigns",
-        icon: "fa-solid fa-bullhorn"
-    },
-    {
-        id: "volunteer",
-        href: "/html/volunter/Lumos-Manage-Volunteer-Opportunities.html",
-        label: "Manage Volunteer",
-        icon: "fa-solid fa-people-group"
-    },
-    {
-        id: "profile",
-        href: "/html/profile/profile.html",
-        label: "My Profile",
-        icon: "fa-solid fa-user"
-    },
-    {
-        id: "notifications",
-        href: "/html/notifications/notifications.html",
-        label: "Notifications",
-        icon: "fa-regular fa-bell"
-    }
+    { id: "dashboard", href: "/html/dashboard/admin-dashboard.html", label: "Dashboard", icon: "fa-solid fa-house" },
+    { id: "requests", href: "/html/requests/Manage-Help-Requests-Dynamic.html", label: "Manage Help Requests", icon: "fa-solid fa-clipboard-list" },
+    { id: "donations", href: "/html/donations/manage-donations.html", label: "Manage Donations", icon: "fa-solid fa-hand-holding-heart" },
+    { id: "campaigns", href: "/html/donations/manage-campaigns.html", label: "Manage Campaigns", icon: "fa-solid fa-bullhorn" },
+    { id: "volunteer", href: "/html/volunter/Lumos-Manage-Volunteer-Opportunities.html", label: "Manage Volunteer", icon: "fa-solid fa-people-group" },
+    { id: "profile", href: "/html/profile/admin-profile.html", label: "My Profile", icon: "fa-solid fa-user" },
+    { id: "notifications", href: "/html/notifications.html", label: "Notifications", icon: "fa-regular fa-bell" }
 ] %}
 
 <aside class="sidebar">
 
-    <!-- LOGO -->
-    <a href="/html/public%20pages/lumos-home.html" class="logo">
+    <!-- ADMIN LOGO -->
+    <div class="logo" data-role="admin" {% if role != "admin" %}hidden{% endif %}>
         <div class="logo-img">
             <img src="/assets/images/lumos-logo.jpeg" alt="Lumos Logo">
         </div>
+        <div class="logo_text">
+            <h2>Lumos</h2>
+            <p>Together for brighter futures</p>
+        </div>
+    </div>
 
+    <!-- USER LOGO -->
+    <a href="/html/public%20pages/lumos-home.html"
+       class="logo"
+       data-role="user"
+       {% if role != "user" %}hidden{% endif %}>
+        <div class="logo-img">
+            <img src="/assets/images/lumos-logo.jpeg" alt="Lumos Logo">
+        </div>
         <div class="logo_text">
             <h2>Lumos</h2>
             <p>Together for brighter futures</p>
@@ -120,15 +61,16 @@
     </a>
 
     <!-- SIDEBAR NAVIGATION -->
-    <nav
-        class="sidebar_nav"
-        aria-label="{% if role == 'admin' %}Admin navigation{% else %}User navigation{% endif %}"
-    >
-        {% if role == "admin" %}
+    <nav class="sidebar_nav" id="sidebarNavigation" aria-label="Dashboard navigation">
+
+        <div data-role="admin" {% if role != "admin" %}hidden{% endif %}>
             {{ renderLinks(adminLinks, activePage) }}
-        {% else %}
+        </div>
+
+        <div data-role="user" {% if role != "user" %}hidden{% endif %}>
             {{ renderLinks(userLinks, activePage) }}
-        {% endif %}
+        </div>
+
     </nav>
 
     <!-- SIDEBAR FOOTER -->

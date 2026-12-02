@@ -28,7 +28,13 @@ export const getMyRequests = async (req, res, next) => {
 
 export const createRequest = async (req, res, next) => {
   try {
-    const data = await requestsService.createNewRequest(req.body, req.user);
+    const requestData = {
+      ...req.body,
+      imageUrl: req.file ? `/uploads/${req.file.filename}` : null
+    };
+
+    const data = await requestsService.createNewRequest(requestData, req.user);
+
     res.status(201).json({
       success: true,
       message: 'Request created successfully',
@@ -54,7 +60,20 @@ export const getRequestById = async (req, res, next) => {
 
 export const updateRequest = async (req, res, next) => {
   try {
-    const data = await requestsService.updateRequestById(req.params.id, req.body, req.user);
+    const requestData = {
+      ...req.body
+    };
+
+    if (req.file) {
+      requestData.imageUrl = `/uploads/${req.file.filename}`;
+    }
+
+    const data = await requestsService.updateRequestById(
+      req.params.id,
+      requestData,
+      req.user
+    );
+
     res.status(200).json({
       success: true,
       message: 'Request updated successfully',
