@@ -329,8 +329,8 @@ const initBrowseRequestsPage = () => {
     statusFilter.innerHTML = `
       <option value="">All Statuses</option>
       ${Object.entries(STATUS).map(([value, config]) =>
-        `<option value="${value}">${config[1]}</option>`
-      ).join('')}`;
+      `<option value="${value}">${config[1]}</option>`
+    ).join('')}`;
   }
 
   if (!auth.isAuthenticated()) {
@@ -389,13 +389,73 @@ const initCreateRequestPage = () => {
     event.preventDefault();
     const data = new FormData(form);
 
-    const payload = {
-      title: data.get('title')?.trim(),
-      category: data.get('category'),
-      region: data.get('region'),
-      description: data.get('description')?.trim(),
-      urgency: data.get('urgency') || 'medium',
-      contactPhone: data.get('contact_phone')?.trim() || null
+    const initCreateRequestPage = () => {
+      const form = $('.form-card');
+      if (!form || !auth.requireAuth()) return;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+
+        const payload = new FormData();
+
+        payload.append('title', formData.get('title')?.trim() || '');
+        payload.append('category', formData.get('category') || '');
+        payload.append('region', formData.get('region') || '');
+        payload.append('description', formData.get('description')?.trim() || '');
+        payload.append('urgency', formData.get('urgency') || 'medium');
+        payload.append('contactPhone', formData.get('contact_phone')?.trim() || '');
+
+        const image = formData.get('image');
+
+        if (image instanceof File && image.size > 0) {
+          if (image.size > 2 * 1024 * 1024) {
+            showNotification('Image size must not exceed 2 MB.', 'danger');
+            return;
+          }
+
+          payload.append('image', image);
+        }
+
+        for (const [field, message] of [
+          ['title', 'Title is required.'],
+          ['category', 'Please select a category.'],
+          ['region', 'Please select a region.'],
+          ['description', 'Description is required.']
+        ]) {
+          if (!payload.get(field)) {
+            showNotification(message, 'danger');
+            return;
+          }
+        }
+
+        const button = $('.submit-btn', form);
+        setButtonLoading(button, 'Creating...');
+
+        try {
+          await createRequest(payload);
+
+          showNotification(
+            'Request created successfully! Waiting for admin approval.',
+            'success'
+          );
+
+          setTimeout(() => {
+            window.location.href = 'users-manage.html';
+          }, 1500);
+
+        } catch (error) {
+          restoreButton(button);
+
+          showNotification(
+            Array.isArray(error.errors)
+              ? error.errors.map(item => item.message).join(' | ')
+              : error.message || 'Failed to create request',
+            'danger'
+          );
+        }
+      });
     };
 
     for (const [field, message] of [
@@ -507,11 +567,11 @@ const initRequestDetailsPage = async () => {
 
       <div class="detail-info-grid row g-3 mb-4">
         ${[
-          ['Category', escapeHtml(request.category)],
-          ['Location', `${escapeHtml(request.region)}, Egypt`],
-          ['Contact', request.contactPhone ? escapeHtml(request.contactPhone) : '<span class="text-muted fst-italic">Hidden</span>'],
-          ['Offers', `${offers.length} offer${offers.length !== 1 ? 's' : ''}`]
-        ].map(([label, value]) => `
+      ['Category', escapeHtml(request.category)],
+      ['Location', `${escapeHtml(request.region)}, Egypt`],
+      ['Contact', request.contactPhone ? escapeHtml(request.contactPhone) : '<span class="text-muted fst-italic">Hidden</span>'],
+      ['Offers', `${offers.length} offer${offers.length !== 1 ? 's' : ''}`]
+    ].map(([label, value]) => `
           <div class="col-6 col-md-3"><div class="p-3 border rounded h-100">
             <span class="text-muted d-block small">${label}</span><strong>${value}</strong>
           </div></div>`).join('')}
@@ -597,14 +657,14 @@ const initRequestDetailsPage = async () => {
                 <label class="form-label">Category <span class="text-danger">*</span></label>
                 <select class="form-select" id="editOwnCategory" required>
                   ${['Education', 'Food & Essentials', 'Clothing', 'Medical & Healthcare', 'Shelter & Bedding', 'Other']
-                    .map(value => `<option value="${escapeHtml(value)}" ${request.category === value ? 'selected' : ''}>${escapeHtml(value)}</option>`).join('')}
+      .map(value => `<option value="${escapeHtml(value)}" ${request.category === value ? 'selected' : ''}>${escapeHtml(value)}</option>`).join('')}
                 </select>
               </div>
               <div class="col-md-6 mb-3">
                 <label class="form-label">Region <span class="text-danger">*</span></label>
                 <select class="form-select" id="editOwnRegion" required>
                   ${['Alexandria', 'Cairo', 'Giza', 'Fayoum', 'Aswan', 'Luxor', 'Port Said', 'Suez', 'Other Region']
-                    .map(value => `<option value="${value}" ${request.region === value ? 'selected' : ''}>${value}</option>`).join('')}
+      .map(value => `<option value="${value}" ${request.region === value ? 'selected' : ''}>${value}</option>`).join('')}
                 </select>
               </div>
             </div>
@@ -645,8 +705,8 @@ const initRequestDetailsPage = async () => {
         <h3>Help Offers <span class="badge bg-secondary">${offers.length}</span></h3>
         ${offers.length ? `<div class="list-group mt-3">
           ${offers.map(offer => {
-            const color = offer.status === 'accepted' ? 'success' : offer.status === 'declined' ? 'danger' : 'warning';
-            return `
+      const color = offer.status === 'accepted' ? 'success' : offer.status === 'declined' ? 'danger' : 'warning';
+      return `
               <div class="list-group-item" id="offer-item-${escapeHtml(offer.id)}">
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                   <div class="flex-grow-1">
@@ -666,7 +726,7 @@ const initRequestDetailsPage = async () => {
                   </div>
                 </div>
               </div>`;
-          }).join('')}
+    }).join('')}
         </div>` : '<p class="text-muted">No offers submitted yet.</p>'}
       </div>`;
 
@@ -690,7 +750,7 @@ const initRequestDetailsPage = async () => {
     button.addEventListener('click', async () => {
       const status = button.dataset.status;
       if (['rejected', 'cancelled'].includes(status) &&
-          !confirm(`Are you sure you want to ${status === 'rejected' ? 'reject' : 'cancel'} this request?`)) return;
+        !confirm(`Are you sure you want to ${status === 'rejected' ? 'reject' : 'cancel'} this request?`)) return;
 
       setButtonLoading(button, 'Updating...');
       try {
@@ -835,14 +895,14 @@ const editRequestModalHTML = () => `
               <label class="form-label">Category <span class="text-danger">*</span></label>
               <select class="form-select" id="editCategory" required>
                 ${['Education', 'Food & Essentials', 'Clothing', 'Medical & Healthcare', 'Shelter & Bedding', 'Other']
-                  .map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('')}
+    .map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('')}
               </select>
             </div>
             <div class="col-md-6 mb-3">
               <label class="form-label">Region <span class="text-danger">*</span></label>
               <select class="form-select" id="editRegion" required>
                 ${['Alexandria', 'Cairo', 'Giza', 'Fayoum', 'Aswan', 'Luxor', 'Port Said', 'Suez', 'Other Region']
-                  .map(value => `<option value="${value}">${value}</option>`).join('')}
+    .map(value => `<option value="${value}">${value}</option>`).join('')}
               </select>
             </div>
           </div>
@@ -901,10 +961,10 @@ const loadMyRequests = async () => {
     container.innerHTML = `
       <div class="row g-3">
         ${requests.map(request => {
-          const description = request.description || '';
-          const id = escapeHtml(request.id);
-          const canEdit = ['pending', 'approved'].includes(request.status);
-          return `
+      const description = request.description || '';
+      const id = escapeHtml(request.id);
+      const canEdit = ['pending', 'approved'].includes(request.status);
+      return `
             <div class="col-12">
               <div class="card shadow-sm"><div class="card-body">
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
@@ -951,13 +1011,13 @@ const loadMyRequests = async () => {
                       </button>
                       <ul class="dropdown-menu">
                         ${[
-                          ['approved', 'Approve', 'success', 'fa-check'],
-                          ['in_progress', 'In Progress', 'info', 'fa-spinner'],
-                          ['completed', 'Complete', 'primary', 'fa-check-double'],
-                          ['rejected', 'Reject', 'danger', 'fa-xmark'],
-                          ['cancelled', 'Cancel', 'secondary', 'fa-ban']
-                        ].filter(([status]) => status !== request.status)
-                          .map(([status, label, color, icon]) => `
+            ['approved', 'Approve', 'success', 'fa-check'],
+            ['in_progress', 'In Progress', 'info', 'fa-spinner'],
+            ['completed', 'Complete', 'primary', 'fa-check-double'],
+            ['rejected', 'Reject', 'danger', 'fa-xmark'],
+            ['cancelled', 'Cancel', 'secondary', 'fa-ban']
+          ].filter(([status]) => status !== request.status)
+            .map(([status, label, color, icon]) => `
                             <li><a class="dropdown-item admin-status-action text-${color}"
                               data-id="${id}" data-status="${status}" href="#">
                               <i class="fa-solid ${icon}"></i> ${label}
@@ -967,7 +1027,7 @@ const loadMyRequests = async () => {
                 </div>
               </div></div>
             </div>`;
-        }).join('')}
+    }).join('')}
       </div>
       ${editRequestModalHTML()}`;
 
@@ -1000,7 +1060,7 @@ const loadMyRequests = async () => {
         event.preventDefault();
         const { id, status } = button.dataset;
         if (['rejected', 'cancelled'].includes(status) &&
-            !confirm(`${status === 'rejected' ? 'Reject' : 'Cancel'} this request?`)) return;
+          !confirm(`${status === 'rejected' ? 'Reject' : 'Cancel'} this request?`)) return;
 
         button.classList.add('disabled');
         try {
@@ -1093,182 +1153,182 @@ let adminFilters = {
 let adminRequestsData = [];
 
 const initAdminManagePage = async () => {
-    const container = document.getElementById('adminRequestsGrid');
+  const container = document.getElementById('adminRequestsGrid');
 
-    if (!container) return;
+  if (!container) return;
 
-    if (
-        !location.pathname.includes('Manage-Help-Requests-Dynamic') &&
-        !location.pathname.includes('admin-manage')
-    ) {
-        return;
+  if (
+    !location.pathname.includes('Manage-Help-Requests-Dynamic') &&
+    !location.pathname.includes('admin-manage')
+  ) {
+    return;
+  }
+
+  if (!auth.requireRole('admin')) return;
+
+  const searchInput = document.getElementById('requestSearch');
+  const statusFilter = document.getElementById('requestStatusFilter');
+
+  const notification = document.getElementById('adminRequestNotification');
+
+  const escapeHTML = (value) => {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+  };
+
+  const getRequestId = (request) =>
+    request.id ?? request.requestId;
+
+  const getUserName = (request) =>
+    request.user?.name ||
+    request.user?.fullName ||
+    request.userName ||
+    request.name ||
+    'Unknown User';
+
+  const getRequestTitle = (request) =>
+    request.title ||
+    request.subject ||
+    'Untitled Request';
+
+  const getRequestCategory = (request) =>
+    request.category?.name ||
+    request.category ||
+    'General';
+
+  const getRequestDescription = (request) =>
+    request.description ||
+    request.details ||
+    'No description provided.';
+
+  const getRequestLocation = (request) =>
+    request.location ||
+    request.address ||
+    'Not specified';
+
+  const getRequestDate = (request) =>
+    request.createdAt ||
+    request.created_at ||
+    request.date ||
+    null;
+
+  const getRequestStatus = (request) =>
+    String(request.status || 'pending').toLowerCase();
+
+  const getUrgency = (request) =>
+    String(request.urgency || 'medium').toLowerCase();
+
+  const showAdminNotification = (message, type = 'success') => {
+    if (!notification) return;
+
+    notification.textContent = message;
+    notification.className = `admin-notification ${type}`;
+
+    setTimeout(() => {
+      notification.className = 'admin-notification';
+      notification.textContent = '';
+    }, 3500);
+  };
+
+  const formatDate = (date) => {
+    if (!date) return 'Date not available';
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return 'Date not available';
     }
 
-    if (!auth.requireRole('admin')) return;
+    return parsedDate.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  };
 
-    const searchInput = document.getElementById('requestSearch');
-    const statusFilter = document.getElementById('requestStatusFilter');
-
-    const notification = document.getElementById('adminRequestNotification');
-
-    const escapeHTML = (value) => {
-        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        })[char]);
+  const getStatusHTML = (status) => {
+    const statusInfo = {
+      pending: ['Pending', 'pending'],
+      approved: ['Approved', 'approved'],
+      in_progress: ['In Progress', 'in-progress'],
+      completed: ['Completed', 'completed'],
+      rejected: ['Rejected', 'rejected'],
+      cancelled: ['Cancelled', 'cancelled']
     };
 
-    const getRequestId = (request) =>
-        request.id ?? request.requestId;
+    const info = statusInfo[status] || [status, 'pending'];
 
-    const getUserName = (request) =>
-        request.user?.name ||
-        request.user?.fullName ||
-        request.userName ||
-        request.name ||
-        'Unknown User';
-
-    const getRequestTitle = (request) =>
-        request.title ||
-        request.subject ||
-        'Untitled Request';
-
-    const getRequestCategory = (request) =>
-        request.category?.name ||
-        request.category ||
-        'General';
-
-    const getRequestDescription = (request) =>
-        request.description ||
-        request.details ||
-        'No description provided.';
-
-    const getRequestLocation = (request) =>
-        request.location ||
-        request.address ||
-        'Not specified';
-
-    const getRequestDate = (request) =>
-        request.createdAt ||
-        request.created_at ||
-        request.date ||
-        null;
-
-    const getRequestStatus = (request) =>
-        String(request.status || 'pending').toLowerCase();
-
-    const getUrgency = (request) =>
-        String(request.urgency || 'medium').toLowerCase();
-
-    const showAdminNotification = (message, type = 'success') => {
-        if (!notification) return;
-
-        notification.textContent = message;
-        notification.className = `admin-notification ${type}`;
-
-        setTimeout(() => {
-            notification.className = 'admin-notification';
-            notification.textContent = '';
-        }, 3500);
-    };
-
-    const formatDate = (date) => {
-        if (!date) return 'Date not available';
-
-        const parsedDate = new Date(date);
-
-        if (Number.isNaN(parsedDate.getTime())) {
-            return 'Date not available';
-        }
-
-        return parsedDate.toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric'
-        });
-    };
-
-    const getStatusHTML = (status) => {
-        const statusInfo = {
-            pending: ['Pending', 'pending'],
-            approved: ['Approved', 'approved'],
-            in_progress: ['In Progress', 'in-progress'],
-            completed: ['Completed', 'completed'],
-            rejected: ['Rejected', 'rejected'],
-            cancelled: ['Cancelled', 'cancelled']
-        };
-
-        const info = statusInfo[status] || [status, 'pending'];
-
-        return `
+    return `
             <span class="status-badge ${info[1]}">
                 ${escapeHTML(info[0])}
             </span>
         `;
+  };
+
+  const getUrgencyHTML = (urgency) => {
+    const labels = {
+      low: 'Low Priority',
+      medium: 'Medium Priority',
+      high: 'High Priority'
     };
 
-    const getUrgencyHTML = (urgency) => {
-        const labels = {
-            low: 'Low Priority',
-            medium: 'Medium Priority',
-            high: 'High Priority'
-        };
+    const icons = {
+      low: 'fa-arrow-down',
+      medium: 'fa-minus',
+      high: 'fa-arrow-up'
+    };
 
-        const icons = {
-            low: 'fa-arrow-down',
-            medium: 'fa-minus',
-            high: 'fa-arrow-up'
-        };
+    const level = ['low', 'medium', 'high'].includes(urgency)
+      ? urgency
+      : 'medium';
 
-        const level = ['low', 'medium', 'high'].includes(urgency)
-            ? urgency
-            : 'medium';
-
-        return `
+    return `
             <span class="urgency-badge ${level}">
                 <i class="fa-solid ${icons[level]}"></i>
                 ${labels[level]}
             </span>
         `;
+  };
+
+  const updateStatistics = () => {
+    const counts = {
+      total: adminRequestsData.length,
+      pending: 0,
+      approved: 0,
+      completed: 0
     };
 
-    const updateStatistics = () => {
-        const counts = {
-            total: adminRequestsData.length,
-            pending: 0,
-            approved: 0,
-            completed: 0
-        };
+    adminRequestsData.forEach((request) => {
+      const status = getRequestStatus(request);
 
-        adminRequestsData.forEach((request) => {
-            const status = getRequestStatus(request);
+      if (Object.prototype.hasOwnProperty.call(counts, status)) {
+        counts[status]++;
+      }
+    });
 
-            if (Object.prototype.hasOwnProperty.call(counts, status)) {
-                counts[status]++;
-            }
-        });
+    document.getElementById('totalRequestsCount').textContent =
+      counts.total;
 
-        document.getElementById('totalRequestsCount').textContent =
-            counts.total;
+    document.getElementById('pendingRequestsCount').textContent =
+      counts.pending;
 
-        document.getElementById('pendingRequestsCount').textContent =
-            counts.pending;
+    document.getElementById('approvedRequestsCount').textContent =
+      counts.approved;
 
-        document.getElementById('approvedRequestsCount').textContent =
-            counts.approved;
+    document.getElementById('completedRequestsCount').textContent =
+      counts.completed;
+  };
 
-        document.getElementById('completedRequestsCount').textContent =
-            counts.completed;
-    };
+  const getActionsHTML = (request) => {
+    const id = escapeHTML(getRequestId(request));
+    const status = getRequestStatus(request);
 
-    const getActionsHTML = (request) => {
-        const id = escapeHTML(getRequestId(request));
-        const status = getRequestStatus(request);
-
-        let actions = `
+    let actions = `
             <button
                 type="button"
                 class="request-details-button"
@@ -1279,8 +1339,8 @@ const initAdminManagePage = async () => {
             </button>
         `;
 
-        if (status === 'pending') {
-            actions += `
+    if (status === 'pending') {
+      actions += `
                 <button
                     type="button"
                     class="approve-request-button"
@@ -1299,10 +1359,10 @@ const initAdminManagePage = async () => {
                     Reject
                 </button>
             `;
-        }
+    }
 
-        if (status === 'approved') {
-            actions += `
+    if (status === 'approved') {
+      actions += `
                 <button
                     type="button"
                     class="progress-request-button"
@@ -1312,10 +1372,10 @@ const initAdminManagePage = async () => {
                     Start Progress
                 </button>
             `;
-        }
+    }
 
-        if (status === 'in_progress') {
-            actions += `
+    if (status === 'in_progress') {
+      actions += `
                 <button
                     type="button"
                     class="complete-request-button"
@@ -1325,60 +1385,60 @@ const initAdminManagePage = async () => {
                     Complete
                 </button>
             `;
-        }
+    }
 
-        return actions;
-    };
+    return actions;
+  };
 
-    const renderRequests = () => {
-        const searchTerm = searchInput?.value.trim().toLowerCase() || '';
-        const selectedStatus = statusFilter?.value || 'all';
+  const renderRequests = () => {
+    const searchTerm = searchInput?.value.trim().toLowerCase() || '';
+    const selectedStatus = statusFilter?.value || 'all';
 
-        const filteredRequests = adminRequestsData.filter((request) => {
-            const status = getRequestStatus(request);
+    const filteredRequests = adminRequestsData.filter((request) => {
+      const status = getRequestStatus(request);
 
-            const searchableText = [
-                getRequestTitle(request),
-                getRequestCategory(request),
-                getUserName(request),
-                getRequestDescription(request),
-                getRequestLocation(request)
-            ].join(' ').toLowerCase();
+      const searchableText = [
+        getRequestTitle(request),
+        getRequestCategory(request),
+        getUserName(request),
+        getRequestDescription(request),
+        getRequestLocation(request)
+      ].join(' ').toLowerCase();
 
-            const matchesSearch = searchableText.includes(searchTerm);
+      const matchesSearch = searchableText.includes(searchTerm);
 
-            const matchesStatus =
-                selectedStatus === 'all' || status === selectedStatus;
+      const matchesStatus =
+        selectedStatus === 'all' || status === selectedStatus;
 
-            return matchesSearch && matchesStatus;
-        });
+      return matchesSearch && matchesStatus;
+    });
 
-        document.getElementById('requestsResultsCount').textContent =
-            `${filteredRequests.length} request${filteredRequests.length !== 1 ? 's' : ''}`;
+    document.getElementById('requestsResultsCount').textContent =
+      `${filteredRequests.length} request${filteredRequests.length !== 1 ? 's' : ''}`;
 
-        if (!filteredRequests.length) {
-            container.innerHTML = `
+    if (!filteredRequests.length) {
+      container.innerHTML = `
                 <div class="admin-empty-state">
                     <i class="fa-regular fa-folder-open"></i>
                     <h4>No Requests Found</h4>
                     <p>There are no help requests matching your search or filter.</p>
                 </div>
             `;
-            return;
-        }
+      return;
+    }
 
-        container.innerHTML = filteredRequests.map((request) => {
-            const id = escapeHTML(getRequestId(request));
-            const title = escapeHTML(getRequestTitle(request));
-            const category = escapeHTML(getRequestCategory(request));
-            const userName = escapeHTML(getUserName(request));
-            const description = escapeHTML(getRequestDescription(request));
-            const location = escapeHTML(getRequestLocation(request));
-            const date = escapeHTML(formatDate(getRequestDate(request)));
-            const urgency = getUrgency(request);
-            const status = getRequestStatus(request);
+    container.innerHTML = filteredRequests.map((request) => {
+      const id = escapeHTML(getRequestId(request));
+      const title = escapeHTML(getRequestTitle(request));
+      const category = escapeHTML(getRequestCategory(request));
+      const userName = escapeHTML(getUserName(request));
+      const description = escapeHTML(getRequestDescription(request));
+      const location = escapeHTML(getRequestLocation(request));
+      const date = escapeHTML(formatDate(getRequestDate(request)));
+      const urgency = getUrgency(request);
+      const status = getRequestStatus(request);
 
-            return `
+      return `
                 <article class="admin-request-card">
 
                     <div class="request-card-top">
@@ -1428,40 +1488,40 @@ const initAdminManagePage = async () => {
 
                 </article>
             `;
-        }).join('');
-    };
+    }).join('');
+  };
 
-    const loadAdminRequests = async () => {
-        container.innerHTML = `
+  const loadAdminRequests = async () => {
+    container.innerHTML = `
             <div class="requests-loading">
                 <i class="fa-solid fa-spinner fa-spin"></i>
                 <p>Loading help requests...</p>
             </div>
         `;
 
-        try {
-            const response = await fetchRequests({
-                page: 1,
-                limit: 100,
-                status: 'all'
-            });
+    try {
+      const response = await fetchRequests({
+        page: 1,
+        limit: 100,
+        status: 'all'
+      });
 
-            const requests =
-                Array.isArray(response) ? response :
-                Array.isArray(response?.requests) ? response.requests :
-                Array.isArray(response?.data) ? response.data :
-                Array.isArray(response?.items) ? response.items :
+      const requests =
+        Array.isArray(response) ? response :
+          Array.isArray(response?.requests) ? response.requests :
+            Array.isArray(response?.data) ? response.data :
+              Array.isArray(response?.items) ? response.items :
                 [];
 
-            adminRequestsData = requests;
+      adminRequestsData = requests;
 
-            updateStatistics();
-            renderRequests();
+      updateStatistics();
+      renderRequests();
 
-        } catch (error) {
-            console.error('Failed to load admin requests:', error);
+    } catch (error) {
+      console.error('Failed to load admin requests:', error);
 
-            container.innerHTML = `
+      container.innerHTML = `
                 <div class="admin-empty-state">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                     <h4>Unable to Load Requests</h4>
@@ -1469,36 +1529,36 @@ const initAdminManagePage = async () => {
                 </div>
             `;
 
-            showAdminNotification(
-                error.message || 'Failed to load help requests.',
-                'error'
-            );
-        }
-    };
+      showAdminNotification(
+        error.message || 'Failed to load help requests.',
+        'error'
+      );
+    }
+  };
 
-    const openRequestDetails = (request) => {
-        const modalElement = document.getElementById(
-            'adminRequestDetailsModal'
-        );
+  const openRequestDetails = (request) => {
+    const modalElement = document.getElementById(
+      'adminRequestDetailsModal'
+    );
 
-        const modalBody = document.getElementById(
-            'adminRequestDetailsBody'
-        );
+    const modalBody = document.getElementById(
+      'adminRequestDetailsBody'
+    );
 
-        if (!modalElement || !modalBody) return;
+    if (!modalElement || !modalBody) return;
 
-        const fields = [
-            ['Request ID', getRequestId(request)],
-            ['Title', getRequestTitle(request)],
-            ['Submitted By', getUserName(request)],
-            ['Category', getRequestCategory(request)],
-            ['Location', getRequestLocation(request)],
-            ['Urgency', getUrgency(request)],
-            ['Status', getRequestStatus(request)],
-            ['Created At', formatDate(getRequestDate(request))]
-        ];
+    const fields = [
+      ['Request ID', getRequestId(request)],
+      ['Title', getRequestTitle(request)],
+      ['Submitted By', getUserName(request)],
+      ['Category', getRequestCategory(request)],
+      ['Location', getRequestLocation(request)],
+      ['Urgency', getUrgency(request)],
+      ['Status', getRequestStatus(request)],
+      ['Created At', formatDate(getRequestDate(request))]
+    ];
 
-        modalBody.innerHTML = `
+    modalBody.innerHTML = `
             ${fields.map(([label, value]) => `
                 <div class="request-detail-row">
                     <strong>${escapeHTML(label)}</strong>
@@ -1512,94 +1572,94 @@ const initAdminManagePage = async () => {
             </div>
         `;
 
-        bootstrap.Modal.getOrCreateInstance(modalElement).show();
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  };
+
+  const handleRequestAction = async (action, id, button) => {
+    const statusMap = {
+      approve: 'approved',
+      reject: 'rejected',
+      progress: 'in_progress',
+      complete: 'completed'
     };
 
-    const handleRequestAction = async (action, id, button) => {
-        const statusMap = {
-            approve: 'approved',
-            reject: 'rejected',
-            progress: 'in_progress',
-            complete: 'completed'
-        };
+    const newStatus = statusMap[action];
 
-        const newStatus = statusMap[action];
+    if (!newStatus) return;
 
-        if (!newStatus) return;
+    const request = adminRequestsData.find(
+      item => String(getRequestId(item)) === String(id)
+    );
 
-        const request = adminRequestsData.find(
-            item => String(getRequestId(item)) === String(id)
-        );
+    if (!request) return;
 
-        if (!request) return;
-
-        const messages = {
-            approve: 'Are you sure you want to approve this request?',
-            reject: 'Are you sure you want to reject this request?',
-            progress: 'Start working on this request?',
-            complete: 'Mark this request as completed?'
-        };
-
-        if (!confirm(messages[action])) return;
-
-        try {
-            button.disabled = true;
-
-            await updateRequestStatus(id, newStatus);
-
-            /*
-             * Update the local status instead of removing the card.
-             * The card stays visible when the current filter allows it.
-             */
-            request.status = newStatus;
-
-            updateStatistics();
-            renderRequests();
-
-            showAdminNotification(
-                `Request successfully ${action === 'approve' ? 'approved' :
-                    action === 'reject' ? 'rejected' :
-                    action === 'progress' ? 'moved to in progress' :
-                    'completed'}.`,
-                'success'
-            );
-
-        } catch (error) {
-            console.error('Failed to update request status:', error);
-
-            button.disabled = false;
-
-            showAdminNotification(
-                error.message || 'Failed to update request status.',
-                'error'
-            );
-        }
+    const messages = {
+      approve: 'Are you sure you want to approve this request?',
+      reject: 'Are you sure you want to reject this request?',
+      progress: 'Start working on this request?',
+      complete: 'Mark this request as completed?'
     };
 
-    container.addEventListener('click', async (event) => {
-        const button = event.target.closest('[data-action]');
+    if (!confirm(messages[action])) return;
 
-        if (!button) return;
+    try {
+      button.disabled = true;
 
-        const action = button.dataset.action;
-        const id = button.dataset.id;
+      await updateRequestStatus(id, newStatus);
 
-        if (action === 'details') {
-            const request = adminRequestsData.find(
-                item => String(getRequestId(item)) === String(id)
-            );
+      /*
+       * Update the local status instead of removing the card.
+       * The card stays visible when the current filter allows it.
+       */
+      request.status = newStatus;
 
-            if (request) openRequestDetails(request);
-            return;
-        }
+      updateStatistics();
+      renderRequests();
 
-        await handleRequestAction(action, id, button);
-    });
+      showAdminNotification(
+        `Request successfully ${action === 'approve' ? 'approved' :
+          action === 'reject' ? 'rejected' :
+            action === 'progress' ? 'moved to in progress' :
+              'completed'}.`,
+        'success'
+      );
 
-    searchInput?.addEventListener('input', renderRequests);
-    statusFilter?.addEventListener('change', renderRequests);
+    } catch (error) {
+      console.error('Failed to update request status:', error);
 
-    await loadAdminRequests();
+      button.disabled = false;
+
+      showAdminNotification(
+        error.message || 'Failed to update request status.',
+        'error'
+      );
+    }
+  };
+
+  container.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-action]');
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    if (action === 'details') {
+      const request = adminRequestsData.find(
+        item => String(getRequestId(item)) === String(id)
+      );
+
+      if (request) openRequestDetails(request);
+      return;
+    }
+
+    await handleRequestAction(action, id, button);
+  });
+
+  searchInput?.addEventListener('input', renderRequests);
+  statusFilter?.addEventListener('change', renderRequests);
+
+  await loadAdminRequests();
 };
 
 // ==========================================

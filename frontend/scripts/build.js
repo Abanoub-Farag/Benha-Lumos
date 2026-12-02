@@ -94,7 +94,7 @@ const PAGE_CONTEXTS = {
     role: "user",
     activePage: "donations"
   },
-    // USER REQUESTS
+  // USER REQUESTS
   "requests/Browse-Requests.njk": {
     role: "user",
     activePage: "help-requests"
@@ -113,7 +113,7 @@ const PAGE_CONTEXTS = {
   "requests/admin-manage.njk": {
     role: "admin",
     activePage: "requests"
-},
+  },
 
   // PUBLIC HOME
   "public pages/lumos-home.njk": {
@@ -127,17 +127,25 @@ const PAGE_CONTEXTS = {
     activePage: "donations"
   },
   // ADMIN VOLUNTEER
-"volunter/Lumos-Manage-Volunteer-Opportunities.njk": {
-  role: "admin",
-  activePage: "volunteer"
-},
-// ADMIN PROFILE
-"profile/admin-profile.njk": {
+  "volunter/Lumos-Manage-Volunteer-Opportunities.njk": {
+    role: "admin",
+    activePage: "volunteer"
+  },
+  // ADMIN PROFILE
+  "profile/admin-profile.njk": {
     role: "admin",
     activePage: "profile"
-}
+  },
+  // SHARED NOTIFICATIONS
+  "notifications.njk": {
+    role: "shared",
+    activePage: "notifications"
+  },
+  "profile/profile.njk": {
+    role: "user",
+    activePage: "profile"
+  }
 };
-
 // ==========================================
 // STATIC DIRECTORIES
 // ==========================================
@@ -290,22 +298,22 @@ async function processHtmlDirectory(sourceDirectory) {
 
       let rendered;
 
-try {
-    rendered = env.render(templateName, context);
-} catch (error) {
-    throw new Error(
-        `Failed to render template: ${templateName}\n${error.message}`,
-        { cause: error }
-    );
-}
+      try {
+        rendered = env.render(templateName, context);
+      } catch (error) {
+        throw new Error(
+          `Failed to render template: ${templateName}\n${error.message}`,
+          { cause: error }
+        );
+      }
 
-if (typeof rendered !== "string") {
-    throw new TypeError(
-        `Template returned invalid content: ${templateName}. Type: ${typeof rendered}`
-    );
-}
+      if (typeof rendered !== "string") {
+        throw new TypeError(
+          `Template returned invalid content: ${templateName}. Type: ${typeof rendered}`
+        );
+      }
 
-await writeFile(outputPath, rendered, "utf-8");
+      await writeFile(outputPath, rendered, "utf-8");
 
       console.log(
         `Rendered: ${relativeOutputPath} [${context.role}]`
@@ -317,7 +325,6 @@ await writeFile(outputPath, rendered, "utf-8");
     await copyFile(sourcePath, outputPath);
   }
 }
-
 // ==========================================
 // BUILD
 // ==========================================
@@ -334,9 +341,8 @@ async function build() {
     });
 
     await copyStaticFiles();
-
     await processHtmlDirectory(HTML_ROOT);
-
+   
     console.log("\nFrontend build completed successfully.");
     console.log(`Output: ${DIST_ROOT}`);
 

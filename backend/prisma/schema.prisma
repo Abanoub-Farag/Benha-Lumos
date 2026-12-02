@@ -232,7 +232,6 @@ model HelpRequest {
   @@index([category], map: "idx_help_requests_category")
   @@map("help_requests")
 }
-
 // ==========================================
 // Help Request Offers
 // ==========================================
@@ -245,12 +244,13 @@ model HelpRequestOffer {
   status    OfferStatus @default(pending)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   request HelpRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
   user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([requestId, userId], map: "uq_help_request_offer")
-  @@index([userId], map: "idx_offers_user_id")
+  @@unique([requestId, userId])
+  @@index([userId])
   @@map("help_request_offers")
 }
 

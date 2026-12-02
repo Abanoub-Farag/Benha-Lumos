@@ -10,18 +10,10 @@ const API_BASE_URL =
 let authRedirectStarted = false;
 
 /**
- * Helper to determine the relative path to lumos-login.html
+ * Helper to determine the URL to lumos-login.html
  */
 function getLoginUrl() {
-  if (typeof window === 'undefined') return '/html/public pages/lumos-login.html';
-  const path = decodeURIComponent(window.location.pathname).toLowerCase();
-  if (path.includes('/public pages/')) {
-    return 'lumos-login.html';
-  }
-  if (path.includes('/html/')) {
-    return '../public pages/lumos-login.html';
-  }
-  return 'html/public pages/lumos-login.html';
+  return '/html/public%20pages/lumos-login.html';
 }
 
 function getSafeNextUrl() {
@@ -33,20 +25,25 @@ function redirectToLogin() {
   if (typeof window === 'undefined') return;
   if (isPublicAuthPage()) return;
   if (authRedirectStarted) return;
+
   authRedirectStarted = true;
-  const loginUrl = new URL(getLoginUrl(), window.location.href);
+
+  const loginUrl = new URL(getLoginUrl(), window.location.origin);
   loginUrl.searchParams.set('next', getSafeNextUrl());
   loginUrl.searchParams.set('reason', 'session-expired');
+
   window.location.href = loginUrl.href;
 }
 
 function isPublicAuthPage() {
   if (typeof window === 'undefined') return false;
+
   const file = decodeURIComponent(window.location.pathname)
     .toLowerCase()
     .split('/')
     .pop()
     .replace(/\.html$/, '');
+
   return ['lumos-login', 'lumos-signup', 'lumos-reset-password'].includes(file);
 }
 
@@ -72,7 +69,10 @@ async function apiFetch(path, options = {}) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
+  const token = typeof localStorage !== 'undefined'
+    ? localStorage.getItem('token')
+    : null;
+
   if (token && !headers['Authorization']) {
     headers['Authorization'] = `Bearer ${token}`;
   }
@@ -83,7 +83,10 @@ async function apiFetch(path, options = {}) {
   };
 
   // Do not let the browser send a stale header when a caller explicitly clears auth.
-  if (options.headers && Object.prototype.hasOwnProperty.call(options.headers, 'Authorization')) {
+  if (
+    options.headers &&
+    Object.prototype.hasOwnProperty.call(options.headers, 'Authorization')
+  ) {
     fetchOptions.headers.Authorization = options.headers.Authorization;
   }
 
@@ -97,27 +100,28 @@ async function apiFetch(path, options = {}) {
 
   let response;
 
-try {
+  try {
     response = await fetch(url, {
-        ...fetchOptions,
-        signal: fetchOptions.signal || AbortSignal.timeout(15000)
+      ...fetchOptions,
+      signal: fetchOptions.signal || AbortSignal.timeout(15000)
     });
-} catch (error) {
+  } catch (error) {
     if (error.name === 'TimeoutError') {
-        throw new Error('API request timed out. Check if the backend is running.');
+      throw new Error('API request timed out. Check if the backend is running.');
     }
 
     if (error.name === 'AbortError') {
-        throw new Error('API request was cancelled.');
+      throw new Error('API request was cancelled.');
     }
 
     throw new Error(
-        `Cannot connect to the API (${url}). Check the backend and network connection.`
+      `Cannot connect to the API (${url}). Check the backend and network connection.`
     );
-}
+  }
 
   let data = null;
   const contentType = response.headers.get('content-type');
+
   if (contentType && contentType.includes('application/json')) {
     try {
       data = await response.json();
@@ -129,19 +133,18 @@ try {
       const text = await response.text();
       data = text ? JSON.parse(text) : null;
     } catch (e) {
-      // not JSON
+      // Response is not valid JSON.
     }
   }
 
   if (response.status === 401) {
-    const isAuthEndpoint = typeof path === 'string' && (path.includes('/auth/login') || path.includes('/auth/register'));
-    if (typeof localStorage !== 'undefined') {
-      // Login requests may be retried while the user still has a prior session.
-      // Only discard that session after a protected endpoint rejects its token.
-      if (!isAuthEndpoint) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-      }
+    const isAuthEndpoint =
+      typeof path === 'string' &&
+      (path.includes('/auth/login') || path.includes('/auth/register'));
+
+    if (typeof localStorage !== 'undefined' && !isAuthEndpoint) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
     }
 
     const isAuthPage = isPublicAuthPage();
@@ -152,11 +155,14 @@ try {
   }
 
   if (!response.ok) {
-    const errorMsg = data?.message || `Request failed with status ${response.status}`;
+    const errorMsg =
+      data?.message || `Request failed with status ${response.status}`;
+
     const error = new Error(errorMsg);
     error.status = response.status;
     error.data = data;
     error.errors = data?.errors;
+
     throw error;
   }
 
@@ -171,5 +177,10 @@ if (typeof window !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { API_BASE_URL, apiFetch, getLoginUrl, redirectToLogin };
+  module.exports = {
+    API_BASE_URL,
+    apiFetch,
+    getLoginUrl,
+    redirectToLogin
+  };
 }

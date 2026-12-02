@@ -1,5 +1,6 @@
 import prisma from '../../config/prisma.js';
 import AppError from '../../utils/AppError.js';
+import * as notificationsService from '../notifications/notifications.service.js';
 
 const REQUEST_STATUSES = [
   'pending',
@@ -12,18 +13,31 @@ const REQUEST_STATUSES = [
 
 const REQUEST_URGENCIES = ['low', 'medium', 'high', 'critical'];
 
+// Send notifications without interrupting the main operation
+const sendNotificationSafely = async (callback) => {
+  try {
+    await callback();
+  } catch (error) {
+    console.error('Failed to send notification:', error);
+  }
+};
+
 const parseId = (id, fieldName = 'id') => {
   const parsedId = Number(id);
+
   if (!Number.isInteger(parsedId) || parsedId <= 0) {
     throw new AppError(`Invalid ${fieldName}`, 400);
   }
+
   return parsedId;
 };
 
 const sanitizeRequest = (request, currentUser) => {
   if (!request) return null;
+
   const isOwner = currentUser && request.userId === currentUser.id;
   const isAdmin = currentUser && currentUser.role === 'admin';
+
   const hasAcceptedOffer = currentUser && request.offers?.some(
     (offer) => offer.userId === currentUser.id && offer.status === 'accepted'
   );
@@ -31,9 +45,11 @@ const sanitizeRequest = (request, currentUser) => {
   const canSeePhone = isOwner || isAdmin || hasAcceptedOffer;
 
   const result = { ...request };
+
   if (!canSeePhone) {
     result.contactPhone = null;
   }
+
   return result;
 };
 
@@ -74,15 +90,22 @@ export const getAllRequests = async (filters = {}, currentUser = null) => {
     if (!REQUEST_STATUSES.includes(filters.status)) {
       throw new AppError('Invalid request status', 400);
     }
-    // Only admins or owner browsing own can choose non-approved status
-    if (isAdmin || (filters.userId && currentUser && Number(filters.userId) === currentUser.id)) {
+
+    // Only admins or owners browsing their own requests can choose non-approved status
+    if (
+      isAdmin ||
+      (filters.userId && currentUser && Number(filters.userId) === currentUser.id)
+    ) {
       where.status = filters.status;
     } else {
       where.status = 'approved';
     }
   } else {
     // Public/normal browse default: show only approved requests
-    if (!isAdmin && !(filters.userId && currentUser && Number(filters.userId) === currentUser.id)) {
+    if (
+      !isAdmin &&
+      !(filters.userId && currentUser && Number(filters.userId) === currentUser.id)
+    ) {
       where.status = 'approved';
     }
   }
@@ -91,14 +114,24 @@ export const getAllRequests = async (filters = {}, currentUser = null) => {
     if (!REQUEST_URGENCIES.includes(filters.urgency)) {
       throw new AppError('Invalid urgency level', 400);
     }
+
     where.urgency = filters.urgency;
   }
 
-  if (filters.category && typeof filters.category === 'string' && filters.category.trim() && filters.category !== 'all') {
+  if (
+    filters.category &&
+    typeof filters.category === 'string' &&
+    filters.category.trim() &&
+    filters.category !== 'all'
+  ) {
     where.category = filters.category.trim();
   }
 
-  if (filters.region && typeof filters.region === 'string' && filters.region.trim()) {
+  if (
+    filters.region &&
+    typeof filters.region === 'string' &&
+    filters.region.trim()
+  ) {
     where.region = filters.region.trim();
   }
 
@@ -107,8 +140,13 @@ export const getAllRequests = async (filters = {}, currentUser = null) => {
   }
 
   // Search case-insensitive contains on title, description, and category
-  if (filters.search && typeof filters.search === 'string' && filters.search.trim()) {
+  if (
+    filters.search &&
+    typeof filters.search === 'string' &&
+    filters.search.trim()
+  ) {
     const searchTerm = filters.search.trim();
+
     where.OR = [
       { title: { contains: searchTerm, mode: 'insensitive' } },
       { description: { contains: searchTerm, mode: 'insensitive' } },
@@ -135,7 +173,10 @@ export const getAllRequests = async (filters = {}, currentUser = null) => {
     })
   ]);
 
-  const sanitizedItems = items.map((item) => sanitizeRequest(item, currentUser));
+  const sanitizedItems = items.map(
+    (item) => sanitizeRequest(item, currentUser)
+  );
+
   const totalPages = Math.ceil(total / limit) || 1;
 
   return {
@@ -154,7 +195,11 @@ export const getMyRequests = async (filters = {}, currentUser) => {
   if (!currentUser) {
     throw new AppError('Authentication required', 401);
   }
-  return getAllRequests({ ...filters, userId: currentUser.id }, currentUser);
+
+  return getAllRequests(
+    { ...filters, userId: currentUser.id },
+    currentUser
+  );
 };
 
 /**
@@ -165,26 +210,39 @@ export const createNewRequest = async (requestData, currentUser) => {
     throw new AppError('Authentication required', 401);
   }
 
-  const { title, category, region, description, urgency, contactPhone } = requestData;
+  const {
+    title,
+    category,
+    region,
+    description,
+    urgency,
+    contactPhone,
+    imageUrl
+  } = requestData;
 
   if (!title || !title.trim()) {
     throw new AppError('Title is required', 400);
   }
+
   if (!category || !category.trim()) {
     throw new AppError('Category is required', 400);
   }
+
   if (!region || !region.trim()) {
     throw new AppError('Region is required', 400);
   }
+
   if (!description || !description.trim()) {
     throw new AppError('Description is required', 400);
   }
 
   let parsedUrgency = 'medium';
+
   if (urgency) {
     if (!REQUEST_URGENCIES.includes(urgency)) {
       throw new AppError('Invalid urgency level', 400);
     }
+
     parsedUrgency = urgency;
   }
 
@@ -194,15 +252,24 @@ export const createNewRequest = async (requestData, currentUser) => {
     category: category.trim(),
     region: region.trim(),
     description: description.trim(),
+    imageUrl: imageUrl || null,
     urgency: parsedUrgency,
     status: 'pending',
     contactPhone: contactPhone ? contactPhone.trim() : null
   };
-
   const request = await prisma.helpRequest.create({
     data,
     include: defaultInclude
   });
+
+  // Notify all admins about the new help request
+  await sendNotificationSafely(() =>
+    notificationsService.notifyAdmins({
+      title: 'New Help Request',
+      message: `A new help request "${request.title}" has been submitted by ${request.user?.name || 'a user'}.`,
+      type: 'request'
+    })
+  );
 
   return sanitizeRequest(request, currentUser);
 };
@@ -250,19 +317,30 @@ export const updateRequestById = async (id, data, currentUser) => {
   const isAdmin = currentUser && currentUser.role === 'admin';
 
   if (!isOwner && !isAdmin) {
-    throw new AppError('Forbidden: You can only update your own requests', 403);
+    throw new AppError(
+      'Forbidden: You can only update your own requests',
+      403
+    );
   }
 
   if (['completed', 'rejected', 'cancelled'].includes(request.status)) {
-    throw new AppError(`Cannot update request with status: ${request.status}`, 400);
+    throw new AppError(
+      `Cannot update request with status: ${request.status}`,
+      400
+    );
   }
 
   const updateData = {};
+
+    if (data.imageUrl !== undefined) {
+    updateData.imageUrl = data.imageUrl || null;
+  }
 
   if (data.title !== undefined) {
     if (!data.title || !data.title.trim()) {
       throw new AppError('Title cannot be empty', 400);
     }
+
     updateData.title = data.title.trim();
   }
 
@@ -270,6 +348,7 @@ export const updateRequestById = async (id, data, currentUser) => {
     if (!data.category || !data.category.trim()) {
       throw new AppError('Category cannot be empty', 400);
     }
+
     updateData.category = data.category.trim();
   }
 
@@ -277,6 +356,7 @@ export const updateRequestById = async (id, data, currentUser) => {
     if (!data.region || !data.region.trim()) {
       throw new AppError('Region cannot be empty', 400);
     }
+
     updateData.region = data.region.trim();
   }
 
@@ -284,6 +364,7 @@ export const updateRequestById = async (id, data, currentUser) => {
     if (!data.description || !data.description.trim()) {
       throw new AppError('Description cannot be empty', 400);
     }
+
     updateData.description = data.description.trim();
   }
 
@@ -291,11 +372,14 @@ export const updateRequestById = async (id, data, currentUser) => {
     if (!REQUEST_URGENCIES.includes(data.urgency)) {
       throw new AppError('Invalid urgency level', 400);
     }
+
     updateData.urgency = data.urgency;
   }
 
   if (data.contactPhone !== undefined) {
-    updateData.contactPhone = data.contactPhone ? data.contactPhone.trim() : null;
+    updateData.contactPhone = data.contactPhone
+      ? data.contactPhone.trim()
+      : null;
   }
 
   const updatedRequest = await prisma.helpRequest.update({
@@ -325,11 +409,17 @@ export const deleteRequestById = async (id, currentUser) => {
   const isAdmin = currentUser && currentUser.role === 'admin';
 
   if (!isOwner && !isAdmin) {
-    throw new AppError('Forbidden: You can only delete your own requests', 403);
+    throw new AppError(
+      'Forbidden: You can only delete your own requests',
+      403
+    );
   }
 
   if (request.status !== 'pending') {
-    throw new AppError(`Cannot delete request with status: ${request.status}`, 400);
+    throw new AppError(
+      `Cannot delete request with status: ${request.status}`,
+      400
+    );
   }
 
   // Delete using transaction: offers first, then the request
@@ -351,11 +441,20 @@ export const deleteRequestById = async (id, currentUser) => {
 export const updateStatus = async (id, status, currentUser) => {
   const requestId = parseId(id);
 
+  if (!currentUser) {
+    throw new AppError('Authentication required', 401);
+  }
+
+  if (currentUser.role !== 'admin') {
+    throw new AppError('Access denied', 403);
+  }
+
   if (!status || !status.trim()) {
     throw new AppError('Status is required', 400);
   }
 
   const parsedStatus = status.trim();
+
   if (!REQUEST_STATUSES.includes(parsedStatus)) {
     throw new AppError('Invalid request status', 400);
   }
@@ -369,14 +468,31 @@ export const updateStatus = async (id, status, currentUser) => {
   }
 
   if (['completed', 'rejected', 'cancelled'].includes(request.status)) {
-    throw new AppError(`Cannot update status of request with status: ${request.status}`, 400);
+    throw new AppError(
+      `Cannot update status of request with status: ${request.status}`,
+      400
+    );
   }
+
+  const previousStatus = request.status;
 
   const updatedRequest = await prisma.helpRequest.update({
     where: { id: requestId },
     data: { status: parsedStatus },
     include: defaultInclude
   });
+
+  // Notify request owner only when status actually changes
+  if (previousStatus !== parsedStatus) {
+    await sendNotificationSafely(() =>
+      notificationsService.createUserNotification({
+        userId: request.userId,
+        title: 'Help Request Status Updated',
+        message: `Your help request "${request.title}" status has been updated to ${parsedStatus.replace('_', ' ')}.`,
+        type: 'request'
+      })
+    );
+  }
 
   return sanitizeRequest(updatedRequest, currentUser);
 };
@@ -400,11 +516,17 @@ export const createOffer = async (requestId, data, currentUser) => {
   }
 
   if (request.status !== 'approved') {
-    throw new AppError('Offers can only be made on approved requests', 400);
+    throw new AppError(
+      'Offers can only be made on approved requests',
+      400
+    );
   }
 
   if (request.userId === currentUser.id) {
-    throw new AppError('You cannot offer help on your own request', 400);
+    throw new AppError(
+      'You cannot offer help on your own request',
+      400
+    );
   }
 
   const existingOffer = await prisma.helpRequestOffer.findUnique({
@@ -417,7 +539,10 @@ export const createOffer = async (requestId, data, currentUser) => {
   });
 
   if (existingOffer) {
-    throw new AppError('You have already made an offer on this request', 400);
+    throw new AppError(
+      'You have already made an offer on this request',
+      400
+    );
   }
 
   const offer = await prisma.helpRequestOffer.create({
@@ -442,6 +567,16 @@ export const createOffer = async (requestId, data, currentUser) => {
       }
     }
   });
+
+  // Notify request owner about the new offer
+  await sendNotificationSafely(() =>
+    notificationsService.createUserNotification({
+      userId: request.userId,
+      title: 'New Help Offer',
+      message: `${offer.user?.name || 'Someone'} has offered to help with your request "${request.title}".`,
+      type: 'request'
+    })
+  );
 
   return offer;
 };
@@ -475,7 +610,10 @@ export const updateOfferStatus = async (offerId, status, currentUser) => {
   const isAdmin = currentUser.role === 'admin';
 
   if (!isRequestOwner && !isAdmin) {
-    throw new AppError('Forbidden: Only the request owner or an admin can update this offer', 403);
+    throw new AppError(
+      'Forbidden: Only the request owner or an admin can update this offer',
+      403
+    );
   }
 
   const updatedOffer = await prisma.helpRequestOffer.update({
@@ -496,6 +634,18 @@ export const updateOfferStatus = async (offerId, status, currentUser) => {
       }
     }
   });
+
+  // Notify offer owner only when the status actually changes
+  if (offer.status !== status) {
+    await sendNotificationSafely(() =>
+      notificationsService.createUserNotification({
+        userId: offer.userId,
+        title: 'Help Offer Updated',
+        message: `Your offer on "${offer.request.title}" has been ${status}.`,
+        type: 'request'
+      })
+    );
+  }
 
   return updatedOffer;
 };
