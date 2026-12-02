@@ -1,0 +1,28 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}
+Lumos - Admin Manage Help Requests
+{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/requests/Manage-Help-Requests.css">
+{% endblock %}
+
+{% block pageContent %}
+
+{% include "components/dashboard-header.njk" %}
+
+<main class="page-content" id="admin-requests-container">
+
+    <!-- Notifications -->
+    <div id="notification-container"></div>
+
+    <!-- Requests will be rendered by requests.js -->
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/requests.js"></script>
+{% endblock %}

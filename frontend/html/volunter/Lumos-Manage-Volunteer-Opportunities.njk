@@ -1,0 +1,414 @@
+{% extends "layouts/dashboard.njk" %}
+{% set activePage = "volunteer" %}
+
+{% block title %}Manage Volunteer Opportunities | Lumos{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/volunter/Lumos-Manage-Volunteer-Opportunities.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<div class="page-content volunteer-page">
+
+    <!-- PAGE HEADER -->
+    <section class="dashboard-title">
+        <div class="title-icon">
+            <i class="fa-solid fa-people-group"></i>
+        </div>
+        <div>
+            <h1>Manage Volunteer Opportunities</h1>
+            <p>Create, update, and organize opportunities for your community.</p>
+        </div>
+    </section>
+
+    <!-- OPPORTUNITIES MANAGEMENT -->
+    <section class="vol-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Opportunity management</h2>
+                <p>
+                    Create and maintain volunteer opportunities for the Lumos
+                    community.
+                </p>
+            </div>
+
+            <a class="donation-btn primary" href="#create-opportunity">
+                <i class="fa-solid fa-plus"></i>
+                Create opportunity
+            </a>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="application-summary manage-summary">
+
+            <article>
+                <span class="summary-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </span>
+                <div>
+                    <p>Total opportunities</p>
+                    <strong id="totalOpportunities">0</strong>
+                </div>
+            </article>
+
+            <article>
+                <span class="summary-icon accepted-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
+                <div>
+                    <p>Open</p>
+                    <strong id="openOpportunities">0</strong>
+                </div>
+            </article>
+
+            <article>
+                <span class="summary-icon pending-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </span>
+                <div>
+                    <p>Paused</p>
+                    <strong id="pausedOpportunities">0</strong>
+                </div>
+            </article>
+
+            <article>
+                <span class="summary-icon closed-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+                <div>
+                    <p>Closed</p>
+                    <strong id="closedOpportunities">0</strong>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="list-toolbar">
+            <div>
+                <h3>Your opportunities</h3>
+                <p>Review status and manage applications.</p>
+            </div>
+
+            <label class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="search"
+                    id="opportunitySearch"
+                    placeholder="Search opportunities"
+                    aria-label="Search opportunities"
+                >
+            </label>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="manage-filters">
+
+            <label>
+                Category
+                <select class="form-select" id="categoryFilter">
+                    <option value="all">All categories</option>
+                </select>
+            </label>
+
+            <label>
+                Status
+                <select class="form-select" id="opportunityStatusFilter">
+                    <option value="all">All statuses</option>
+                    <option value="open">Open</option>
+                    <option value="paused">Paused</option>
+                    <option value="closed">Closed</option>
+                </select>
+            </label>
+
+        </div>
+
+        <!-- OPPORTUNITIES TABLE -->
+        <div class="table-responsive">
+
+            <table class="table volunteer-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Opportunity</th>
+                        <th>Applications</th>
+                        <th>Start date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="opportunitiesTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            Loading opportunities...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <div id="opportunitiesEmptyState" class="empty-state" hidden>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No opportunities found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        </div>
+
+        <div class="panel-footnote">
+            <i class="fa-solid fa-circle-info"></i>
+            Closing an opportunity stops new applications while preserving
+            existing applications.
+        </div>
+
+    </section>
+
+    <!-- APPLICANTS -->
+    <section class="vol-panel" id="applicants">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Applicants</h2>
+                <p>
+                    Review volunteer applications and approve or reject them.
+                </p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table volunteer-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Opportunity</th>
+                        <th>Applied on</th>
+                        <th>Status</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicantsTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            Loading applications...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <div id="applicantsEmptyState" class="empty-state" hidden>
+                <i class="fa-solid fa-users"></i>
+                <h3>No applications found</h3>
+                <p>There are currently no volunteer applications.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CREATE OPPORTUNITY -->
+    <section
+        class="vol-panel create-panel"
+        id="create-opportunity"
+    >
+
+        <div class="panel-heading">
+            <div>
+                <h2>Create opportunity</h2>
+                <p>
+                    Complete the details below to create a volunteer
+                    opportunity.
+                </p>
+            </div>
+
+            <span class="count-badge">Opportunity form</span>
+        </div>
+
+        <form id="opportunityForm">
+
+            <div class="row g-3">
+
+                <!-- TITLE -->
+                <div class="col-12 col-md-8">
+                    <label class="form-label" for="opp-title">
+                        Opportunity title
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-title"
+                        name="title"
+                        placeholder="e.g. Community Tutoring Program"
+                        required
+                        minlength="3"
+                        maxlength="255"
+                        type="text"
+                    >
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="opp-category">
+                        Category
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-category"
+                        name="category"
+                        placeholder="e.g. Education"
+                        required
+                        maxlength="100"
+                        type="text"
+                    >
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="col-12">
+                    <label class="form-label" for="opp-description">
+                        Description
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="opp-description"
+                        name="description"
+                        placeholder="Describe the opportunity and its impact"
+                        required
+                        minlength="10"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="opp-location">
+                        Location
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-location"
+                        name="location"
+                        placeholder="City or venue"
+                        type="text"
+                    >
+                </div>
+
+                <!-- PARTICIPATION TYPE -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="opp-type">
+                        Participation type
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="opp-type"
+                        name="opportunityType"
+                        required
+                    >
+                        <option value="on_site">On-site</option>
+                        <option value="remote">Remote</option>
+                        <option value="hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+                <!-- START DATE -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="opp-start">
+                        Start date
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-start"
+                        name="startDate"
+                        required
+                        type="date"
+                    >
+                </div>
+
+                <!-- END DATE -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="opp-end">
+                        End date
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-end"
+                        name="endDate"
+                        type="date"
+                    >
+                </div>
+
+                <!-- CAPACITY -->
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="opp-capacity">
+                        Volunteer capacity
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="opp-capacity"
+                        name="spotsTotal"
+                        min="1"
+                        value="10"
+                        type="number"
+                    >
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="col-12 d-flex flex-wrap gap-2 justify-content-end">
+
+                    <button class="donation-btn" type="reset">
+                        Clear form
+                    </button>
+
+                    <button
+                        class="donation-btn primary"
+                        type="submit"
+                        id="saveOpportunityBtn"
+                    >
+                        <i class="fa-regular fa-floppy-disk"></i>
+                        Save opportunity
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p
+                id="opportunityFormMessage"
+                class="feedback-message mt-3"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <p class="static-note">
+            <i class="fa-solid fa-circle-info"></i>
+            New opportunities are created with Open status by default.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/volunteer-management.js"></script>
+{% endblock %}

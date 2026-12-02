@@ -49,11 +49,11 @@
         id: "profile",
         href: "/html/profile/profile.html",
         label: "My Profile",
-        icon: "fa-solid fa-user"
+        icon: "fa-solid fa-user-shield"
     },
     {
         id: "notifications",
-        href: "/html/notifications/notifications.html",
+        href: "/html/notifications.html",
         label: "Notifications",
         icon: "fa-regular fa-bell"
     }
@@ -93,13 +93,13 @@
     },
     {
         id: "profile",
-        href: "/html/profile/profile.html",
+       href: "/html/profile/admin-profile.html",
         label: "My Profile",
         icon: "fa-solid fa-user"
     },
     {
         id: "notifications",
-        href: "/html/notifications/notifications.html",
+        href: "/html/notifications.html",
         label: "Notifications",
         icon: "fa-regular fa-bell"
     }
@@ -108,16 +108,27 @@
 <aside class="sidebar">
 
     <!-- LOGO -->
+   {% if role == "admin" %}
+    <div class="logo">
+        <div class="logo-img">
+            <img src="/assets/images/lumos-logo.jpeg" alt="Lumos Logo">
+        </div>
+        <div class="logo_text">
+            <h2>Lumos</h2>
+            <p>Together for brighter futures</p>
+        </div>
+    </div>
+{% else %}
     <a href="/html/public%20pages/lumos-home.html" class="logo">
         <div class="logo-img">
             <img src="/assets/images/lumos-logo.jpeg" alt="Lumos Logo">
         </div>
-
         <div class="logo_text">
             <h2>Lumos</h2>
             <p>Together for brighter futures</p>
         </div>
     </a>
+{% endif %}
 
     <!-- SIDEBAR NAVIGATION -->
     <nav

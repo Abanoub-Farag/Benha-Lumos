@@ -1,0 +1,250 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% block title %}Lumos - Admin Profile{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="/css/profile/admin-profile.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<main class="admin-profile-page">
+
+    <!-- PAGE HEADER -->
+    <section class="profile-heading">
+        <div>
+            <span class="profile-eyebrow">ACCOUNT MANAGEMENT</span>
+            <h1>Admin Profile</h1>
+            <p>Manage your administrator account and view your activity.</p>
+        </div>
+
+        <div class="admin-role-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Administrator
+        </div>
+    </section>
+
+    <!-- PROFILE HERO -->
+    <section class="admin-profile-hero">
+
+        <div class="profile-avatar">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+
+        <div class="profile-hero-info">
+            <span class="profile-status">
+                <span></span>
+                Active Account
+            </span>
+
+            <h2 id="adminName">Loading profile...</h2>
+            <p id="adminEmail">--</p>
+            <span class="admin-id">
+                <i class="fa-solid fa-user-shield"></i>
+                Lumos Administrator
+            </span>
+        </div>
+
+        <div class="profile-hero-decoration">
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+    </section>
+
+    <!-- PROFILE CONTENT -->
+    <div class="profile-grid">
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-card personal-card">
+
+            <div class="card-heading">
+                <div class="card-icon green">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+
+                <div>
+                    <h3>Personal Information</h3>
+                    <p>Your administrator account details</p>
+                </div>
+            </div>
+
+            <div class="info-list">
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="fa-solid fa-user"></i>
+                        Full Name
+                    </span>
+                    <strong id="infoName">--</strong>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="fa-solid fa-envelope"></i>
+                        Email Address
+                    </span>
+                    <strong id="infoEmail">--</strong>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="fa-solid fa-phone"></i>
+                        Phone Number
+                    </span>
+                    <strong id="infoPhone">Not provided</strong>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="fa-solid fa-user-tag"></i>
+                        Account Role
+                    </span>
+                    <strong class="role-value">Administrator</strong>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="fa-solid fa-calendar"></i>
+                        Member Since
+                    </span>
+                    <strong id="infoJoined">--</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN RESPONSIBILITIES -->
+        <section class="profile-card responsibilities-card">
+
+            <div class="card-heading">
+                <div class="card-icon gold">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+
+                <div>
+                    <h3>Admin Responsibilities</h3>
+                    <p>Your main management areas on Lumos</p>
+                </div>
+            </div>
+
+            <div class="responsibility-list">
+
+                <a href="/html/requests/Manage-Help-Requests-Dynamic.html"
+                   class="responsibility-item">
+                    <div class="responsibility-icon requests">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <strong>Help Requests</strong>
+                        <span>Review and manage requests</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="/html/donations/manage-donations.html"
+                   class="responsibility-item">
+                    <div class="responsibility-icon donations">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <strong>Donations</strong>
+                        <span>Monitor and manage donations</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="/html/donations/manage-campaigns.html"
+                   class="responsibility-item">
+                    <div class="responsibility-icon campaigns">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <strong>Campaigns</strong>
+                        <span>Manage fundraising campaigns</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="/html/volunter/Lumos-Manage-Volunteer-Opportunities.html"
+                   class="responsibility-item">
+                    <div class="responsibility-icon volunteers">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <div>
+                        <strong>Volunteers</strong>
+                        <span>Manage volunteer opportunities</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- SECURITY -->
+    <section class="profile-card security-card">
+
+        <div class="card-heading">
+            <div class="card-icon blue">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div>
+                <h3>Account & Security</h3>
+                <p>Keep your administrator account secure</p>
+            </div>
+        </div>
+
+        <div class="security-content">
+
+            <div class="security-message">
+                <div class="security-shield">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <strong>Your account is protected</strong>
+                    <p>
+                        Make sure your password is strong and never share
+                        your administrator credentials.
+                    </p>
+                </div>
+            </div>
+
+            <a href="/html/auth/reset-password.html" class="security-link">
+                <i class="fa-solid fa-key"></i>
+                Change Password
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+    <section class="profile-card logout-card">
+    <div class="logout-content">
+        <div class="logout-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+
+        <div>
+            <h3>Sign Out</h3>
+            <p>Sign out of your administrator account securely.</p>
+        </div>
+    </div>
+
+    <button type="button" id="adminLogoutBtn" class="logout-button">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Log Out
+    </button>
+</section>
+
+</main>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="/js/admin-profile.js"></script>
+{% endblock %}

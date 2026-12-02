@@ -28,7 +28,7 @@
 
                 <input
                     type="search"
-                    id="dashboardSearch"
+                    id="{% if role == 'admin' and activePage == 'requests' %}adminSearchInput{% else %}dashboardSearch{% endif %}"
                     placeholder="Search this page..."
                     aria-label="Search this page"
                     autocomplete="off"

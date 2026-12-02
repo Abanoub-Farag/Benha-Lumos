@@ -34,8 +34,8 @@
                     <i class="fa-solid fa-hourglass-half"></i>
                 </div>
                 <p class="stat-label">Pending Requests</p>
-                <p class="stat-number">12</p>
-                <a href="/html/requests/Manage-Help-Requests.html" class="stat-link">
+                <p class="stat-number" id="pendingRequestsCount">--</p>
+                <a href="/html/requests/Manage-Help-Requests-Dynamic.html" class="stat-link">
                     <span>Review now</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -88,8 +88,8 @@
     <!-- PENDING REQUESTS TABLE -->
     <section class="panel-card mb-4">
         <div class="panel-head">
-            <h3 class="panel-title">Pending Requests</h3>
-            <a href="/html/requests/Manage-Help-Requests.html" class="stat-link">
+           <h3 class="panel-title">Recent Help Requests</h3>
+            <a href="/html/requests/Manage-Help-Requests-Dynamic.html" class="stat-link">
                 <span>View all</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -107,84 +107,11 @@
                         <th class="text-end">Actions</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Food Package for a Family</strong></td>
-                        <td><span class="category-tag">Food &amp; Essentials</span></td>
-                        <td>Cairo, Egypt</td>
-                        <td>Oct 20, 2026</td>
-                        <td>
-                            <span class="status-badge pending">
-                                <i class="fa-regular fa-clock"></i> Pending
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            <a href="/html/requests/Request-Details.html" class="btn-approve">
-                                <i class="fa-solid fa-check"></i> Approve
-                            </a>
-                            <a href="/html/requests/Request-Details.html" class="btn-reject">
-                                <i class="fa-solid fa-xmark"></i> Reject
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>School Supplies for Students</strong></td>
-                        <td><span class="category-tag">Education</span></td>
-                        <td>Alexandria, Egypt</td>
-                        <td>Oct 19, 2026</td>
-                        <td>
-                            <span class="status-badge pending">
-                                <i class="fa-regular fa-clock"></i> Pending
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            <a href="/html/requests/Request-Details.html" class="btn-approve">
-                                <i class="fa-solid fa-check"></i> Approve
-                            </a>
-                            <a href="/html/requests/Request-Details.html" class="btn-reject">
-                                <i class="fa-solid fa-xmark"></i> Reject
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>Winter Clothes for Children</strong></td>
-                        <td><span class="category-tag">Clothing</span></td>
-                        <td>Giza, Egypt</td>
-                        <td>Oct 18, 2026</td>
-                        <td>
-                            <span class="status-badge pending">
-                                <i class="fa-regular fa-clock"></i> Pending
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            <a href="/html/requests/Request-Details.html" class="btn-approve">
-                                <i class="fa-solid fa-check"></i> Approve
-                            </a>
-                            <a href="/html/requests/Request-Details.html" class="btn-reject">
-                                <i class="fa-solid fa-xmark"></i> Reject
-                            </a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>Medical Treatment Support</strong></td>
-                        <td><span class="category-tag">Medical</span></td>
-                        <td>Benha, Egypt</td>
-                        <td>Oct 17, 2026</td>
-                        <td>
-                            <span class="status-badge pending">
-                                <i class="fa-regular fa-clock"></i> Pending
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            <a href="/html/requests/Request-Details.html" class="btn-approve">
-                                <i class="fa-solid fa-check"></i> Approve
-                            </a>
-                            <a href="/html/requests/Request-Details.html" class="btn-reject">
-                                <i class="fa-solid fa-xmark"></i> Reject
-                            </a>
-                        </td>
-                    </tr>
-                </tbody>
+                <tbody id="pendingRequestsTable">
+    <tr>
+        <td colspan="6" class="text-center">Loading requests...</td>
+    </tr>
+</tbody>
             </table>
         </div>
     </section>
@@ -273,24 +200,315 @@
 {% endblock %}
 
 {% block pageScripts %}
+<style>
+    .status-badge.approved {
+        background: #d1fae5;
+        color: #047857;
+    }
+
+    .status-badge.rejected {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status-badge.in_progress {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-badge.completed {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .request-processed {
+        color: #6b7280;
+        font-size: 13px;
+    }
+</style>
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
     const totalUsersElement = document.getElementById("totalUsers");
+    const pendingCountElement = document.getElementById("pendingRequestsCount");
+    const requestsTable = document.getElementById("pendingRequestsTable");
 
-    if (!totalUsersElement) return;
+    const escapeHTML = (value) => {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    };
 
-    try {
-        const response = await window.apiFetch("/users");
+    const formatDate = (date) => {
+        if (!date) return "--";
 
-        if (response.success && Array.isArray(response.data)) {
-            totalUsersElement.textContent = response.data.length;
-        } else {
-            totalUsersElement.textContent = "0";
+        const parsedDate = new Date(date);
+
+        if (Number.isNaN(parsedDate.getTime())) return "--";
+
+        return parsedDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        });
+    };
+
+    const statusLabels = {
+        pending: "Pending",
+        approved: "Approved",
+        rejected: "Rejected",
+        in_progress: "In Progress",
+        completed: "Completed",
+        cancelled: "Cancelled"
+    };
+
+    const statusIcons = {
+        pending: "fa-clock",
+        approved: "fa-circle-check",
+        rejected: "fa-circle-xmark",
+        in_progress: "fa-spinner",
+        completed: "fa-check-double",
+        cancelled: "fa-ban"
+    };
+
+    // Load total users
+    async function loadTotalUsers() {
+        try {
+            const response = await window.apiFetch("/users");
+
+            if (response.success && Array.isArray(response.data)) {
+                totalUsersElement.textContent = response.data.length;
+            } else {
+                totalUsersElement.textContent = "--";
+            }
+        } catch (error) {
+            console.error("Failed to load total users:", error);
+            totalUsersElement.textContent = "--";
         }
-    } catch (error) {
-        console.error("Failed to load total users:", error);
-        totalUsersElement.textContent = "--";
     }
+
+    // Load pending requests count separately
+    async function loadPendingCount() {
+        try {
+            const response = await window.apiFetch(
+                "/requests?status=pending&page=1&limit=1"
+            );
+
+            if (!response.success) {
+                throw new Error(response.message);
+            }
+
+            pendingCountElement.textContent = response.data.total ?? 0;
+
+        } catch (error) {
+            console.error("Failed to load pending count:", error);
+            pendingCountElement.textContent = "--";
+        }
+    }
+
+    // Render requests table
+    async function loadRecentRequests() {
+        try {
+            // No status filter: Admin can see all request statuses.
+            const response = await window.apiFetch(
+                "/requests?page=1&limit=4"
+            );
+
+            if (!response.success) {
+                throw new Error(response.message || "Failed to load requests");
+            }
+
+            const requests = response.data.items || [];
+
+            if (!requests.length) {
+                requestsTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No requests found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            requestsTable.innerHTML = requests.map(request => {
+                const status = String(request.status || "pending").toLowerCase();
+                const statusLabel = statusLabels[status] || status;
+                const statusIcon = statusIcons[status] || "fa-bell";
+
+                const isPending = status === "pending";
+
+                return `
+                    <tr data-request-id="${request.id}">
+
+                        <td>
+                            <strong>${escapeHTML(request.title)}</strong>
+                        </td>
+
+                        <td>
+                            <span class="category-tag">
+                                ${escapeHTML(request.category)}
+                            </span>
+                        </td>
+
+                        <td>${escapeHTML(request.region)}</td>
+
+                        <td>${formatDate(request.createdAt)}</td>
+
+                        <td>
+                            <span class="status-badge ${escapeHTML(status)}">
+                                <i class="fa-regular ${statusIcon}"></i>
+                                ${escapeHTML(statusLabel)}
+                            </span>
+                        </td>
+
+                        <td class="text-end">
+                            ${
+                                isPending
+                                ? `
+                                    <button
+                                        type="button"
+                                        class="btn-approve"
+                                        data-action="approve"
+                                        data-id="${request.id}"
+                                    >
+                                        <i class="fa-solid fa-check"></i>
+                                        Approve
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn-reject"
+                                        data-action="reject"
+                                        data-id="${request.id}"
+                                    >
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Reject
+                                    </button>
+                                `
+                                : `
+                                    <span class="request-processed">
+                                        <i class="fa-solid fa-check"></i>
+                                        Processed
+                                    </span>
+                                `
+                            }
+                        </td>
+
+                    </tr>
+                `;
+            }).join("");
+
+        } catch (error) {
+            console.error("Failed to load requests:", error);
+
+            requestsTable.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        Failed to load requests. Please try again.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // Handle Approve / Reject
+    requestsTable.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const requestId = button.dataset.id;
+        const action = button.dataset.action;
+
+        const newStatus = action === "approve"
+            ? "approved"
+            : "rejected";
+
+        const confirmed = confirm(
+            `Are you sure you want to ${action} this request?`
+        );
+
+        if (!confirmed) return;
+
+        const row = button.closest("tr");
+        const buttons = row.querySelectorAll("button");
+
+        buttons.forEach(btn => btn.disabled = true);
+
+        try {
+            const response = await window.apiFetch(
+                `/requests/${requestId}/status`,
+                {
+                    method: "PATCH",
+                    body: {
+                        status: newStatus
+                    }
+                }
+            );
+
+            if (!response.success) {
+                throw new Error(
+                    response.message || "Could not update request"
+                );
+            }
+
+            // Update status badge without removing the row.
+            const statusCell = row.querySelector(".status-badge");
+
+            statusCell.className = `status-badge ${newStatus}`;
+
+            statusCell.innerHTML = `
+                <i class="fa-regular ${
+                    statusIcons[newStatus]
+                }"></i>
+                ${statusLabels[newStatus]}
+            `;
+
+            // Replace action buttons with processed label.
+            const actionsCell = row.querySelector(".text-end");
+
+            actionsCell.innerHTML = `
+                <span class="request-processed">
+                    <i class="fa-solid fa-check"></i>
+                    Processed
+                </span>
+            `;
+
+            // Update pending count.
+            const currentCount = Number(pendingCountElement.textContent);
+
+            if (!Number.isNaN(currentCount)) {
+                pendingCountElement.textContent = Math.max(
+                    0,
+                    currentCount - 1
+                );
+            }
+
+            alert(
+                `Request ${statusLabels[newStatus].toLowerCase()} successfully.`
+            );
+
+        } catch (error) {
+            console.error("Failed to update request:", error);
+
+            alert(
+                error.message || "Failed to update request. Please try again."
+            );
+
+            buttons.forEach(btn => btn.disabled = false);
+        }
+    });
+
+    await Promise.all([
+        loadTotalUsers(),
+        loadPendingCount(),
+        loadRecentRequests()
+    ]);
 });
 </script>
 {% endblock %}

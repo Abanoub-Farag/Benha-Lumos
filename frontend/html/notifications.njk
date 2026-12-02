@@ -1,0 +1,168 @@
+{% extends "layouts/dashboard.njk" %}
+{% set activePage = "notifications" %}
+
+{% block title %}Lumos - Notifications{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/notifications.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<div class="page-content notifications-page">
+
+    <!-- Page Header -->
+    <div class="notifications-header">
+        <div>
+            <span class="page-eyebrow">
+                <i class="fa-regular fa-bell"></i>
+                STAY UPDATED
+            </span>
+
+            <h1>Notifications</h1>
+            <p>Keep track of everything happening in your account.</p>
+        </div>
+
+        <div class="notifications-header-actions">
+            <button type="button" class="mark-all-btn" id="markAllReadBtn">
+                <i class="fa-solid fa-check-double"></i>
+                Mark all as read
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <section class="notification-stats">
+
+        <article class="notification-stat">
+            <div class="stat-icon total-icon">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div>
+                <span class="stat-label">Total Notifications</span>
+                <h2 id="totalCount">0</h2>
+            </div>
+        </article>
+
+        <article class="notification-stat">
+            <div class="stat-icon unread-icon">
+                <i class="fa-regular fa-envelope"></i>
+            </div>
+            <div>
+                <span class="stat-label">Unread</span>
+                <h2 id="unreadCount">0</h2>
+            </div>
+        </article>
+
+        <article class="notification-stat">
+            <div class="stat-icon read-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <span class="stat-label">Read</span>
+                <h2 id="readCount">0</h2>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- Notifications Container -->
+    <section class="notifications-container">
+
+        <div class="notifications-toolbar">
+
+            <div class="notifications-toolbar-heading">
+                <div>
+                    <h2>Your Notifications</h2>
+                    <p>All your recent updates in one place.</p>
+                </div>
+            </div>
+
+            <div class="notification-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                    type="search"
+                    id="notificationSearch"
+                    placeholder="Search notifications..."
+                    aria-label="Search notifications"
+                >
+            </div>
+
+        </div>
+
+        <!-- Filters -->
+        <div class="notification-filters" id="notificationFilters">
+
+            <button class="notification-filter active" data-filter="all">
+                All
+                <span id="allFilterCount">0</span>
+            </button>
+
+            <button class="notification-filter" data-filter="unread">
+                Unread
+            </button>
+
+            <button class="notification-filter" data-filter="campaign">
+                Campaigns
+            </button>
+
+            <button class="notification-filter" data-filter="request">
+                Help Requests
+            </button>
+
+            <button class="notification-filter" data-filter="donation">
+                Donations
+            </button>
+
+            <button class="notification-filter" data-filter="volunteer">
+                Volunteers
+            </button>
+
+            <button class="notification-filter" data-filter="message">
+                Messages
+            </button>
+
+            <button class="notification-filter" data-filter="system">
+                System
+            </button>
+
+        </div>
+
+        <!-- Loading -->
+        <div class="notifications-loading" id="notificationsLoading">
+            <div class="loading-spinner"></div>
+            <p>Loading your notifications...</p>
+        </div>
+
+        <!-- Error -->
+        <div class="notifications-error" id="notificationsError" hidden>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <p id="notificationsErrorText">
+                Notifications could not be loaded.
+            </p>
+            <button type="button" id="retryNotificationsBtn">
+                Try Again
+            </button>
+        </div>
+
+        <!-- Notifications List -->
+        <div class="notifications-list" id="notificationsList"></div>
+
+        <!-- Empty State -->
+        <div class="notifications-empty" id="notificationsEmpty" hidden>
+            <div class="empty-icon">
+                <i class="fa-regular fa-bell-slash"></i>
+            </div>
+            <h3>No notifications found</h3>
+            <p>You're all caught up! New updates will appear here.</p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="/js/notifications.js"></script>
+{% endblock %}

@@ -55,9 +55,20 @@ export const removeNotification = async (id, userId) => {
     where: { id: notificationId },
   });
 };
-
+export const markAllNotificationsRead = async (userId) => {
+  return prisma.notification.updateMany({
+    where: {
+      userId,
+      isRead: false,
+    },
+    data: {
+      isRead: true,
+    },
+  });
+};
 export default {
   getUserNotifications,
   markNotificationRead,
   removeNotification,
+  markAllNotificationsRead,
 };

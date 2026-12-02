@@ -1028,9 +1028,10 @@ document.getElementById('saveStatusBtn')
 // FOCUS SEARCH
 // ==============================
 
-document.getElementById('focusSearchBtn')
-    .addEventListener('click', () => {
+const focusSearchButton = document.getElementById('focusSearchBtn');
 
+if (focusSearchButton) {
+    focusSearchButton.addEventListener('click', () => {
         searchInput.focus();
 
         searchInput.scrollIntoView({
@@ -1038,6 +1039,7 @@ document.getElementById('focusSearchBtn')
             block: 'center'
         });
     });
+}
 
 // ==============================
 // CLEAR FILTERS
@@ -1165,11 +1167,14 @@ document.getElementById('exportBtn')
 // CLOSE DETAILS PANEL
 // ==============================
 
-document.querySelector('.close-details')
-    .addEventListener('click', () => {
-        document.querySelector('.details-section')
-            .classList.toggle('details-collapsed');
+const closeDetailsButton = document.querySelector('.close-details');
+const detailsSection = document.querySelector('.details-section');
+
+if (closeDetailsButton && detailsSection) {
+    closeDetailsButton.addEventListener('click', () => {
+        detailsSection.classList.toggle('details-collapsed');
     });
+}
 
 // ==============================
 // START DASHBOARD

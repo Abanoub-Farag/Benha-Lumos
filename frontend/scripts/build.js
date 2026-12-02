@@ -94,12 +94,48 @@ const PAGE_CONTEXTS = {
     role: "user",
     activePage: "donations"
   },
+    // USER REQUESTS
+  "requests/Browse-Requests.njk": {
+    role: "user",
+    activePage: "help-requests"
+  },
+
+  "requests/users-manage.njk": {
+    role: "user",
+    activePage: "help-requests"
+  },
+
+  // ADMIN REQUESTS
+  "requests/Manage-Help-Requests-Dynamic.njk": {
+    role: "admin",
+    activePage: "requests"
+  },
+  "requests/admin-manage.njk": {
+    role: "admin",
+    activePage: "requests"
+},
+
+  // PUBLIC HOME
+  "public pages/lumos-home.njk": {
+    role: "user",
+    activePage: ""
+  },
 
   // ADMIN DONATIONS
   "donations/manage-donations.njk": {
     role: "admin",
     activePage: "donations"
-  }
+  },
+  // ADMIN VOLUNTEER
+"volunter/Lumos-Manage-Volunteer-Opportunities.njk": {
+  role: "admin",
+  activePage: "volunteer"
+},
+// ADMIN PROFILE
+"profile/admin-profile.njk": {
+    role: "admin",
+    activePage: "profile"
+}
 };
 
 // ==========================================
@@ -252,16 +288,24 @@ async function processHtmlDirectory(sourceDirectory) {
 
       const context = getPageContext(pageKey);
 
-      const rendered = env.render(
-        templateName,
-        context
-      );
+      let rendered;
 
-      await writeFile(
-        outputPath,
-        rendered,
-        "utf-8"
-      );
+try {
+    rendered = env.render(templateName, context);
+} catch (error) {
+    throw new Error(
+        `Failed to render template: ${templateName}\n${error.message}`,
+        { cause: error }
+    );
+}
+
+if (typeof rendered !== "string") {
+    throw new TypeError(
+        `Template returned invalid content: ${templateName}. Type: ${typeof rendered}`
+    );
+}
+
+await writeFile(outputPath, rendered, "utf-8");
 
       console.log(
         `Rendered: ${relativeOutputPath} [${context.role}]`
