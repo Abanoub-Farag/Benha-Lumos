@@ -100,6 +100,11 @@ const PAGE_CONTEXTS = {
     activePage: "help-requests"
   },
 
+  "requests/Create-Request.njk": {
+    role: "user",
+    activePage: "help-requests"
+  },
+
   "requests/users-manage.njk": {
     role: "user",
     activePage: "help-requests"
