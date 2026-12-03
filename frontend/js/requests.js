@@ -1,13 +1,6 @@
-/**
- * Lumos Requests Module
- * Uses shared api.js and auth.js
- */
-
 // ==========================================
 // Helpers
 // ==========================================
-
-const PLACEHOLDER_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='100%25' height='100%25' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='50%25' fill='%2364748b' font-family='sans-serif' font-size='16' text-anchor='middle' dominant-baseline='middle'%3EHelp Request%3C/text%3E%3C/svg%3E";
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -341,17 +334,6 @@ const createRequestCard = request => {
     return `
         <article class="request-card">
 
-            <div class="card-media">
-                <img
-                    src="${PLACEHOLDER_SVG}"
-                    alt="${escapeHtml(request.title)}"
-                    class="w-100 h-100 object-fit-cover">
-
-                <span class="card-user-badge" title="${escapeHtml(userName)}">
-                    @${escapeHtml(initials.toLowerCase())}
-                </span>
-            </div>
-
             <div class="card-body">
 
                 <div class="card-tags">
@@ -613,18 +595,6 @@ const initCreateRequestPage = () => {
         payload.append('description', formData.get('description')?.trim() || '');
         payload.append('urgency', formData.get('urgency') || 'medium');
         payload.append('contactPhone', formData.get('contact_phone')?.trim() || '');
-
-        const image = formData.get('image');
-
-        if (image instanceof File && image.size > 0) {
-            if (image.size > 2 * 1024 * 1024) {
-                showNotification('Image size must not exceed 2 MB.', 'danger');
-                return;
-            }
-
-            payload.append('image', image);
-        }
-
         const requiredFields = [
             ['title', 'Title is required.'],
             ['category', 'Please select a category.'],
@@ -754,14 +724,6 @@ const initRequestDetailsPage = async () => {
     `;
 
     container.innerHTML = `
-        <div class="request-detail-hero">
-            <img
-                src="${PLACEHOLDER_SVG}"
-                alt="${escapeHtml(request.title)}"
-                class="detail-image w-100"
-                style="max-height:320px;object-fit:cover;border-radius:12px">
-        </div>
-
         <div class="request-detail-content mt-4">
 
             <div class="detail-header d-flex justify-content-between
