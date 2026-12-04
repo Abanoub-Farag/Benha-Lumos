@@ -1,6 +1,11 @@
 #!/bin/sh
 set -e
 
+# The generated Prisma client lives in src/generated, which the compose bind mount
+# replaces with the host directory, so it must be generated at container start.
+echo "Generating Prisma client..."
+npx prisma generate
+
 # Apply Prisma migrations
 echo "Applying database migrations..."
 npx prisma migrate deploy

@@ -31,7 +31,6 @@
   if (page.includes('dashboard')) initDashboard();
   if (page === 'profile') initProfile();
   if (page === 'notifications') initNotifications();
-  if (page === 'admin-profile') initAdminProfile();
   if (page.includes('volunteer')) initVolunteer();
   if (page === 'manage-users') initUsers();
   if (page === 'manage-help-requests') initAdminRequests();

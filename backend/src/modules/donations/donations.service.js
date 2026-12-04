@@ -75,7 +75,17 @@ export const getAllDonations = async (filters = {}) => {
   return prisma.donation.findMany({
     where,
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     },
     orderBy: {
@@ -149,7 +159,17 @@ export const createNewDonation = async (donationData) => {
   return prisma.donation.create({
     data,
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
@@ -164,7 +184,17 @@ export const findDonationById = async (id) => {
       id: donationId
     },
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
@@ -186,7 +216,17 @@ export const updateStatus = async (id, status) => {
       status
     },
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
