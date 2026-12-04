@@ -502,6 +502,12 @@
     gap: 4px;
 }
 
+/* The cards are Bootstrap row/col markup; keep those columns. */
+.detail-info-grid.row {
+    display: flex;
+    grid-template-columns: none;
+}
+
 .info-label {
     font-size: 12px;
     color: var(--text-secondary);

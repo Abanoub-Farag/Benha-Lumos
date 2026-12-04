@@ -192,17 +192,30 @@
 
         event.preventDefault();
 
-        const category = document.querySelector(
+        const categoryInput = document.querySelector(
             'input[name="category"]:checked'
-        ).value;
+        );
 
-        const condition = document.querySelector(
+        const conditionInput = document.querySelector(
             'input[name="condition"]:checked'
-        ).value;
+        );
 
-        const quantityOption = document.querySelector(
+        const quantityInput = document.querySelector(
             'input[name="quantity"]:checked'
-        ).value;
+        );
+
+        if (!categoryInput || !conditionInput || !quantityInput) {
+            alert(
+                'Please choose the item category, condition and quantity.'
+            );
+            return;
+        }
+
+        const category = categoryInput.value;
+
+        const condition = conditionInput.value;
+
+        const quantityOption = quantityInput.value;
 
         const pickupAddress = document
             .getElementById("pickupAddress")

@@ -28,117 +28,42 @@
       href="../../css/volunter/Lumos-My-Volunteer-Applications.css"
       rel="stylesheet"
     />
+    <link href="../../css/donations/global.css" rel="stylesheet" />
+    <link href="../../css/dashboard/dashboard.css" rel="stylesheet" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div class="app-layout d-flex flex-column flex-lg-row w-100 min-vh-100">
+    <div class="dashboard">
       <!-- Left Navigation Sidebar -->
-      <aside class="sidebar d-flex flex-column flex-shrink-0">
-        <!-- Brand Logo -->
-        <a
-          href="../public pages/lumos-home.html"
-          class="sidebar-brand d-flex align-items-center text-decoration-none text-reset"
-        >
-          <img
-            alt="Lumos Logo"
-            class="brand-icon"
-            src="../../assets/images/lumos-logo.jpeg"
-          />
-          <div class="brand-text">
-            <span class="brand-name"> Lumos </span>
-            <p class="brand-tagline">Together for brighter futures</p>
+      <aside class="sidebar">
+        <a class="logo" href="../public pages/lumos-home.html">
+          <div class="logo-img">
+            <img alt="Lumos Logo" src="../../assets/images/lumos-logo.jpeg" />
+          </div>
+          <div class="logo_text">
+            <h2>Lumos</h2>
+            <p>Together for brighter futures</p>
           </div>
         </a>
-        <!-- Navigation Menu -->
-        <nav class="sidebar-nav flex-grow-1">
-          <ul
-            class="nav-list list-unstyled d-flex flex-row flex-lg-column flex-wrap flex-lg-nowrap"
-          >
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../dashboard/dashboard.html"
-              >
-                <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-                <span> Dashboard </span>
-              </a>
-            </li>
-            <!-- Active Item on this page: Help Requests / Manage -->
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../requests/Browse-Requests.html"
-              >
-                <span class="nav-icon"><i class="fa-solid fa-inbox"></i></span>
-                <span> Help Requests </span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../donations/donations.html"
-              >
-                <span class="nav-icon"
-                  ><i class="fa-solid fa-hand-holding-heart"></i
-                ></span>
-                <span> Donations </span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../donations/campaigns.html"
-              >
-                <span class="nav-icon"
-                  ><i class="fa-solid fa-bullhorn"></i
-                ></span>
-                <span> Campaigns </span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                aria-current="page"
-                class="nav-link active d-flex align-items-center text-decoration-none"
-                href="Lumos-Volunteer-Opportunities.html"
-              >
-                <span class="nav-icon"><i class="fa-solid fa-star"></i></span>
-                <span> Volunteer Opportunities </span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../profile/profile.html"
-              >
-                <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
-                <span> My Profile </span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link d-flex align-items-center text-decoration-none"
-                href="../notifications.html"
-              >
-                <span class="nav-icon"><i class="fa-solid fa-bell"></i></span>
-                <span> Notifications </span>
-              </a>
-            </li>
-          </ul>
+        <nav class="sidebar_nav">
+          <a class="nav-link" href="../dashboard/dashboard.html"><span class="nav-icon"><i class="fa-solid fa-house"></i></span><span>Dashboard</span></a>
+          <a class="nav-link" href="../requests/Browse-Requests.html"><span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span><span>Help Requests</span></a>
+          <a class="nav-link" href="../donations/donations.html"><span class="nav-icon"><i class="fa-solid fa-hand-holding-heart"></i></span><span>Donations</span></a>
+          <a class="nav-link" href="../donations/campaigns.html"><span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span><span>Campaigns</span></a>
+          <a class="nav-link active" aria-current="page" href="Lumos-Volunteer-Opportunities.html"><span class="nav-icon"><i class="fa-solid fa-people-group"></i></span><span>Volunteer Opportunities</span></a>
+          <a class="nav-link" href="../profile/profile.html"><span class="nav-icon"><i class="fa-solid fa-user"></i></span><span>My Profile</span></a>
+          <a class="nav-link" href="../notifications.html"><span class="nav-icon"><i class="fa-regular fa-bell"></i></span><span>Notifications</span></a>
         </nav>
-        <!-- Sidebar Footer (illustration, same as Donations) -->
-        <div class="sidebar-footer d-none d-lg-block">
+        <div class="sidebar-footer">
           <div class="footer-illustration">
-            <img
-              alt="Change the world"
-              src="../../images/Tumblr Transparents.jpg"
-            />
+            <img alt="Together we can make a difference" src="../../images/Tumblr Transparents.jpg" />
           </div>
         </div>
       </aside>
-      <main class="main-content flex-grow-1 d-flex flex-column min-w-0">
+      <main class="main_content" style="padding-top:0">
         <!-- Top Header -->
         <header class="page-header w-100">
           <div class="header-inner">
@@ -184,7 +109,7 @@
                   Track the status and details of your volunteer applications.
                 </p>
               </div>
-              <span class="count-badge"> 3 applications </span>
+              <span class="count-badge" id="appsCountBadge"> 0 applications </span>
             </div>
             <div class="application-summary">
               <article>
@@ -193,7 +118,7 @@
                 </span>
                 <div>
                   <p>Total applications</p>
-                  <strong> 3 </strong>
+                  <strong id="appsTotal"> 0 </strong>
                 </div>
               </article>
               <article>
@@ -202,7 +127,7 @@
                 </span>
                 <div>
                   <p>Under review</p>
-                  <strong> 1 </strong>
+                  <strong id="appsPending"> 0 </strong>
                 </div>
               </article>
               <article>
@@ -211,7 +136,7 @@
                 </span>
                 <div>
                   <p>Accepted</p>
-                  <strong> 1 </strong>
+                  <strong id="appsAccepted"> 0 </strong>
                 </div>
               </article>
             </div>

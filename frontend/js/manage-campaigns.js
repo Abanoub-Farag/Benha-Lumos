@@ -699,9 +699,9 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModal('confirmModal');
             pendingAction = null;
 
-            showMessage('Campaign updated successfully.');
-
             await loadCampaigns();
+
+            showMessage('Campaign updated successfully.');
 
         } catch (error) {
             console.error('Campaign action failed:', error);
