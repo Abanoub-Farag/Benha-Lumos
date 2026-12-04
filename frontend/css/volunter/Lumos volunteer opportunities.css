@@ -1,231 +1,150 @@
-/* ==========================================================================
-   Lumos Volunteer Opportunities
-   ========================================================================== */
 
-body {
+/* ===== Page Scope ===== */
+
+.volunteer-opportunities-page {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
     background-color: var(--background);
-    font-family: var(--font-body);
     color: var(--text-primary);
+    font-family: var(--font-body);
     font-size: 14px;
+    box-sizing: border-box;
 }
 
-/* ===== Sidebar ===== */
-.sidebar {
-    width: 220px;
-    min-width: 220px;
-    background-color: var(--surface);
-    border-right: 1px solid var(--border);
-    padding: 20px 14px;
+.volunteer-opportunities-page *,
+.volunteer-opportunities-page *::before,
+.volunteer-opportunities-page *::after {
+    box-sizing: border-box;
 }
 
-.sidebar-brand {
-    gap: 9px;
-    padding: 0 4px;
-    margin-bottom: 32px;
+/* ===== Dashboard Content Area ===== */
+
+.main_content {
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
-.brand-icon {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-}
+/* ===== Page Header ===== */
 
-.brand-name {
+.volunteer-opportunities-page .page-header {
     display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.volunteer-opportunities-page .header-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 28px 16px;
+}
+
+.volunteer-opportunities-page .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0 0 20px;
+    padding: 0;
+    overflow: visible;
+}
+
+.volunteer-opportunities-page .header-title-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.volunteer-opportunities-page .header-title {
+    margin: 0 0 6px;
+    padding: 0;
     font-family: var(--font-heading);
-    font-size: 19px;
+    font-size: 26px;
     font-weight: 700;
     line-height: 1.3;
     color: var(--text-primary);
 }
 
-.brand-tagline {
+.volunteer-opportunities-page .header-subtitle {
     margin: 0;
-    font-size: 9px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    white-space: nowrap;
-}
-
-.nav-list {
-    gap: 7px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 42px;
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 500;
-    transition: background-color var(--transition-fast),
-                color var(--transition-fast);
-}
-
-.nav-link:hover {
-    background-color: var(--primary-light);
-    color: var(--primary);
-}
-
-.nav-link.active {
-    background-color: var(--primary) !important;
-    color: var(--surface) !important;
-}
-
-.nav-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    min-width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-.nav-icon i {
-    font-size: 15px;
-    line-height: 1;
-}
-
-/* ===== Sidebar Footer ===== */
-.sidebar-footer {
-    width: 100%;
-    margin-top: auto;
     padding: 0;
-    background-color: var(--surface);
-    overflow: hidden;
-}
-
-.footer-illustration {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 120px;
-    padding: 0 4px;
-    background-color: var(--surface);
-}
-
-.footer-illustration img {
-    display: block;
-    width: 130%;
-    height: auto;
-    transform: scale(1.3);
-    object-fit: contain;
-    background-color: var(--surface);
-}
-
-/* ===== Main Content & Header ===== */
-.main-content {
-    background-color: var(--background);
-}
-
-.page-header {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-}
-
-.page-header .header-inner {
-    padding: 20px 40px 16px;
-}
-
-.page-header .header-top {
-    display: flex;
-    align-items: flex-start !important;
-    gap: 16px;
-    width: 100%;
-    height: 74px;
-    min-height: 74px;
-    flex: 0 0 74px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.page-header .header-title-wrap {
-    width: 100%;
-    min-width: 0;
-}
-
-.page-header .header-title {
-    margin: 0 0 4px;
-    font-family: var(--font-heading);
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--text-primary);
-}
-
-.page-header .header-subtitle {
-    margin: 0;
     color: var(--text-secondary);
     font-size: 14px;
-    line-height: 1.4;
-}
-
-/* ===== Search ===== */
-.search-btn {
-    padding: 8px;
-    color: var(--text-secondary);
-    transition: color var(--transition-fast),
-                background-color var(--transition-fast);
-}
-
-.search-btn:hover {
-    color: var(--text-primary);
-    background-color: var(--border-light);
-}
-
-.search-icon {
-    width: 20px;
-    height: 20px;
+    line-height: 1.5;
 }
 
 /* ===== Navigation Tabs ===== */
-.nav-pills {
+
+.volunteer-opportunities-page .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
     min-height: 38px;
-    align-items: center;
+    margin: 0;
+    padding: 0;
 }
 
-.pill-tab {
+.volunteer-opportunities-page .pill-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
     padding: 8px 18px;
     color: var(--text-primary);
     background-color: var(--surface);
     border: 1.5px solid var(--border);
+    border-radius: var(--radius-pill);
     font-size: 14px;
     font-weight: 500;
+    text-decoration: none;
     transition: all var(--transition-fast);
 }
 
-.pill-tab:hover {
+.volunteer-opportunities-page .pill-tab:hover {
     color: var(--primary);
     background-color: var(--primary-light);
     border-color: var(--primary);
 }
 
-.pill-tab.active {
+.volunteer-opportunities-page .pill-tab.active {
     color: var(--surface);
     background-color: var(--primary);
     border-color: var(--primary);
     font-weight: 600;
 }
 
-/* ===== Opportunities Section ===== */
-.opps-section {
-    padding: 32px 0 48px;
+/* ===== Main Page Content ===== */
+
+.volunteer-opportunities-page .opps-section {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 28px 0 48px;
     background-color: var(--background);
 }
 
-.opps-inner {
-    padding-right: 40px;
-    padding-left: 40px;
+.volunteer-opportunities-page .opps-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+.volunteer-opportunities-page .opps-inner > .row {
+    align-items: flex-start;
 }
 
 /* ===== Filters ===== */
-.filters-panel {
+
+.volunteer-opportunities-page .filters-panel {
+    width: 100%;
     padding: 20px;
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -233,18 +152,18 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
-.filters-title {
-    margin-bottom: 16px;
+.volunteer-opportunities-page .filters-title {
+    margin: 0 0 16px;
     font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 700;
 }
 
-.filter-group {
+.volunteer-opportunities-page .filter-group {
     margin-bottom: 16px;
 }
 
-.filter-label {
+.volunteer-opportunities-page .filter-label {
     display: block;
     margin-bottom: 6px;
     color: var(--text-primary);
@@ -252,49 +171,67 @@ body {
     font-weight: 600;
 }
 
-.filter-input {
+.volunteer-opportunities-page .filter-input {
+    width: 100%;
+    min-width: 0;
     padding: 9px 12px;
     color: var(--text-primary);
+    background-color: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-sm);
     font-size: 14px;
 }
 
-.filter-input:focus {
+.volunteer-opportunities-page .filter-input:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    outline: none;
 }
 
-.btn-clear {
+.volunteer-opportunities-page .filter-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.volunteer-opportunities-page .btn-clear {
+    padding: 0;
     color: var(--primary);
     background: none;
     border: 0;
     font-size: 14px;
     font-weight: 500;
+    cursor: pointer;
 }
 
-.btn-clear:hover {
+.volunteer-opportunities-page .btn-clear:hover {
     color: var(--primary-hover);
     text-decoration: underline;
 }
 
-/* ===== Opportunity Cards ===== */
-.results-count {
-    margin-bottom: 12px;
+/* ===== Results ===== */
+
+.volunteer-opportunities-page .results-count {
+    margin: 0 0 12px;
     color: var(--text-secondary);
     font-size: 14px;
 }
 
-.opps-list {
+.volunteer-opportunities-page .opps-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    width: 100%;
+    min-width: 0;
 }
 
-.opp-card {
+/* ===== Opportunity Cards ===== */
+
+.volunteer-opportunities-page .opp-card {
     display: flex;
     align-items: center;
     gap: 20px;
+    width: 100%;
+    min-width: 0;
     padding: 16px 20px;
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -303,12 +240,13 @@ body {
     transition: box-shadow var(--transition-fast);
 }
 
-.opp-card:hover {
+.volunteer-opportunities-page .opp-card:hover {
     box-shadow: var(--shadow-card);
 }
 
-/* Opportunity Thumbnail */
-.opp-thumb {
+/* Thumbnail */
+
+.volunteer-opportunities-page .opp-thumb {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -319,45 +257,48 @@ body {
     border-radius: var(--radius-md);
 }
 
-.opp-thumb svg {
+.volunteer-opportunities-page .opp-thumb svg {
     width: 30px;
     height: 30px;
 }
 
-.thumb-education {
+.volunteer-opportunities-page .thumb-education {
     background-color: var(--icon-bg-blue);
 }
 
-.thumb-community {
+.volunteer-opportunities-page .thumb-community {
     background-color: var(--icon-bg-orange);
 }
 
-.thumb-health {
+.volunteer-opportunities-page .thumb-health {
     background-color: var(--icon-bg-teal);
 }
 
-.opp-body {
+/* Card Body */
+
+.volunteer-opportunities-page .opp-body {
     flex: 1;
     min-width: 0;
 }
 
-.opp-title {
-    margin-bottom: 6px;
+.volunteer-opportunities-page .opp-title {
+    margin: 0 0 6px;
     font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
-.opp-title a {
+.volunteer-opportunities-page .opp-title a {
     color: var(--text-primary);
     text-decoration: none;
 }
 
-.opp-title a:hover {
+.volunteer-opportunities-page .opp-title a:hover {
     color: var(--primary);
 }
 
-.opp-badge {
+.volunteer-opportunities-page .opp-badge {
     display: inline-block;
     margin-bottom: 8px;
     padding: 3px 12px;
@@ -366,22 +307,24 @@ body {
     font-weight: 600;
 }
 
-.badge-education {
+.volunteer-opportunities-page .badge-education {
     color: #075985;
     background-color: var(--icon-bg-blue);
 }
 
-.badge-community {
+.volunteer-opportunities-page .badge-community {
     color: #9a3412;
     background-color: var(--icon-bg-orange);
 }
 
-.badge-health {
+.volunteer-opportunities-page .badge-health {
     color: var(--accent-hover);
     background-color: var(--accent-light);
 }
 
-.opp-meta {
+/* Card Metadata */
+
+.volunteer-opportunities-page .opp-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -393,20 +336,24 @@ body {
     list-style: none;
 }
 
-.opp-meta li {
+.volunteer-opportunities-page .opp-meta li {
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
-.opp-meta svg {
+.volunteer-opportunities-page .opp-meta svg {
     width: 15px;
     height: 15px;
     flex-shrink: 0;
 }
 
 /* ===== Apply Button ===== */
-.btn-apply {
+
+.volunteer-opportunities-page .btn-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 110px;
     flex-shrink: 0;
     padding: 10px 22px;
@@ -422,87 +369,109 @@ body {
                 border-color var(--transition-fast);
 }
 
-.btn-apply:hover {
+.volunteer-opportunities-page .btn-apply:hover {
     color: var(--surface);
     background-color: var(--primary-hover);
     border-color: var(--primary-hover);
 }
 
-.btn-apply.is-disabled {
+.volunteer-opportunities-page .btn-apply.is-disabled {
     color: var(--text-secondary);
     background-color: var(--border-light);
     border-color: var(--border);
     pointer-events: none;
 }
 
+/* ===== Loading / Empty / Error ===== */
+
+.volunteer-opportunities-page .loading-message,
+.volunteer-opportunities-page .empty-message,
+.volunteer-opportunities-page .error-message {
+    padding: 24px;
+    color: var(--text-secondary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.volunteer-opportunities-page .error-message {
+    color: #b91c1c;
+}
+
 /* ===== Keyboard Focus ===== */
-.btn-apply:focus-visible,
-.btn-clear:focus-visible,
-.opp-title a:focus-visible,
-.pill-tab:focus-visible,
-.nav-link:focus-visible {
+
+.volunteer-opportunities-page .btn-apply:focus-visible,
+.volunteer-opportunities-page .btn-clear:focus-visible,
+.volunteer-opportunities-page .opp-title a:focus-visible,
+.volunteer-opportunities-page .pill-tab:focus-visible {
     outline: 3px solid rgba(15, 118, 110, 0.45);
     outline-offset: 2px;
 }
 
 /* ===== Responsive ===== */
+
 @media (max-width: 991.98px) {
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 16px;
+    .volunteer-opportunities-page .header-inner {
+        padding-right: 20px;
+        padding-left: 20px;
     }
 
-    .page-header .header-inner {
-        padding: 20px 16px 16px;
-    }
-
-    .opps-inner {
-        padding-right: 16px;
-        padding-left: 16px;
+    .volunteer-opportunities-page .opps-inner {
+        padding-right: 20px;
+        padding-left: 20px;
     }
 }
 
 @media (max-width: 768px) {
-    .page-header .header-top {
-        height: 108px;
-        min-height: 108px;
-        flex-basis: 108px;
+    .volunteer-opportunities-page .header-top {
         margin-bottom: 16px;
     }
 
-    .page-header .header-title {
+    .volunteer-opportunities-page .header-title {
         font-size: 22px;
-        line-height: 1.2;
     }
 
-    .page-header .header-subtitle {
-        line-height: 1.35;
+    .volunteer-opportunities-page .header-subtitle {
+        font-size: 13px;
+    }
+
+    .volunteer-opportunities-page .opps-section {
+        padding-top: 24px;
     }
 }
 
 @media (max-width: 575.98px) {
-    .page-header .header-title {
-        font-size: 22px;
+    .volunteer-opportunities-page .header-inner {
+        padding: 20px 16px 16px;
     }
 
-    .pill-tab {
-        padding: 6px 14px;
+    .volunteer-opportunities-page .opps-inner {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .volunteer-opportunities-page .pill-tab {
+        padding: 7px 14px;
         font-size: 13px;
     }
 
-    .opp-card {
+    .volunteer-opportunities-page .opp-card {
         flex-wrap: wrap;
+        gap: 14px;
         padding: 16px;
     }
 
-    .opp-thumb {
+    .volunteer-opportunities-page .opp-thumb {
         width: 56px;
         height: 56px;
     }
 
-    .btn-apply {
+    .volunteer-opportunities-page .opp-body {
+        flex-basis: calc(100% - 76px);
+    }
+
+    .volunteer-opportunities-page .btn-apply {
         width: 100%;
     }
 }

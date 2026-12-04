@@ -8,9 +8,12 @@
   const publicFiles = ['lumos-home', 'lumos-login', 'lumos-signup', 'lumos-reset-password'];
   // Static servers may remove .html or normalize spaces in URLs. The basename is
   // the reliable identifier, and these four pages are the only public pages.
-  const isPublic = publicFiles.includes(page);
+   const isPublic = publicFiles.includes(page);
   if (!isPublic && !window.auth?.requireAuth()) return;
-  const adminPage = page === 'create-campaign' ||
+
+  const isSharedCampaignCreationPage = page === 'create-campaign';
+
+  const adminPage =
     page.includes('admin-dashboard') ||
     page.includes('admin_dashboard') ||
     page.includes('admin-manage') ||
@@ -25,7 +28,13 @@
   const user = window.auth?.getUser();
 
   // Prevent admins from accessing regular user pages.
-  if (user?.role === 'admin' && !isPublic && !adminPage && page !== 'users-manage') {
+  if (
+    user?.role === 'admin' &&
+    !isPublic &&
+    !adminPage &&
+    !isSharedCampaignCreationPage &&
+    page !== 'users-manage'
+  ) {
     window.location.replace('../dashboard/admin-dashboard.html');
     return;
   }
