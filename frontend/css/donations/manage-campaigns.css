@@ -1387,3 +1387,48 @@ body.modal-open {
 body #editModal.modal .modal-dialog {
     pointer-events: auto !important;
 }
+/* Create Campaign Header Button */
+
+.dashboard-title {
+    justify-content: space-between;
+}
+
+.campaign-title-info {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.create-campaign-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.create-campaign-btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+}
+
+@media (max-width: 650px) {
+    .dashboard-title {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .create-campaign-btn {
+        margin-left: auto;
+    }
+}

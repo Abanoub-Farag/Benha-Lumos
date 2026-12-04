@@ -126,6 +126,11 @@ const PAGE_CONTEXTS = {
     role: "admin",
     activePage: "donations"
   },
+  // USER VOLUNTEER
+"volunter/Lumos-Volunteer-Opportunities.njk": {
+  role: "user",
+  activePage: "volunteer"
+  },
   // ADMIN VOLUNTEER
   "volunter/Lumos-Manage-Volunteer-Opportunities.njk": {
     role: "admin",

@@ -10,61 +10,6 @@ body {
 }
 
 /* ===== Sidebar ===== */
-.sidebar {
-    width: 220px;
-    min-width: 220px;
-    background-color: var(--surface);
-    border-right: 1px solid var(--border);
-    padding: 20px 14px;
-}
-
-.sidebar-brand {
-    gap: 9px;
-    padding: 0 4px;
-    margin-bottom: 32px;
-}
-
-.brand-icon {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-}
-
-.brand-name {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--text-primary);
-}
-
-.brand-tagline {
-    margin: 0;
-    font-size: 9px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    white-space: nowrap;
-}
-
-.nav-list {
-    gap: 7px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 42px;
-    padding: 11px 12px;
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 500;
-    transition: background-color var(--transition-fast),
-                color var(--transition-fast);
-}
-
 .nav-link:hover {
     background-color: var(--primary-light);
     color: var(--primary);
@@ -88,81 +33,6 @@ body {
 .nav-icon i {
     font-size: 15px;
     line-height: 1;
-}
-
-/* ===== Sidebar Footer ===== */
-.sidebar-footer {
-    width: 100%;
-    margin-top: auto;
-    padding: 0;
-    background-color: var(--surface);
-    overflow: hidden;
-}
-
-.footer-illustration {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 120px;
-    padding: 0 4px;
-    background-color: var(--surface);
-}
-
-.footer-illustration img {
-    display: block;
-    width: 130%;
-    height: auto;
-    transform: scale(1.3);
-    object-fit: contain;
-    background-color: var(--surface);
-}
-
-/* ===== Main Content & Header ===== */
-.main-content {
-    background-color: var(--background);
-}
-
-.page-header {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-}
-
-.page-header .header-inner {
-    padding: 20px 40px 16px;
-}
-
-.page-header .header-top {
-    display: flex;
-    align-items: flex-start !important;
-    gap: 16px;
-    width: 100%;
-    height: 74px;
-    min-height: 74px;
-    flex: 0 0 74px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.page-header .header-title-wrap {
-    width: 100%;
-    min-width: 0;
-}
-
-.page-header .header-title {
-    margin: 0 0 4px;
-    font-family: var(--font-heading);
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--text-primary);
-}
-
-.page-header .header-subtitle {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.4;
 }
 
 /* ===== Search ===== */
@@ -447,17 +317,6 @@ body {
 
 /* ===== Responsive ===== */
 @media (max-width: 991.98px) {
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 16px;
-    }
-
-    .page-header .header-inner {
-        padding: 20px 16px 16px;
-    }
-
     .opps-inner {
         padding-right: 16px;
         padding-left: 16px;
@@ -505,4 +364,47 @@ body {
     .btn-apply {
         width: 100%;
     }
+}
+.volunteer-opportunities-page .nav-pills .pill-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--primary, #147b69);
+    border-radius: 30px;
+    background: #fff;
+    color: var(--primary, #147b69);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.volunteer-opportunities-page .nav-pills .pill-tab.active {
+    background: var(--primary, #147b69);
+    color: #fff;
+    border-color: var(--primary, #147b69);
+}
+.volunteer-opportunities-page .nav-pills .pill-tab:hover {
+    background: var(--primary-hover, #106b5d);
+    color: #fff;
+    border-color: var(--primary-hover, #106b5d);
+    transform: translateY(-1px);
+}
+
+.volunteer-opportunities-page .nav-pills {
+    gap: 12px;
+}
+.volunteer-opportunities-page .page-header {
+    box-sizing: border-box;
+    padding-left: 40px;
+    padding-right: 40px;
+    margin-bottom: 32px;
+}
+
+.volunteer-opportunities-page .nav-pills {
+    margin-top: 16px;
+    gap: 14px;
 }

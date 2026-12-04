@@ -312,7 +312,7 @@
           catch (error) { notice(form, error.message, true); }
         });
       }
-      
+
       const stats = profile.stats || {};
       [...main.querySelectorAll('.impact-box strong')].forEach((el, i) => { const values = [stats.campaignsSupported, stats.requestsSupported, stats.volunteerActivities]; if (values[i] !== undefined) el.textContent = values[i]; });
       const activity = document.querySelector('#activity');
@@ -363,18 +363,61 @@
 
   async function initVolunteer() {
     const list = document.querySelector('.opps-list');
-    if (list && page.includes('opportunities') && !page.includes('applications') && !page.includes('manage')) {
+
+    if (list && page.includes('opportunities') &&
+      !page.includes('applications') && !page.includes('manage')) {
+
       const form = document.querySelector('#opportunityFilters');
-      const draw = async () => {
-        list.innerHTML = '<p class="text-muted">Loading opportunities…</p>';
-        try {
-          const q = new URLSearchParams({ q: document.querySelector('#filterSearch')?.value || '', category: document.querySelector('#filterCategory')?.value || '', location: document.querySelector('#filterLocation')?.value || '' });
-          const rows = arr(await api(`/volunteers/opportunities?${q}`));
-          document.querySelector('.results-count')?.replaceChildren(document.createTextNode(`${rows.length} opportunities`));
-          list.innerHTML = rows.length ? rows.map(o => `<article class="opp-card"><div class="opp-thumb thumb-community" aria-hidden="true"><i class="fa-solid fa-hands-helping"></i></div><div class="opp-body"><h3 class="opp-title"><a href="volunteer-details.html?id=${encodeURIComponent(o.id)}">${esc(o.title)}</a></h3><span class="opp-badge badge-community">${esc(o.category)}</span><ul class="opp-meta"><li>${esc(o.location || o.opportunityType)}</li><li>${esc(o.spotsLeft)} spots left</li></ul></div><a class="btn-apply" href="volunteer-details.html?id=${encodeURIComponent(o.id)}">View / Apply</a></article>`).join('') : '<p class="text-muted">No opportunities match these filters.</p>';
-        } catch (error) { list.innerHTML = `<p class="text-danger">${esc(error.message)}</p>`; }
+      const cards = [...list.querySelectorAll('.opp-card')];
+
+      const emptyMessage = document.createElement('p');
+      emptyMessage.className = 'text-muted';
+      emptyMessage.textContent = 'No opportunities match these filters.';
+
+      const draw = () => {
+        const search = document.querySelector('#filterSearch')?.value.trim().toLowerCase() || '';
+        const category = document.querySelector('#filterCategory')?.value.toLowerCase() || '';
+        const location = document.querySelector('#filterLocation')?.value.toLowerCase() || '';
+        const skill = document.querySelector('#filterSkill')?.value.toLowerCase() || '';
+        const availability = document.querySelector('#filterAvailability')?.value.toLowerCase() || '';
+
+        let count = 0;
+
+        cards.forEach(card => {
+          const title = card.querySelector('.opp-title')?.textContent.toLowerCase() || '';
+          const cardCategory = card.querySelector('.opp-badge')?.textContent.toLowerCase() || '';
+          const cardLocation = card.querySelector('.opp-meta li')?.textContent.toLowerCase() || '';
+
+          const metadata = card.querySelector('article-metadata');
+          const skills = metadata?.dataset.skills?.toLowerCase() || '';
+          const cardAvailability = metadata?.dataset.availability?.toLowerCase() || '';
+
+          const matches =
+            title.includes(search) &&
+            (!category || cardCategory === category) &&
+            (!location || cardLocation.includes(location)) &&
+            (!skill || skills.includes(skill)) &&
+            (!availability || cardAvailability === availability);
+
+          card.hidden = !matches;
+
+          if (matches) count++;
+        });
+
+        document.querySelector('.results-count').textContent =
+          `${count} opportunities`;
+
+        emptyMessage.hidden = count !== 0;
+
+        if (!emptyMessage.isConnected) {
+          list.appendChild(emptyMessage);
+        }
       };
-      form?.addEventListener('input', draw); form?.addEventListener('change', draw); form?.addEventListener('reset', () => setTimeout(draw));
+
+      form?.addEventListener('input', draw);
+      form?.addEventListener('change', draw);
+      form?.addEventListener('reset', () => setTimeout(draw));
+
       draw();
     }
     const detailForm = document.querySelector('#application-form form');

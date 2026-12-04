@@ -10,21 +10,31 @@
   // the reliable identifier, and these four pages are the only public pages.
   const isPublic = publicFiles.includes(page);
   if (!isPublic && !window.auth?.requireAuth()) return;
-  const adminPage = page.includes('admin-dashboard') ||
+  const isSharedCampaignCreationPage = page === 'create-campaign';
+
+  const adminPage =
+    page.includes('admin-dashboard') ||
     page.includes('admin_dashboard') ||
     page.includes('admin-manage') ||
     page.includes('manage-users') ||
     page.includes('manage-donations') ||
     page.includes('manage-campaigns') ||
     page.includes('manage-volunteer') ||
-    (page === 'manage-help-requests');
+    page === 'manage-help-requests';
 
   if (adminPage && !window.auth?.requireRole('admin')) return;
 
   const user = window.auth?.getUser();
 
-  // Prevent admins from accessing regular user pages.
-  if (user?.role === 'admin' && !isPublic && !adminPage) {
+  // Prevent admins from accessing regular user pages,
+  // except the shared Create Campaign and Users Manage pages.
+  if (
+    user?.role === 'admin' &&
+    !isPublic &&
+    !adminPage &&
+    !isSharedCampaignCreationPage &&
+    page !== 'users-manage'
+  ) {
     window.location.replace('../dashboard/admin-dashboard.html');
     return;
   }
