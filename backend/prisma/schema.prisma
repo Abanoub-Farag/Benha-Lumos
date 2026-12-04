@@ -220,6 +220,7 @@ model HelpRequest {
   urgency      RequestUrgency @default(medium)
   status       RequestStatus  @default(pending)
   contactPhone String?        @map("contact_phone") @db.VarChar(20)
+  imageUrl     String?        @map("image_url") @db.VarChar(500)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)

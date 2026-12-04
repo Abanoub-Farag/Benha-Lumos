@@ -595,6 +595,12 @@ const initCreateRequestPage = () => {
         payload.append('description', formData.get('description')?.trim() || '');
         payload.append('urgency', formData.get('urgency') || 'medium');
         payload.append('contactPhone', formData.get('contact_phone')?.trim() || '');
+
+        const requestImage = formData.get('image');
+
+        if (requestImage && requestImage.size > 0) {
+            payload.append('image', requestImage);
+        }
         const requiredFields = [
             ['title', 'Title is required.'],
             ['category', 'Please select a category.'],

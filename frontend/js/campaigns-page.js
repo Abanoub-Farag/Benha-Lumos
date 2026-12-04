@@ -38,7 +38,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const summary = escapeHTML(campaign.summary || campaign.description);
         const description = escapeHTML(campaign.description);
         const location = escapeHTML(campaign.region || 'Not specified');
-        const imageUrl = escapeHTML(campaign.imageUrl || '');
+        const campaignImages = ['photo-1488521787991-ed7bbaae773c.avif', '63935c71333bf49b433a442364d2a635.jpg', '32570ba08d550fd265997e1f2a04a131.jpg', '3e93feb0777eb984125202906e922840.jpg', '2254ecd8e6633e3272216c5436744f14.jpg', '5c0cfce1ce978631ced2a5f9f8e82f1e.jpg'];
+        const imageUrl = escapeHTML(campaign.imageUrl || `../../images/${campaignImages[campaign.id - 1] || 'donation.jpeg'}`);
 
         return `
             <details class="campaign-card" data-campaign-id="${escapeHTML(campaign.id)}">

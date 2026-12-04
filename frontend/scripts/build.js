@@ -100,6 +100,11 @@ const PAGE_CONTEXTS = {
     activePage: "help-requests"
   },
 
+  "requests/Create-Request.njk": {
+    role: "user",
+    activePage: "help-requests"
+  },
+
   "requests/users-manage.njk": {
     role: "user",
     activePage: "help-requests"
@@ -126,14 +131,18 @@ const PAGE_CONTEXTS = {
     role: "admin",
     activePage: "donations"
   },
-  // USER VOLUNTEER
-"volunter/Lumos-Volunteer-Opportunities.njk": {
-  role: "user",
-  activePage: "volunteer"
-  },
   // ADMIN VOLUNTEER
   "volunter/Lumos-Manage-Volunteer-Opportunities.njk": {
     role: "admin",
+    activePage: "volunteer"
+  },
+  // USER VOLUNTEER
+  "volunter/volunteer-details.njk": {
+    role: "user",
+    activePage: "volunteer"
+  },
+  "volunter/Lumos-Volunteer-Opportunities.njk": {
+    role: "user",
     activePage: "volunteer"
   },
   // ADMIN PROFILE
@@ -347,7 +356,7 @@ async function build() {
 
     await copyStaticFiles();
     await processHtmlDirectory(HTML_ROOT);
-   
+
     console.log("\nFrontend build completed successfully.");
     console.log(`Output: ${DIST_ROOT}`);
 

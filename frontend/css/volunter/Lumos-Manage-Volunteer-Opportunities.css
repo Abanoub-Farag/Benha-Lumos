@@ -641,12 +641,14 @@
 
 .page-header .header-top {
     display: flex;
-    align-items: flex-start !important;
-    height: 74px;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
     min-height: 74px;
-    flex: 0 0 74px;
+    height: auto;
     margin-bottom: 20px;
-    overflow: hidden;
+    overflow: visible;
+    box-sizing: border-box;
 }
 
 .page-header .header-title-wrap { width: 100%; min-width: 0; }
@@ -698,55 +700,21 @@
 }
 
 @media (max-width: 768px) {
-    .volunteer-page { padding: 22px 16px; }
-    .volunteer-page-header h1 { font-size: 25px; }
-    .vol-panel { padding: 19px; }
-
-    .panel-heading,
-    .list-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .application-summary { grid-template-columns: 1fr; gap: 10px; }
-    .search-field { width: 100%; }
-    .details-side { grid-template-columns: 1fr; }
-    .details-body { padding: 20px; }
-    .details-title-row { flex-direction: column; }
-    .detail-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
-
-    .manage-filters { flex-direction: column; align-items: stretch; }
-    .manage-filters label { justify-content: space-between; }
-    .manage-filters .form-select { flex: 1; }
-
-    .volunteer-tabs { width: 100%; }
-
-    .volunteer-tabs a {
-        flex: 1;
-        padding: 10px 8px;
-        font-size: 11px;
-        text-align: center;
-    }
-
-    .panel-heading .donation-btn { white-space: normal; }
-    .create-panel { padding: 18px; }
-
-    .table-actions,
-    .applicant-actions { justify-content: flex-start; }
-
-    .page-header .header-inner { padding: 20px 16px 16px; }
-
     .page-header .header-top {
-        height: 108px;
-        min-height: 108px;
-        flex-basis: 108px;
+        min-height: 0;
+        height: auto;
         margin-bottom: 16px;
     }
 
-    .page-header .header-title { font-size: 22px; line-height: 1.2; }
-    .page-header .header-subtitle { line-height: 1.35; }
-}
+    .page-header .header-title {
+        font-size: 22px;
+        line-height: 1.3;
+    }
 
+    .page-header .header-subtitle {
+        line-height: 1.5;
+    }
+}
 @media (max-width: 480px) {
     .manage-summary,
     .detail-facts { grid-template-columns: 1fr 1fr; }

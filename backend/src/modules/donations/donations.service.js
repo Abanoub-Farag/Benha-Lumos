@@ -75,7 +75,17 @@ export const getAllDonations = async (filters = {}) => {
   return prisma.donation.findMany({
     where,
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     },
     orderBy: {
@@ -149,7 +159,17 @@ export const createNewDonation = async (donationData) => {
   return prisma.donation.create({
     data,
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
@@ -164,7 +184,17 @@ export const findDonationById = async (id) => {
       id: donationId
     },
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
@@ -178,18 +208,64 @@ export const updateStatus = async (id, status) => {
     throw new Error('Invalid donation status');
   }
 
-  return prisma.donation.update({
+  const existing = await prisma.donation.findUnique({
+    where: {
+      id: donationId
+    },
+    select: {
+      status: true,
+      donationType: true,
+      amount: true,
+      campaignId: true
+    }
+  });
+
+  const donation = await prisma.donation.update({
     where: {
       id: donationId
     },
     data: {
-      status
+      status,
+      ...(status === 'approved' ? { paymentStatus: 'verified' } : {})
     },
     include: {
-      user: true,
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          region: true,
+          role: true,
+          isActive: true
+        }
+      },
       campaign: true
     }
   });
+
+  // A money donation only counts towards its campaign once it is approved.
+  if (
+    status === 'approved' &&
+    existing &&
+    existing.status !== 'approved' &&
+    existing.donationType === 'money' &&
+    existing.campaignId &&
+    existing.amount
+  ) {
+    await prisma.campaign.update({
+      where: {
+        id: existing.campaignId
+      },
+      data: {
+        raisedAmount: {
+          increment: existing.amount
+        }
+      }
+    });
+  }
+
+  return donation;
 };
 
 // Export all service functions

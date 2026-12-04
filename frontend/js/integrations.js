@@ -31,7 +31,6 @@
   if (page.includes('dashboard')) initDashboard();
   if (page === 'profile') initProfile();
   if (page === 'notifications') initNotifications();
-  if (page === 'admin-profile') initAdminProfile();
   if (page.includes('volunteer')) initVolunteer();
   if (page === 'manage-users') initUsers();
   if (page === 'manage-help-requests') initAdminRequests();
@@ -312,7 +311,7 @@
           catch (error) { notice(form, error.message, true); }
         });
       }
-
+      
       const stats = profile.stats || {};
       [...main.querySelectorAll('.impact-box strong')].forEach((el, i) => { const values = [stats.campaignsSupported, stats.requestsSupported, stats.volunteerActivities]; if (values[i] !== undefined) el.textContent = values[i]; });
       const activity = document.querySelector('#activity');
@@ -362,62 +361,22 @@
   }
 
   async function initVolunteer() {
+    // The manage-volunteer page has its own controller (volunteer-management.js).
+    if (page.includes('manage-volunteer')) return;
+
     const list = document.querySelector('.opps-list');
-
-    if (list && page.includes('opportunities') &&
-      !page.includes('applications') && !page.includes('manage')) {
-
+    if (list && page.includes('opportunities') && !page.includes('applications') && !page.includes('manage')) {
       const form = document.querySelector('#opportunityFilters');
-      const cards = [...list.querySelectorAll('.opp-card')];
-
-      const emptyMessage = document.createElement('p');
-      emptyMessage.className = 'text-muted';
-      emptyMessage.textContent = 'No opportunities match these filters.';
-
-      const draw = () => {
-        const search = document.querySelector('#filterSearch')?.value.trim().toLowerCase() || '';
-        const category = document.querySelector('#filterCategory')?.value.toLowerCase() || '';
-        const location = document.querySelector('#filterLocation')?.value.toLowerCase() || '';
-        const skill = document.querySelector('#filterSkill')?.value.toLowerCase() || '';
-        const availability = document.querySelector('#filterAvailability')?.value.toLowerCase() || '';
-
-        let count = 0;
-
-        cards.forEach(card => {
-          const title = card.querySelector('.opp-title')?.textContent.toLowerCase() || '';
-          const cardCategory = card.querySelector('.opp-badge')?.textContent.toLowerCase() || '';
-          const cardLocation = card.querySelector('.opp-meta li')?.textContent.toLowerCase() || '';
-
-          const metadata = card.querySelector('article-metadata');
-          const skills = metadata?.dataset.skills?.toLowerCase() || '';
-          const cardAvailability = metadata?.dataset.availability?.toLowerCase() || '';
-
-          const matches =
-            title.includes(search) &&
-            (!category || cardCategory === category) &&
-            (!location || cardLocation.includes(location)) &&
-            (!skill || skills.includes(skill)) &&
-            (!availability || cardAvailability === availability);
-
-          card.hidden = !matches;
-
-          if (matches) count++;
-        });
-
-        document.querySelector('.results-count').textContent =
-          `${count} opportunities`;
-
-        emptyMessage.hidden = count !== 0;
-
-        if (!emptyMessage.isConnected) {
-          list.appendChild(emptyMessage);
-        }
+      const draw = async () => {
+        list.innerHTML = '<p class="text-muted">Loading opportunities…</p>';
+        try {
+          const q = new URLSearchParams({ q: document.querySelector('#filterSearch')?.value || '', category: document.querySelector('#filterCategory')?.value || '', location: document.querySelector('#filterLocation')?.value || '' });
+          const rows = arr(await api(`/volunteers/opportunities?${q}`));
+          document.querySelector('.results-count')?.replaceChildren(document.createTextNode(`${rows.length} opportunities`));
+          list.innerHTML = rows.length ? rows.map(o => `<article class="opp-card"><div class="opp-thumb thumb-community" aria-hidden="true"><i class="fa-solid fa-hands-helping"></i></div><div class="opp-body"><h3 class="opp-title"><a href="volunteer-details.html?id=${encodeURIComponent(o.id)}">${esc(o.title)}</a></h3><span class="opp-badge badge-community">${esc(o.category)}</span><ul class="opp-meta"><li>${esc(o.location || o.opportunityType)}</li><li>${esc(o.spotsLeft)} spots left</li></ul></div><a class="btn-apply" href="volunteer-details.html?id=${encodeURIComponent(o.id)}">View / Apply</a></article>`).join('') : '<p class="text-muted">No opportunities match these filters.</p>';
+        } catch (error) { list.innerHTML = `<p class="text-danger">${esc(error.message)}</p>`; }
       };
-
-      form?.addEventListener('input', draw);
-      form?.addEventListener('change', draw);
-      form?.addEventListener('reset', () => setTimeout(draw));
-
+      form?.addEventListener('input', draw); form?.addEventListener('change', draw); form?.addEventListener('reset', () => setTimeout(draw));
       draw();
     }
     const detailForm = document.querySelector('#application-form form');
@@ -427,6 +386,15 @@
       if (opportunityId) {
         try {
           const opportunity = data(await api(`/volunteers/opportunities/${encodeURIComponent(opportunityId)}`));
+          const setText = (selector, text) => { const el = document.querySelector(selector); if (el && text !== undefined && text !== null && text !== '') el.textContent = text; };
+          setText('#oppTitle', opportunity.title);
+          setText('#oppCode', `VOL-2026-${String(opportunity.id).padStart(3, '0')}`);
+          const meta = document.querySelector('#oppMeta');
+          if (meta) meta.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${esc(opportunity.location || 'Egypt')} · ${esc(opportunity.opportunityType || 'on-site')}`;
+          setText('#oppSchedule', [opportunity.startDate, opportunity.endDate].filter(Boolean).join(' – '));
+          setText('#oppCapacity', `${opportunity.spotsLeft} of ${opportunity.spotsTotal} places left`);
+          const timeRow = document.querySelector('#oppTimeRow'); if (timeRow) timeRow.hidden = true;
+          const deadlineRow = document.querySelector('#oppDeadlineRow'); if (deadlineRow) deadlineRow.hidden = true;
           document.querySelector('.page-header h1, .details-main h1')?.replaceChildren(document.createTextNode(opportunity.title));
           const about = document.querySelector('.details-section p'); if (about) about.textContent = opportunity.description;
           const staticNote = detailForm.parentElement.querySelector('.static-note'); if (staticNote) staticNote.textContent = `${opportunity.spotsLeft} places available · ${opportunity.status}`;
@@ -477,6 +445,11 @@
       try {
         const result = data(await api('/volunteers/applications/my'));
         const rows = result.applications || [];
+        const setCount = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        setCount('appsTotal', rows.length);
+        setCount('appsPending', rows.filter(a => a.status === 'pending').length);
+        setCount('appsAccepted', rows.filter(a => a.status === 'accepted').length);
+        setCount('appsCountBadge', `${rows.length} application${rows.length === 1 ? '' : 's'}`);
         tbody.innerHTML = rows.map(a => `<tr><td><strong>${esc(a.opportunity?.title)}</strong><br><small>${esc(a.opportunity?.category)}</small></td><td>${esc(new Date(a.appliedAt).toLocaleDateString())}</td><td>${esc(a.opportunity?.startDate || '')}</td><td><span class="status-pill">${esc(a.status)}</span></td><td><a class="text-action" href="volunteer-details.html?id=${encodeURIComponent(a.opportunityId)}">View details</a></td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">You have not applied to any opportunities yet.</td></tr>';
       } catch (error) { tbody.innerHTML = `<tr><td colspan="5" class="text-danger">${esc(error.message)}</td></tr>`; }
     }
