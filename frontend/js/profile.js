@@ -44,7 +44,8 @@
         `${Number(amount || 0).toLocaleString("en-US")} EGP`;
 
     function renderProfile(data) {
-        const user = data.user || {};
+        // The API returns the profile fields at the top level, not nested under "user".
+        const user = data.user || data || {};
         const stats = data.stats || {};
 
         const fullName = user.name || "User";
@@ -188,6 +189,7 @@
 
             setText("profileName", updatedUser.name);
             setText("infoName", updatedUser.name);
+            setText("infoEmail", updatedUser.email || "—");
             setText("infoPhone", updatedUser.phone || "Not provided");
             setText("infoRegion", updatedUser.region || "Not provided");
             setText("profileLocation", updatedUser.region || "Location not specified");

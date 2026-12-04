@@ -11,10 +11,10 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
 async function apiRequest(path, options = {}) {
     if (typeof window.apiFetch !== "function") throw new Error("API utility is not available.");
 
-    const response = await window.apiFetch(`${API}${path}`, options);
-    const result = await response.json().catch(() => ({}));
+    const result = await window.apiFetch(`${API}${path}`, options) || {};
 
-    if (!response.ok || result.success === false)
+
+    if (result.success === false)
         throw new Error(result.message || "Something went wrong.");
 
     return result;

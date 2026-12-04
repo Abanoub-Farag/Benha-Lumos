@@ -21,6 +21,7 @@
     />
     <link href="../../css/donations/global.css" rel="stylesheet" />
     <link href="../../css/volunter/volunteer-details.css" rel="stylesheet" />
+    <link href="../../css/dashboard/dashboard.css" rel="stylesheet" />
   </head>
   <body>
     <div class="dashboard">
@@ -35,43 +36,17 @@
           </div>
         </a>
         <nav class="sidebar_nav">
-          <a class="nav-link" href="../dashboard/dashboard.html"
-            ><span class="nav-icon"><i class="fa-solid fa-house"></i></span
-            ><span>Dashboard</span></a
-          >
-          <a class="nav-link" href="../requests/Browse-Requests.html"
-            ><span class="nav-icon"><i class="fa-solid fa-inbox"></i></span
-            ><span>Help Requests</span></a
-          >
-          <a class="nav-link" href="../donations/donations.html"
-            ><span class="nav-icon"
-              ><i class="fa-solid fa-hand-holding-heart"></i></span
-            ><span>Donations</span></a
-          >
-          <a class="nav-link" href="../donations/campaigns.html"
-            ><span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span
-            ><span>Campaigns</span></a
-          >
-          <a class="nav-link active" href="Lumos-Volunteer-Opportunities.html"
-            ><span class="nav-icon"
-              ><i class="fa-solid fa-people-group"></i></span
-            ><span>Volunteer Opportunities</span></a
-          >
-          <a class="nav-link" href="../profile/profile.html"
-            ><span class="nav-icon"><i class="fa-solid fa-user"></i></span
-            ><span>My Profile</span></a
-          >
-          <a class="nav-link" href="../notifications.html"
-            ><span class="nav-icon"><i class="fa-regular fa-bell"></i></span
-            ><span>Notifications</span></a
-          >
+          <a class="nav-link" href="../dashboard/dashboard.html"><span class="nav-icon"><i class="fa-solid fa-house"></i></span><span>Dashboard</span></a>
+          <a class="nav-link" href="../requests/Browse-Requests.html"><span class="nav-icon"><i class="fa-solid fa-clipboard-list"></i></span><span>Help Requests</span></a>
+          <a class="nav-link" href="../donations/donations.html"><span class="nav-icon"><i class="fa-solid fa-hand-holding-heart"></i></span><span>Donations</span></a>
+          <a class="nav-link" href="../donations/campaigns.html"><span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span><span>Campaigns</span></a>
+          <a class="nav-link active" aria-current="page" href="Lumos-Volunteer-Opportunities.html"><span class="nav-icon"><i class="fa-solid fa-people-group"></i></span><span>Volunteer Opportunities</span></a>
+          <a class="nav-link" href="../profile/profile.html"><span class="nav-icon"><i class="fa-solid fa-user"></i></span><span>My Profile</span></a>
+          <a class="nav-link" href="../notifications.html"><span class="nav-icon"><i class="fa-regular fa-bell"></i></span><span>Notifications</span></a>
         </nav>
         <div class="sidebar-footer">
           <div class="footer-illustration">
-            <img
-              alt="Together we can make a difference"
-              src="../../images/Tumblr Transparents.jpg"
-            />
+            <img alt="Together we can make a difference" src="../../images/Tumblr Transparents.jpg" />
           </div>
         </div>
       </aside>
@@ -117,28 +92,28 @@
               <div class="details-body">
                 <div class="details-title-row">
                   <div>
-                    <h2>Community Tutoring Program</h2>
-                    <p class="muted-line">
+                    <h2 id="oppTitle">Community Tutoring Program</h2>
+                    <p class="muted-line" id="oppMeta">
                       <i class="fa-solid fa-location-dot"></i> Benha, Qalyubia ·
                       On-site
                     </p>
                   </div>
-                  <span class="opportunity-code">VOL-2026-014</span>
+                  <span class="opportunity-code" id="oppCode">VOL-2026-014</span>
                 </div>
                 <div class="detail-facts">
                   <div>
                     <span><i class="fa-regular fa-calendar"></i> Schedule</span
-                    ><strong>Oct 25 – Nov 15, 2026</strong>
+                    ><strong id="oppSchedule">Oct 25 – Nov 15, 2026</strong>
                   </div>
-                  <div>
+                  <div id="oppTimeRow">
                     <span><i class="fa-regular fa-clock"></i> Time</span
                     ><strong>10:00 AM – 1:00 PM</strong>
                   </div>
                   <div>
                     <span><i class="fa-solid fa-users"></i> Capacity</span
-                    ><strong>12 volunteers</strong>
+                    ><strong id="oppCapacity">12 volunteers</strong>
                   </div>
-                  <div>
+                  <div id="oppDeadlineRow">
                     <span
                       ><i class="fa-solid fa-hourglass-half"></i> Deadline</span
                     ><strong>Oct 22, 2026</strong>
