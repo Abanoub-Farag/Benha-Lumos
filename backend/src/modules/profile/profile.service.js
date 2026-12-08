@@ -24,80 +24,95 @@ export const getUserProfile = async (userId) => {
     throw error;
   }
 
-  const [
-    donations,
-    supportedCampaigns,
-    supportedRequests,
-    volunteerApplications,
-    recentDonations,
-    recentRequests,
-    recentVolunteerApplications,
-  ] = await Promise.all([
-    prisma.donation.aggregate({
-      where: { userId, paymentStatus: 'verified' },
-      _sum: { amount: true },
-      _count: { id: true },
-    }),
+ const [
+  donationsCount,
+  donationsAmount,
+  supportedCampaigns,
+  supportedRequests,
+  volunteerApplications,
+  recentDonations,
+  recentRequests,
+  recentVolunteerApplications,
+] = await Promise.all([
+  // Count approved or completed donations (money, clothes, and items).
+  prisma.donation.count({
+    where: {
+      userId,
+      status: { in: ['approved', 'completed'] },
+    },
+  }),
 
-    prisma.donation.groupBy({
-      by: ['campaignId'],
-      where: {
-        userId,
-        paymentStatus: 'verified',
-        campaignId: { not: null },
+  // Sum confirmed money donations only.
+  prisma.donation.aggregate({
+    where: {
+      userId,
+      donationType: 'money',
+      paymentStatus: 'verified',
+    },
+    _sum: { amount: true },
+  }),
+
+  // Count distinct campaigns with approved or completed donations.
+  prisma.donation.groupBy({
+    by: ['campaignId'],
+    where: {
+      userId,
+      status: { in: ['approved', 'completed'] },
+      campaignId: { not: null },
+    },
+  }),
+
+  prisma.helpRequestOffer.count({
+    where: {
+      userId,
+      status: 'accepted',
+      request: { status: 'completed' },
+    },
+  }),
+
+  prisma.volunteerApplication.count({
+    where: { userId },
+  }),
+
+  prisma.donation.findMany({
+    where: { userId },
+    select: {
+      id: true,
+      donationType: true,
+      status: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 5,
+  }),
+
+  prisma.helpRequest.findMany({
+    where: { userId },
+    select: {
+      id: true,
+      title: true,
+      status: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 5,
+  }),
+
+  prisma.volunteerApplication.findMany({
+    where: { userId },
+    select: {
+      id: true,
+      status: true,
+      appliedAt: true,
+      opportunity: {
+        select: { title: true },
       },
-    }),
+    },
+    orderBy: { appliedAt: 'desc' },
+    take: 5,
+  }),
+]);
 
-    prisma.helpRequestOffer.count({
-      where: {
-        userId,
-        status: 'accepted',
-        request: { status: 'completed' },
-      },
-    }),
-
-    prisma.volunteerApplication.count({
-      where: { userId },
-    }),
-
-    prisma.donation.findMany({
-      where: { userId },
-      select: {
-        id: true,
-        donationType: true,
-        status: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 5,
-    }),
-
-    prisma.helpRequest.findMany({
-      where: { userId },
-      select: {
-        id: true,
-        title: true,
-        status: true,
-        createdAt: true,
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 5,
-    }),
-
-    prisma.volunteerApplication.findMany({
-      where: { userId },
-      select: {
-        id: true,
-        status: true,
-        appliedAt: true,
-        opportunity: {
-          select: { title: true },
-        },
-      },
-      orderBy: { appliedAt: 'desc' },
-      take: 5,
-    }),
-  ]);
   const preferenceRows = await prisma.$queryRaw`SELECT preferences FROM users WHERE id = ${userId}`;
 
   const recentActivity = [
@@ -129,13 +144,13 @@ export const getUserProfile = async (userId) => {
   return {
     ...user,
     preferences: preferenceRows?.[0]?.preferences || {},
-    stats: {
-      totalDonations: Number(donations._sum.amount || 0),
-      donationsCount: donations._count.id,
-      campaignsSupported: supportedCampaigns.length,
-      requestsSupported: supportedRequests,
-      volunteerActivities: volunteerApplications,
-    },
+   stats: {
+  totalDonations: Number(donationsAmount._sum.amount || 0),
+  donationsCount,
+  campaignsSupported: supportedCampaigns.length,
+  requestsSupported: supportedRequests,
+  volunteerActivities: volunteerApplications,
+},
     recentActivity,
   };
 };

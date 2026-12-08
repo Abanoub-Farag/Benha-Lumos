@@ -136,6 +136,15 @@ const PAGE_CONTEXTS = {
     role: "admin",
     activePage: "volunteer"
   },
+  // USER VOLUNTEER
+  "volunter/volunteer-details.njk": {
+    role: "user",
+    activePage: "volunteer"
+  },
+  "volunter/Lumos-Volunteer-Opportunities.njk": {
+    role: "user",
+    activePage: "volunteer"
+  },
   // ADMIN PROFILE
   "profile/admin-profile.njk": {
     role: "admin",
@@ -347,7 +356,7 @@ async function build() {
 
     await copyStaticFiles();
     await processHtmlDirectory(HTML_ROOT);
-   
+
     console.log("\nFrontend build completed successfully.");
     console.log(`Output: ${DIST_ROOT}`);
 

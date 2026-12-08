@@ -1,0 +1,170 @@
+{% extends "layouts/dashboard.njk" %}
+
+{% set activePage = "volunteer" %}
+
+{% block title %}My Volunteer Applications | Lumos{% endblock %}
+
+{% block pageStyles %}
+<link rel="stylesheet" href="../../css/volunter/Lumos volunteer opportunities.css">
+<link rel="stylesheet" href="../../css/volunter/Lumos-My-Volunteer-Applications.css">
+{% endblock %}
+
+{% block pageContent %}
+
+<header class="page-header w-100" style="margin-top: 0; padding-top: 24px;">
+    <div class="header-inner">
+        <div class="header-top d-flex align-items-start justify-content-between">
+            <div class="header-title-wrap flex-grow-1">
+                <h1 class="header-title">My Volunteer Applications</h1>
+                <p class="header-subtitle mb-0">
+                    Keep track of your applications and stay updated on your
+                    volunteering journey.
+                </p>
+            </div>
+        </div>
+
+        <nav aria-label="Volunteer Navigation" class="nav-pills nav d-flex flex-wrap">
+            <a class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center"
+                href="Lumos-Volunteer-Opportunities.html">
+                Opportunities
+            </a>
+            <a aria-current="page"
+                class="pill-tab rounded-pill text-decoration-none d-inline-flex align-items-center justify-content-center active"
+                href="Lumos-My-Volunteer-Applications.html">
+                My Applications
+            </a>
+        </nav>
+    </div>
+</header>
+
+<div class="volunteer-page">
+    <section class="vol-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Your applications</h2>
+                <p>Track the status and details of your volunteer applications.</p>
+            </div>
+            <span class="count-badge" id="appsCountBadge">0 applications</span>
+        </div>
+
+        <div class="application-summary">
+            <article>
+                <span class="summary-icon"><i class="fa-regular fa-paper-plane"></i></span>
+                <div>
+                    <p>Total applications</p>
+                    <strong id="appsTotal">0</strong>
+                </div>
+            </article>
+            <article>
+                <span class="summary-icon pending-icon"><i class="fa-regular fa-clock"></i></span>
+                <div>
+                    <p>Under review</p>
+                    <strong id="appsPending">0</strong>
+                </div>
+            </article>
+            <article>
+                <span class="summary-icon accepted-icon"><i class="fa-solid fa-check"></i></span>
+                <div>
+                    <p>Accepted</p>
+                    <strong id="appsAccepted">0</strong>
+                </div>
+            </article>
+        </div>
+
+        <div class="list-toolbar">
+            <div>
+                <h3>Application history</h3>
+                <p>Your submitted volunteer opportunities and current status.</p>
+            </div>
+            <label class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input aria-label="Search applications" placeholder="Search applications" type="search">
+            </label>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table volunteer-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Opportunity</th>
+                        <th>Submitted</th>
+                        <th>Schedule</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="opportunity-cell">
+                                <span class="row-icon"><i class="fa-solid fa-book-open"></i></span>
+                                <div>
+                                    <strong>Community Tutoring Program</strong>
+                                    <small>Education · Benha</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 12, 2026</td>
+                        <td>Oct 25 – Nov 15</td>
+                        <td><span class="status-pill status-review">Under Review</span></td>
+                        <td>
+                            <a class="text-action" href="volunteer-details.html">
+                                View details <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="opportunity-cell">
+                                <span class="row-icon"><i class="fa-solid fa-seedling"></i></span>
+                                <div>
+                                    <strong>Green Neighborhood Day</strong>
+                                    <small>Environment · Benha</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 08, 2026</td>
+                        <td>Oct 20, 2026</td>
+                        <td><span class="status-pill status-accepted">Accepted</span></td>
+                        <td>
+                            <a class="text-action" href="volunteer-details.html">
+                                View details <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="opportunity-cell">
+                                <span class="row-icon"><i class="fa-solid fa-box-open"></i></span>
+                                <div>
+                                    <strong>Food Distribution Support</strong>
+                                    <small>Community · Benha</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Oct 02, 2026</td>
+                        <td>Oct 18, 2026</td>
+                        <td><span class="status-pill status-rejected">Rejected</span></td>
+                        <td>
+                            <a class="text-action" href="volunteer-details.html">
+                                View details <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel-footnote">
+            <i class="fa-solid fa-circle-info"></i>
+            Application status is shown here once it has been updated by the
+            opportunity organizer.
+        </div>
+    </section>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="../../js/integrations.js" defer></script>
+{% endblock %}
