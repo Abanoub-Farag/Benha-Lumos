@@ -17,14 +17,16 @@ services:
       JWT_SECRET: placeholder_jwt_secret_key_minimum_32_characters_lumos
       CORS_ORIGIN: http://localhost:3000
     volumes:
-      - ./backend:/app
+      - ./backend:/app/backend
       - /app/node_modules
+      - /app/backend/node_modules
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - lumos-network
 
+# Copy backend source
   postgres:
     image: postgres:16-alpine
     container_name: lumos-postgres
