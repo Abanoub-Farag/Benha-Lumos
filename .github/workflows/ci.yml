@@ -1,29 +1,69 @@
-name: Docker Compose CI
+name: Backend CI
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: main
 
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: backend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  docker-build:
-    name: Build Application Images
+  backend-ci:
+    name: Backend CI
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: lumos_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d lumos_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lumos_ci?schema=public
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Validate Compose configuration
-        run: docker compose -f docker-compose.yml config --quiet
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
 
-      - name: Build Backend and Nginx Images
-        run: |
-          docker compose -f docker-compose.yml build --pull backend nginx
+      - name: Install dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Validate Prisma schema
+        run: npm run db:validate
+        working-directory: backend
+
+      - name: Generate Prisma Client
+        run: npm run db:generate
+        working-directory: backend
+
+      - name: Apply database migrations
+        run: npx prisma migrate deploy
+        working-directory: backend
+
+      - name: Build Docker image
+        run: docker build --tag lumos-backend:ci .
+        working-directory: backend
