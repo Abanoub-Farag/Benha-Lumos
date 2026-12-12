@@ -27,6 +27,33 @@ const auth = {
             : null;
     },
 
+    redirectToDashboard(user, successMessage = null) {
+        const dashboardUrl = user?.role === "admin"
+            ? "/html/dashboard/admin-dashboard.html"
+            : "/html/dashboard/dashboard.html";
+
+        if (successMessage) {
+            sessionStorage.setItem("authSuccessMessage", successMessage);
+        }
+
+        window.location.href = dashboardUrl;
+    },
+
+    showPendingMessage() {
+        const message = sessionStorage.getItem("authSuccessMessage");
+        if (!message || typeof document === "undefined") return;
+
+        sessionStorage.removeItem("authSuccessMessage");
+
+        const notice = document.createElement("div");
+        notice.setAttribute("role", "status");
+        notice.textContent = message;
+        notice.style.cssText = "position:fixed;top:24px;right:24px;z-index:10000;max-width:calc(100vw - 48px);padding:14px 20px;border-radius:10px;background:#147b69;color:#fff;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(15,23,42,.2)";
+        document.body.appendChild(notice);
+
+        window.setTimeout(() => notice.remove(), 4000);
+    },
+
     // ------------------------------------------
     // CHECK AUTHENTICATION
     // ------------------------------------------
@@ -87,6 +114,10 @@ const auth = {
                 }));
             }
 
+            if (token && user) {
+                this.redirectToDashboard(user);
+            }
+
             return result.data;
         }
 
@@ -117,6 +148,10 @@ const auth = {
                     email: user.email,
                     role: user.role
                 }));
+            }
+
+            if (token && user) {
+                this.redirectToDashboard(user, "Account created successfully.");
             }
 
             return result.data;
@@ -260,6 +295,7 @@ if (typeof window !== "undefined") {
     window.requireRole = (role) => auth.requireRole(role);
 
     auth.updateSidebarRole();
+    auth.showPendingMessage();
 }
 
 if (typeof module !== "undefined" && module.exports) {

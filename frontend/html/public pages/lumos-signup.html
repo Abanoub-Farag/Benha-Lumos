@@ -461,9 +461,9 @@
           <circle cx="12" cy="12" r="10" />
           <path d="m8 12.500 3 3 5-6" />
         </svg>
-        <h2 id="doneTitle">Account created</h2>
+        <h2 id="doneTitle">Account created successfully</h2>
         <p id="doneText"></p>
-        <a href="lumos-login.html">Go to log in</a>
+        <a href="../dashboard/dashboard.html">Go to dashboard</a>
       </div>
     </section>
 
@@ -483,7 +483,7 @@
   </main>
 
   <script src="../../js/api.js?v=20261125-auth3"></script>
-  <script src="../../js/auth.js?v=20261125-auth3"></script>
+  <script src="../../js/auth.js?v=20261212-auth-success"></script>
   <script>
     (function () {
       var ALLOWED_ROLES = ["beneficiary", "donor", "volunteer"];
@@ -545,18 +545,14 @@
         btn.textContent = "Creating account…";
 
         try {
-          await auth.register({
+          const data = await window.auth.register({
             name: nameEl.value.trim(),
             email: emailEl.value.trim(),
             password: pwEl.value,
             role: "user"
           });
-          btn.disabled = false;
-          btn.textContent = "Sign up";
-          pwEl.value = "";
-          $("doneText").textContent = "Welcome to Lumos, " + nameEl.value.trim().split(" ")[0] + ". Your account has been created.";
-          $("formView").classList.add("hidden");
-          $("doneView").classList.remove("hidden");
+          if (!data?.token || !data?.user) throw new Error("The server returned an incomplete registration response.");
+          return;
         } catch (err) {
           btn.disabled = false;
           btn.textContent = "Sign up";
