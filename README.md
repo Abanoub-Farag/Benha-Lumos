@@ -52,7 +52,15 @@ docker compose up --build
 
 Stop with `docker compose down` (add `-v` to delete the database volume).
 
-In development mode the seed creates an admin account: `admin@lumos.org` / `Admin1234!`. For local testing only.
+In development mode, Docker runs `backend/prisma/seed.js` when the backend starts. The seed creates the following local demo accounts; all three use the password `P@ssword123`:
+
+| Email | Role | Password |
+| :--- | :--- | :--- |
+| `admin@lumos.org` | `admin` | `P@ssword123` |
+| `member@lumos.orgf` | `user` | `P@ssword123` |
+| `donor@lumos.org` | `user` | `P@ssword123` |
+
+These credentials are for local development only. Re-running the seed updates its demo records and does not create revoked tokens.
 
 ## Running Without Docker
 
